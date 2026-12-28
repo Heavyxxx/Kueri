@@ -22,7 +22,9 @@ const Sonido = (() => {
 
   function prepara(c) {
     ctx = c;
-    sal = ganancia(1, ctx.destination);
+    // Un limitador suave al final: si se juntan muchos sonidos, no se distorsiona.
+    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -9; lim.knee.value = 9; lim.ratio.value = 8; lim.attack.value = .004; lim.release.value = .18; lim.connect(ctx.destination);
+    sal = ganancia(1, lim);
     // Eco de sala amplia: ruido que se apaga y se oscurece.
     const n = 3.4 * ctx.sampleRate | 0, b = ctx.createBuffer(2, n, ctx.sampleRate);
     for (let k = 0; k < 2; k++) {
@@ -128,6 +130,36 @@ const Sonido = (() => {
   };
   let serie = 0, ultima = -9; // cuántas estrellas van seguidas
 
+  // ---------- Efectos grabados ----------
+  // Cada efecto se fabrica una sola vez, al abrir la app, y se guarda ya listo. Al tocar solo se reproduce:
+  // así el teléfono no tiene que calcular decenas de osciladores en cada toque, que era lo que lo hacía tronar.
+  const GRABADO = {}, SEG = {planeta: 3.4, boton: 1.6, elegir: 1, bien: 2.8, mal: 2.2, estrella: 2.8, nivel: 5};
+  async function graba() {
+    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return;
+    for (const [clave, cual, paso] of [['elegir', 'elegir'], ['boton', 'boton'], ['planeta', 'planeta'], ['bien', 'bien'], ['mal', 'mal'], ['estrella0', 'estrella', 0], ['estrella1', 'estrella', 1], ['estrella2', 'estrella', 2], ['nivel', 'nivel']]) {
+      const antes = [ctx, sal, mus, eco, ruido, onda], o = new Off(2, SEG[cual] * 48000 | 0, 48000);
+      prepara(o); if (paso != null) { serie = paso - 1; ultima = 0; } EFECTOS[cual].suena(.004);
+      [ctx, sal, mus, eco, ruido, onda] = antes; // la grabación usó su propio contexto; se regresa el de verdad
+      const b = await new Promise((si, no) => { o.oncomplete = e => si(e.renderedBuffer); const q = o.startRendering(); if (q && q.catch) q.catch(no); });
+      // cierra en silencio, para que no se oiga un corte al final
+      for (let k = 0; k < 2; k++) { const d = b.getChannelData(k), n = 4800; for (let i = 0; i < n; i++) d[d.length - 1 - i] *= i / n; }
+      GRABADO[clave] = b;
+    }
+    serie = 0; ultima = -9;
+  }
+  const grabando = graba().catch(() => {});
+  const vivos = [];
+  function reproduce(cual, t) {
+    let clave = cual;
+    if (cual == 'estrella') { serie = t - ultima < 2.5 ? Math.min(2, serie + 1) : 0; ultima = t; clave += serie; }
+    const b = GRABADO[clave]; if (!b) return false;
+    // si alguien toca muy rápido, el sonido más viejo se apaga suave en lugar de amontonarse
+    while (vivos.length > 3) { const v = vivos.shift(); hacia(v.g, 0, t, .03); v.f.stop(t + .2); }
+    const f = ctx.createBufferSource(), g = ganancia(1, ctx.destination); f.buffer = b; f.connect(g); f.start(t);
+    const v = {f, g}; vivos.push(v); f.onended = () => { g.disconnect(); const i = vivos.indexOf(v); if (i >= 0) vivos.splice(i, 1); };
+    return true;
+  }
+
   // ---------- Encendido, apagado y pausa ----------
   let quiereMus = true, quiereEfe = true, tocado = false, sesion = null, reloj = 0;
   const hacia = (g, v, t, s) => g.gain.setTargetAtTime(v, t, s); // cambia de volumen sin brincos
@@ -153,7 +185,7 @@ const Sonido = (() => {
     if (!ctx) {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
       try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {} // convive con la música que la persona ya traiga puesta
-      prepara(new C());
+      prepara(new C({latencyHint: 'balanced'}));
     }
     if (ctx.state != 'running') ctx.resume().catch(() => {});
     if (quiereMus) empieza();
@@ -177,8 +209,8 @@ const Sonido = (() => {
     if (!e || !quiereEfe || !tocado || document.hidden) return;
     despierta(); if (!ctx) return;
     const suena = () => {
-      const t = ctx.currentTime + .01;
-      e.suena(t);
+      const t = ctx.currentTime + .015;
+      if (!reproduce(cual, t)) return;
       for (const g of mus) { g.gain.cancelScheduledValues(t); hacia(g, VOL.baja, t, .05); hacia(g, 1, t + e.dura, .5); }
     };
     if (ctx.state == 'running') return suena();
@@ -187,7 +219,7 @@ const Sonido = (() => {
   }
 
   return {
-    toca,
+    toca, listos: grabando,
     musica(si) { quiereMus = !!si; if (!si) termina(); else if (tocado) despierta(); },
     efectos(si) { quiereEfe = !!si; }
   };

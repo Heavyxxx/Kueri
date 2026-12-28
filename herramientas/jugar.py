@@ -45,7 +45,7 @@ try:
       if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
       g.click('#cb');k+=1
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
-  FO={'sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2'}
+  FO={'sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2'}
   abre()
   for z in ([] if 'corto' in sys.argv else I):
     C=json.load(open('../contenido/'+z['archivo']));T=len(C['lecciones'])-1;nodos=T+(T-1)//5+1
