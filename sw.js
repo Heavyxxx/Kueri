@@ -1,12 +1,20 @@
 // Guarda Kueri en el teléfono para que funcione sin internet.
-// Cambia VERSION cada vez que publiques cambios.
-const VERSION = 'kueri-a90aba49';
-const BASE = ['./', 'index.html', 'manifest.webmanifest', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png'];
+// herramientas/publicar.py cambia VERSION y BASE cada vez que se publica.
+const VERSION = 'kueri-857dba06';
+const BASE = ["./", "index.html", "manifest.webmanifest", "app/estilo.css?v=24624631", "app/motor.js?v=4672e323", "app/app.js?v=3da44fa0", "contenido/indice.json", "contenido/sql-basico.json", "contenido/sql-intermedio.json", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png"];
 
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(BASE.map(u => new Request(u, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('kueri-') && k !== VERSION && k !== 'kueri-letras').map(k => caches.delete(k))))
   .then(() => self.clients.claim())));
+
+// Primero internet, para recibir lo nuevo; si no hay o tarda más de 4 segundos, la copia guardada.
+async function reciente(req, clave) {
+  const c = await caches.open(VERSION), copia = await c.match(clave);
+  const red = fetch(req.url, {cache: 'no-cache'}).then(r => { if (r.ok) c.put(clave, r.clone()); return r; });
+  if (!copia) return red;
+  return Promise.race([red.then(r => r.ok ? r : copia), new Promise(s => setTimeout(s, 4000, copia))]).catch(() => copia);
+}
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
@@ -17,10 +25,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  // Página: primero internet, para recibir cambios; si no hay, la copia guardada.
-  if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copia = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copia)); } return r; }).catch(() => caches.match('index.html')));
-    return;
-  }
+  if (e.request.mode === 'navigate') { e.respondWith(reciente(e.request, 'index.html')); return; }
+  if (url.pathname.includes('/contenido/')) { e.respondWith(reciente(e.request, e.request.url)); return; }
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
 });

@@ -1,0 +1,68 @@
+"""Juega Kueri completo en un navegador, como lo haría una persona.  Uso: python3 jugar.py ANCHO ALTO"""
+import json,re,subprocess,sys,time
+from playwright.sync_api import sync_playwright as P
+W,H=int(sys.argv[1]),int(sys.argv[2]);I=json.load(open('../contenido/indice.json'))['niveles'];sv=subprocess.Popen([sys.executable,'-m','http.server',str(8200+W%100),'--bind','127.0.0.1'],cwd='..',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1);U=f'http://127.0.0.1:{8200+W%100}/'
+n1=lambda s:re.sub(r'\s+',' ',s.replace('\xa0',' ')).strip();fallos=0
+def mal(*a):
+  global fallos;fallos+=1;print('FALLO',*a)
+try:
+ with P() as p:
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--no-proxy-server']);x=b.new_context(viewport=dict(width=W,height=H),has_touch=True);g=x.new_page();g.on('pageerror',lambda e:mal('js',e));g.set_default_timeout(5000)
+  sh=lambda k:g.screenshot(path=f'/tmp/j{W}-{k}.png')
+  def abre():
+    g.goto(U,wait_until='commit');g.wait_for_timeout(700);g.click('#app',position=dict(x=20,y=20));g.wait_for_timeout(200);g.add_style_tag(content='#cz>*,.fin *,.tb td,.dice .car{animation-duration:.01s!important;animation-delay:0s!important}');g.click('#empezar');g.wait_for_timeout(1200);g.click('.aqui');g.wait_for_timeout(700)
+  def juega(C,fallas=0,foto=None):
+    EJ=[e for l in C['lecciones'] for e in l['ej']];k=0
+    while True:
+      g.wait_for_timeout(25)
+      if g.locator('.fin').count():return k
+      if g.locator('#pi,#ta').count()==0:
+        if g.evaluate("document.querySelector('#cz').scrollWidth>document.querySelector('#cz').clientWidth+1"):mal('ancho intro',g.inner_text('#cz h3')[:50])
+        g.click('#cb');continue
+      h=g.text_content('#cz h3');c=[e for e in EJ if n1(e['pide'])==n1(h)]
+      if len(c)>1:
+        q=n1(g.locator('#cz .sql').first.inner_text() or g.locator('#cz .sql').first.text_content()) if g.locator('#cz .sql').count() else '';v=n1(g.input_value('#ta')) if g.locator('#ta').count() else ''
+        tx=[n1(o) for o in g.locator('#pi .hielo').all_text_contents()]
+        c=[e for e in c if (e['tipo']=='predecir' and n1(e['sol'])==q) or (e['tipo']=='corregir' and n1(e['q'])==v) or (e['tipo'] in('completar','bloques') and sorted(n1(o) for o in e.get('op',e.get('bl')))==sorted(tx)) or (e['tipo']=='escribir' and g.locator('#ta').count() and not v)]
+      if not c:sh('perdido');mal('no la encuentro',repr(h),z['id']);raise SystemExit
+      e=c[0]
+      if k<fallas:g.click('#ay');g.wait_for_timeout(20)
+      if e['tipo']=='bloques':
+        r=n1(e['sol']);u=set();S=sorted(range(len(e['bl'])),key=lambda i:-len(e['bl'][i]))
+        while r:
+          i=next(i for i in S if i not in u and r.startswith(e['bl'][i]));u.add(i);g.locator('#pi .hielo').nth(i).click();r=r[len(e['bl'][i]):].strip()
+      elif 'op' in e:
+        for o in e['op']:
+          ok=n1(e['q'].replace('___',o))==n1(e['sol']) if e['tipo']=='completar' else g.evaluate("([x,o,d])=>{if(x.fijo)return x.fijo==o;const s=KSQL.exec(x.sol,d);return ({filas:''+s.filas.length,columnas:''+s.cols.length,valores:s.filas.map(f=>f[0]).join(', '),titulos:s.cols.join(', ')})[x.mide]==o}",[e,o,C['datos']])
+          if ok:g.locator('#pi .hielo').filter(has_text=re.compile('^'+re.escape(o)+'$')).click();break
+      else:g.fill('#ta',e['sol'])
+      if foto and e['id'] in foto:g.wait_for_timeout(250);sh(e['id'])
+      if g.evaluate("document.getElementById('cb').classList.contains('espera')"):mal('botón en espera con respuesta',e['id'])
+      if g.evaluate("document.querySelector('#cz').scrollWidth>document.querySelector('#cz').clientWidth+1"):mal('ancho',e['id'])
+      g.click('#cb');g.wait_for_timeout(25)
+      if g.get_attribute('#cp','class')!='bien':mal(e['id'],g.inner_text('#cd'));return -1
+      if foto and e['id'] in foto:g.wait_for_timeout(300);sh(e['id']+'-ok')
+      if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
+      g.click('#cb');k+=1
+  av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
+  FO={'sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3'}
+  abre()
+  for z in ([] if 'corto' in sys.argv else I):
+    C=json.load(open('../contenido/'+z['archivo']));T=len(C['lecciones'])-1;nodos=T+(T-1)//5+1
+    g.wait_for_timeout(500);print(z['nombre'],g.inner_text('#lv button[aria-pressed=true]').replace('\n',' ') if g.is_visible('#lv') else g.inner_text('#ct'))
+    if g.is_visible('#va'):g.click('#va')
+    g.wait_for_timeout(600);sh(z['id'])
+    for n in range(nodos-1):
+      g.click('#pb');juega(C,3 if n%2==0 else 0,FO);g.click('#cb');g.wait_for_timeout(120)
+    print('  antes del reto:',g.inner_text('#pt'),'|',g.inner_text('#pc') if g.is_visible('#pc') else 'abierto','|',g.inner_text('#cta'));v=0
+    while 'Buscar' in g.inner_text('#pb'):g.click('#pb');g.wait_for_timeout(250);g.click('#pb');juega(C);g.click('#cb');g.wait_for_timeout(120);v+=1
+    g.click('#pb');k=juega(C);g.wait_for_timeout(500);sh(z['id']+'-fin');print('  repetidas',v,'reto',k,'|',g.inner_text('.fin h3'),'|',g.inner_text('#cb'));g.click('#cb');g.wait_for_timeout(700)
+  a=av() if 'corto' not in sys.argv else dict(n={});print({k:(v['ya'],v.get('fin')) for k,v in a['n'].items()});sh('final')
+  # avance guardado con la versión anterior
+  g.evaluate("localStorage['kueri-avance']=JSON.stringify({ya:7,est:{0:3,1:2},rep:[{id:'sql-b-01-1',niv:0,para:'2020-01-01'}],racha:2,dia:''})");abre();g.click('#va');g.wait_for_timeout(500);print('avance anterior:',g.inner_text('#pn'),g.inner_text('#cta'))
+  # prueba para saltar de nivel
+  B0=json.load(open('../contenido/'+I[0]['archivo']));g.evaluate("localStorage.removeItem('kueri-avance')");abre();g.locator('#lv button').nth(1).click();g.click('#va');g.wait_for_timeout(300);juega(B0,2);print('prueba:',g.inner_text('.fin h3'),'|',g.inner_text('#cb'));g.click('#cb');g.wait_for_timeout(500);print('  llegó a',g.inner_text('#ct'))
+  # sin internet
+  g.evaluate("navigator.serviceWorker.ready.then(()=>1)");g.wait_for_timeout(800);sv.terminate();sv.wait();x.set_offline(True);abre();g.click('#va');g.wait_for_timeout(500);print('sin internet:',g.inner_text('#ct'),'|',g.inner_text('#pt'));b.close()
+finally:sv.kill()
+print('fallos',fallos);sys.exit(fallos>0)

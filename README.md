@@ -1,37 +1,33 @@
 # Kueri
 
-Aprende ciencia de datos jugando. Esta versión trae SQL básico completo: 25 lecciones, 4 repasos y un reto final.
+Aprende ciencia de datos jugando: https://heavyxxx.github.io/Kueri/
 
-## Publicarla en GitHub Pages
+Ya se puede jugar **SQL básico** (25 lecciones) y **SQL intermedio** (30 lecciones), con repasos, estrellas y un reto final por nivel.
 
-1. Crea un repositorio público en GitHub, por ejemplo `kueri`.
-2. Sube **todo el contenido de esta carpeta** a la raíz del repositorio.
-3. Entra a **Settings > Pages**.
-4. En **Source** elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`. Guarda.
-5. Espera unos minutos. Tu app queda en `https://TU-USUARIO.github.io/kueri/`.
+## Cómo está armado
 
-## Instalarla en el teléfono
-
-- **Android:** abre la dirección en Chrome. En **Cielo** aparece "Instalar Kueri en este dispositivo".
-- **iPhone:** ábrela en Safari, toca Compartir y luego Agregar a inicio.
-
-Ábrela una vez con internet. Después funciona sin conexión.
-
-## Archivos
-
-| Archivo | Qué es |
+| Carpeta | Qué es |
 |---|---|
-| `index.html` | La app completa, lista para publicarse |
-| `manifest.webmanifest` | Nombre, iconos y colores al instalarla |
+| `index.html` | La página y los planetas |
+| `app/` | Motor de SQL, juego y estilos |
+| `contenido/` | Las lecciones: un archivo por nivel y `indice.json`, que dice cuáles existen |
+| `herramientas/` | Donde se escriben y se prueban las lecciones |
 | `sw.js` | Hace que funcione sin internet |
-| `iconos/` | Iconos de la app |
-| `fuente/` | Motor de SQL, lecciones y estilos por separado, para seguir trabajando |
 
-Los archivos de `fuente/` ya están incluidos dentro de `index.html`. Cambiarlos ahí no modifica la app por sí solo.
+## Agregar un nivel
 
-## Actualizarla
+1. Se sube su archivo a `contenido/`.
+2. Se agrega su renglón a `contenido/indice.json`.
 
-Sube el nuevo `index.html` y cambia `VERSION` en `sw.js`.
+La app lo muestra sola, sin tocar nada más.
+
+## Revisar y preparar una versión
+
+```
+cd herramientas
+python3 publicar.py          # arma los paquetes y compara cada consulta con SQLite
+python3 jugar.py 390 844     # juega todos los niveles en un navegador
+```
 
 ## Avance
 
