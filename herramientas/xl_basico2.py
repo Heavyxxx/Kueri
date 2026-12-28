@@ -40,7 +40,7 @@ fx('¿Cuántos alumnos vinieron el lunes?',H(AS['f']+[['total',N,N,N,N]],'Asiste
 CT=H([['ciudad','producto','venta','','buscar','total'],['CDMX','Café',120,N,'CDMX',N],['Puebla','Té',80,N,'Puebla',N],['CDMX','Té',60,N,'Toluca',N],['Toluca','Café',150],['Puebla','Café',90]],'Ventas')
 lec('Condiciones en una celda',[
 I('En lugar de escribir "CDMX" dentro de la fórmula, apunta a una celda que lo diga. Cambias la celda y cambia la respuesta.',h=CT,en='F2',copia='F2:F4',fx='=SUMAR.SI($A$2:$A$6,E2,$C$2:$C$6)'),
-I('Para comparar con un número que está en una celda, pega el signo con &. Así: ">"&F1.',h=H([['venta','','mínimo',100],[120],[80],[150],['cuántas',N]]),en='B5',fx='=CONTAR.SI(A2:A4,">"&D1)')],[
+I('Para comparar con un número que está en una celda, pega el signo con &. Así: ">"&D1.',h=H([['venta','','mínimo',100],[120],[80],[150],['cuántas',N]]),en='B5',fx='=CONTAR.SI(A2:A4,">"&D1)')],[
 fx('Suma las ventas de cada ciudad de la lista.',CT,'F2','=SUMAR.SI($A$2:$A$6,E2,$C$2:$C$6)','La condición es E2. Los rangos van fijos.','Un tablero que contesta lo que le pidas.',copia='F2:F4'),
 fx('¿Cuántas ventas hizo cada ciudad?',CT,'F2','=CONTAR.SI($A$2:$A$6,E2)','CONTAR.SI con el rango fijo y E2.','La misma idea, contando.',copia='F2:F4'),
 fx('¿Cuál es la venta promedio de cada ciudad?',CT,'F2','=PROMEDIO.SI($A$2:$A$6,E2,$C$2:$C$6)','Es igual que SUMAR.SI, con PROMEDIO.SI.','Tres funciones, un solo molde.',copia='F2:F4'),

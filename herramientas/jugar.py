@@ -42,7 +42,7 @@ try:
                 tr=s[a:z]
                 if ho or '$' in tr or g.locator(f'#xw td[data-c="{tr.split(":")[0]}"]').count()==0:g.evaluate("t=>{const i=document.getElementById('fx');i.setRangeText(t,i.value.length,i.value.length,'end');i.dispatchEvent(new Event('input'))}",tr)
                 else:
-                  q=tr.split(':');g.locator('#xw').scroll_into_view_if_needed();c1=g.locator(f'#xw td[data-c="{q[0]}"]').bounding_box();c2=g.locator(f'#xw td[data-c="{q[-1]}"]').bounding_box();g.mouse.move(c1['x']+c1['width']/2,c1['y']+c1['height']/2);g.mouse.down()
+                  q=tr.split(':');g.locator('#xw').scroll_into_view_if_needed();g.locator(f'#xw td[data-c="{q[0]}"]').scroll_into_view_if_needed();c1=g.locator(f'#xw td[data-c="{q[0]}"]').bounding_box();c2=g.locator(f'#xw td[data-c="{q[-1]}"]').bounding_box();g.mouse.move(c1['x']+c1['width']/2,c1['y']+c1['height']/2);g.mouse.down()
                   if len(q)>1:g.mouse.move(c2['x']+c2['width']/2,c2['y']+c2['height']/2,steps=3)
                   g.mouse.up()
               p=z

@@ -21,7 +21,7 @@ fx('Quita la primera fila, la de los títulos, con EXCLUIR.',H([['nombre','edad'
 PR_=H([['pago n.º','saldo','interés','capital','','préstamo',12000],[1,N,N,N,N,'tasa anual',.24],[2,N,N,N,N,'meses',6],[3,N,N,N,N,'mensualidad','=-PAGO(G2/12,G3,G1)']],'Crédito',fmt={'B':'$','C':'$','D':'$','G1':'$0','G2':'%','G4':'$'},verf=[])
 def PX(b=(N,N,N),c=(N,N,N)): return H([[*f[:1],(b[i-1] if i else f[1]),(c[i-1] if i else f[2]),*f[3:]] for i,f in enumerate(PR_['f'])],'Crédito',fmt=PR_['fmt'])
 lec('A dónde se va cada pago',[
-I('De cada mensualidad, una parte es interés y otra baja tu deuda. Al principio casi todo es interés. PAGOINT y PAGOPRIN lo separan.',h=PX(),en='C2',copia='C2:C4',fx='=-PAGOINT($G$2/12,A2,$G$3,$G$1)')],[
+I('De cada mensualidad, una parte es interés y otra baja tu deuda. Al principio pagas más interés, y cada mes un poco menos. PAGOINT y PAGOPRIN lo separan.',h=PX(),en='C2',copia='C2:C4',fx='=-PAGOINT($G$2/12,A2,$G$3,$G$1)')],[
 fx('¿Cuánto interés pagas en cada mes? Ponlo positivo.',PX(),'C2','=-PAGOINT($G$2/12,A2,$G$3,$G$1)','Tasa entre 12, número de pago, total de pagos y préstamo. Todo fijo menos A2.','Cada mes pagas menos interés, porque debes menos.',copia='C2:C4',no='El orden es: tasa/12, número de pago, meses y préstamo. Con menos al inicio.'),
 fx('¿Cuánto baja tu deuda en cada pago?',PX(),'D2','=-PAGOPRIN($G$2/12,A2,$G$3,$G$1)','Lo mismo, con PAGOPRIN.','Interés más capital siempre da la mensualidad.',copia='D2:D4'),
 fx('Hazlo a mano: el interés de un mes es el saldo por la tasa entre 12.',H([['mes','saldo','interés','','tasa anual',.24],[1,12000,N],[2,10097.69,N]],'Crédito',fmt={'B':'$','C':'$','F':'%'}),'C2','=B2*$F$1/12','Saldo por $F$1 entre 12.','Ya no hay magia: es una multiplicación.',copia='C2:C3'),
