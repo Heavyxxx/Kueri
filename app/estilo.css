@@ -131,3 +131,5 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 
 .tb .mas{font-size:15px;color:var(--gris);padding-top:7px}.tb+.tb{margin-top:20px}#cz .arma+.pila{padding-bottom:4px}
 #cp:not([class=""]) .ayuda{margin-left:88px;margin-bottom:0}
+/* interruptores de sonido: el planeta se mueve por su órbita */
+.sw{width:100%;align-items:center;min-height:56px}.sw i{position:relative;width:54px;height:30px;border-radius:15px;background:#D5DCEA;transition:background .25s}.sw i::before{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(10,20,60,.28);transition:transform .28s cubic-bezier(.2,.9,.3,1.2)}.sw[aria-checked=true] i{background:var(--tinta)}.sw[aria-checked=true] i::before{transform:translateX(24px);background:#FF8A4C}

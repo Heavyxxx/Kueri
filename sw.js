@@ -1,7 +1,7 @@
 // Guarda Kueri en el teléfono para que funcione sin internet.
 // herramientas/publicar.py cambia VERSION y BASE cada vez que se publica.
-const VERSION = 'kueri-857dba06';
-const BASE = ["./", "index.html", "manifest.webmanifest", "app/estilo.css?v=24624631", "app/motor.js?v=4672e323", "app/app.js?v=3da44fa0", "contenido/indice.json", "contenido/sql-basico.json", "contenido/sql-intermedio.json", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png"];
+const VERSION = 'kueri-9552331a';
+const BASE = ["./", "index.html", "manifest.webmanifest", "app/estilo.css?v=b985236b", "app/motor.js?v=4672e323", "app/sonido.js?v=8201c863", "app/app.js?v=78babc16", "contenido/indice.json", "contenido/sql-basico.json", "contenido/sql-intermedio.json", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png"];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(BASE.map(u => new Request(u, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

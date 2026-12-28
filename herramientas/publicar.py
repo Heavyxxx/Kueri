@@ -10,7 +10,7 @@ for z in I['niveles']:
     if p.returncode: sys.exit(p.stdout+p.stderr)
 h=lambda f:hashlib.sha1(open('../'+f,'rb').read()).hexdigest()[:8]
 s=open('../index.html').read();A=[]
-for f in('app/estilo.css','app/motor.js','app/app.js'):
+for f in('app/estilo.css','app/motor.js','app/sonido.js','app/app.js'):
   s=re.sub(re.escape(f)+r'(\?v=\w+)?',f+'?v='+h(f),s);A.append(f+'?v='+h(f))
 open('../index.html','w').write(s)
 B=['./','index.html','manifest.webmanifest',*A,'contenido/indice.json',*('contenido/'+z['archivo'] for z in I['niveles']),'iconos/icono-180.png','iconos/icono-192.png','iconos/icono-512.png']
