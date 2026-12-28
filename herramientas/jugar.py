@@ -23,7 +23,7 @@ try:
       if len(c)>1:
         q=n1(g.locator('#cz .sql').first.inner_text() or g.locator('#cz .sql').first.text_content()) if g.locator('#cz .sql').count() else '';v=n1(g.input_value('#ta')) if g.locator('#ta').count() else ''
         tx=[n1(o) for o in g.locator('#pi .hielo').all_text_contents()]
-        c=[e for e in c if (e['tipo']=='predecir' and n1(e['sol'])==q) or (e['tipo']=='corregir' and n1(e['q'])==v) or (e['tipo'] in('completar','bloques') and sorted(n1(o) for o in e.get('op',e.get('bl')))==sorted(tx)) or (e['tipo']=='escribir' and g.locator('#ta').count() and not v)]
+        c=[e for e in c if (e['tipo']=='predecir' and n1(e.get('ver',e['sol']))==q) or (e['tipo']=='corregir' and n1(e['q'])==v) or (e['tipo'] in('completar','bloques') and sorted(n1(o) for o in e.get('op',e.get('bl')))==sorted(tx)) or (e['tipo']=='escribir' and g.locator('#ta').count() and not v)]
       if not c:sh('perdido');mal('no la encuentro',repr(h),z['id']);raise SystemExit
       e=c[0]
       if k<fallas:g.click('#ay');g.wait_for_timeout(20)
@@ -45,7 +45,7 @@ try:
       if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
       g.click('#cb');k+=1
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
-  FO={'sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3'}
+  FO={'sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2'}
   abre()
   for z in ([] if 'corto' in sys.argv else I):
     C=json.load(open('../contenido/'+z['archivo']));T=len(C['lecciones'])-1;nodos=T+(T-1)//5+1
@@ -57,7 +57,7 @@ try:
     print('  antes del reto:',g.inner_text('#pt'),'|',g.inner_text('#pc') if g.is_visible('#pc') else 'abierto','|',g.inner_text('#cta'));v=0
     while 'Buscar' in g.inner_text('#pb'):g.click('#pb');g.wait_for_timeout(250);g.click('#pb');juega(C);g.click('#cb');g.wait_for_timeout(120);v+=1
     g.click('#pb');k=juega(C);g.wait_for_timeout(500);sh(z['id']+'-fin');print('  repetidas',v,'reto',k,'|',g.inner_text('.fin h3'),'|',g.inner_text('#cb'));g.click('#cb');g.wait_for_timeout(700)
-  a=av() if 'corto' not in sys.argv else dict(n={});print({k:(v['ya'],v.get('fin')) for k,v in a['n'].items()});sh('final')
+  g.wait_for_timeout(600);a=av() if 'corto' not in sys.argv else dict(n={});print({k:(v['ya'],v.get('fin')) for k,v in a['n'].items()});sh('final')
   # avance guardado con la versión anterior
   g.evaluate("localStorage['kueri-avance']=JSON.stringify({ya:7,est:{0:3,1:2},rep:[{id:'sql-b-01-1',niv:0,para:'2020-01-01'}],racha:2,dia:''})");abre();g.click('#va');g.wait_for_timeout(500);print('avance anterior:',g.inner_text('#pn'),g.inner_text('#cta'))
   # prueba para saltar de nivel

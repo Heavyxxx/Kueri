@@ -1,4 +1,5 @@
 {"niveles": [
  {"id": "sql-basico", "mundo": 0, "nivel": 0, "nombre": "SQL básico", "tema": "hielo", "archivo": "sql-basico.json"},
- {"id": "sql-intermedio", "mundo": 0, "nivel": 1, "nombre": "SQL intermedio", "tema": "aurora", "archivo": "sql-intermedio.json", "pide": "sql-basico"}
+ {"id": "sql-intermedio", "mundo": 0, "nivel": 1, "nombre": "SQL intermedio", "tema": "aurora", "archivo": "sql-intermedio.json", "pide": "sql-basico"},
+ {"id": "sql-avanzado", "mundo": 0, "nivel": 2, "nombre": "SQL avanzado", "tema": "amanecer", "archivo": "sql-avanzado.json", "pide": "sql-intermedio"}
 ]}

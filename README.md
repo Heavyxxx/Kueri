@@ -2,7 +2,7 @@
 
 Aprende ciencia de datos jugando: https://heavyxxx.github.io/Kueri/
 
-Ya se puede jugar **SQL básico** (25 lecciones) y **SQL intermedio** (30 lecciones), con repasos, estrellas y un reto final por nivel.
+Ya se puede jugar **SQL básico** (25 lecciones), **SQL intermedio** (30) y **SQL avanzado** (25), con repasos, estrellas y un reto final por nivel.
 
 ## Cómo está armado
 
