@@ -45,7 +45,7 @@ try:
       if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
       g.click('#cb');k+=1
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
-  FO={'sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
+  FO={'sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
   abre()
   solo=[a[5:] for a in sys.argv if a.startswith('solo=')];mu=0
   for z in ([] if 'corto' in sys.argv else [z for z in I if not solo or z['id'].startswith(solo[0])]):
