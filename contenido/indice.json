@@ -10,5 +10,8 @@
  {"id": "estadistica-avanzado", "mundo": 2, "nivel": 2, "nombre": "Estadística avanzada", "tema": "orquidea", "archivo": "estadistica-avanzado.json", "pide": "estadistica-intermedio"},
  {"id": "excel-basico", "mundo": 3, "nivel": 0, "nombre": "Excel básico", "tema": "trigo", "archivo": "excel-basico.json"},
  {"id": "excel-intermedio", "mundo": 3, "nivel": 1, "nombre": "Excel intermedio", "tema": "huerto", "archivo": "excel-intermedio.json", "pide": "excel-basico"},
- {"id": "excel-avanzado", "mundo": 3, "nivel": 2, "nombre": "Excel avanzado", "tema": "globos", "archivo": "excel-avanzado.json", "pide": "excel-intermedio"}
+ {"id": "excel-avanzado", "mundo": 3, "nivel": 2, "nombre": "Excel avanzado", "tema": "globos", "archivo": "excel-avanzado.json", "pide": "excel-intermedio"},
+ {"id": "git-basico", "mundo": 4, "nivel": 0, "nombre": "Terminal y Git básico", "tema": "cueva", "archivo": "git-basico.json", "pide": "sql-basico"},
+ {"id": "git-intermedio", "mundo": 4, "nivel": 1, "nombre": "Git intermedio", "tema": "bosque", "archivo": "git-intermedio.json", "pide": "git-basico"},
+ {"id": "git-avanzado", "mundo": 4, "nivel": 2, "nombre": "Git avanzado", "tema": "biblioteca", "archivo": "git-avanzado.json", "pide": "git-intermedio"}
 ]}
