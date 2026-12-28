@@ -6,5 +6,6 @@
  {"id": "python-intermedio", "mundo": 1, "nivel": 1, "nombre": "Python intermedio", "tema": "ambar", "archivo": "python-intermedio.json", "pide": "python-basico"},
  {"id": "python-avanzado", "mundo": 1, "nivel": 2, "nombre": "Python avanzado", "tema": "geoda", "archivo": "python-avanzado.json", "pide": "python-intermedio"},
  {"id": "estadistica-basico", "mundo": 2, "nivel": 0, "nombre": "Estadística básica", "tema": "valle", "archivo": "estadistica-basico.json", "pide": "sql-basico"},
- {"id": "estadistica-intermedio", "mundo": 2, "nivel": 1, "nombre": "Estadística intermedia", "tema": "laguna", "archivo": "estadistica-intermedio.json", "pide": "estadistica-basico"}
+ {"id": "estadistica-intermedio", "mundo": 2, "nivel": 1, "nombre": "Estadística intermedia", "tema": "laguna", "archivo": "estadistica-intermedio.json", "pide": "estadistica-basico"},
+ {"id": "estadistica-avanzado", "mundo": 2, "nivel": 2, "nombre": "Estadística avanzada", "tema": "orquidea", "archivo": "estadistica-avanzado.json", "pide": "estadistica-intermedio"}
 ]}
