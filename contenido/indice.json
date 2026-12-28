@@ -4,5 +4,6 @@
  {"id": "sql-avanzado", "mundo": 0, "nivel": 2, "nombre": "SQL avanzado", "tema": "amanecer", "archivo": "sql-avanzado.json", "pide": "sql-intermedio"},
  {"id": "python-basico", "mundo": 1, "nivel": 0, "nombre": "Python básico", "tema": "lava", "archivo": "python-basico.json", "pide": "sql-basico"},
  {"id": "python-intermedio", "mundo": 1, "nivel": 1, "nombre": "Python intermedio", "tema": "ambar", "archivo": "python-intermedio.json", "pide": "python-basico"},
- {"id": "python-avanzado", "mundo": 1, "nivel": 2, "nombre": "Python avanzado", "tema": "geoda", "archivo": "python-avanzado.json", "pide": "python-intermedio"}
+ {"id": "python-avanzado", "mundo": 1, "nivel": 2, "nombre": "Python avanzado", "tema": "geoda", "archivo": "python-avanzado.json", "pide": "python-intermedio"},
+ {"id": "estadistica-basico", "mundo": 2, "nivel": 0, "nombre": "Estadística básica", "tema": "valle", "archivo": "estadistica-basico.json", "pide": "sql-basico"}
 ]}

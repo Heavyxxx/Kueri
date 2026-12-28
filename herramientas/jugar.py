@@ -2,7 +2,7 @@
 import json,re,subprocess,sys,time
 from playwright.sync_api import sync_playwright as P
 W,H=int(sys.argv[1]),int(sys.argv[2]);I=json.load(open('../contenido/indice.json'))['niveles'];sv=subprocess.Popen([sys.executable,'-m','http.server',str(8200+W%100),'--bind','127.0.0.1'],cwd='..',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1);U=f'http://127.0.0.1:{8200+W%100}/'
-n1=lambda s:re.sub(r'\s+',' ',s.replace('\xa0',' ')).strip();fallos=0
+n1=lambda s:re.sub(r'\s+',' ',s.replace('\xa0',' ')).strip();fallos=0;VI=set();IN=[]
 def mal(*a):
   global fallos;fallos+=1;print('FALLO',*a)
 try:
@@ -16,6 +16,31 @@ try:
     while True:
       g.wait_for_timeout(25)
       if g.locator('.fin').count():return k
+      if C.get('motor')=='est':
+        i=g.evaluate("document.querySelector('#cz').dataset.e||''")
+        an=g.evaluate("document.querySelector('#cz').scrollWidth>document.querySelector('#cz').clientWidth+1")
+        if an: mal('ancho',i or g.inner_text('#cz h3')[:40])
+        fu=g.evaluate("[...document.querySelectorAll('.gd svg')].flatMap(s=>{const b=s.getBoundingClientRect(),t=[...s.querySelectorAll('text')].map(x=>[x.textContent,x.getBoundingClientRect()]),r=[];t.forEach(([a,p],i)=>{if(p.left<b.left-9||p.right>b.right+9)r.push('fuera: '+a);t.slice(i+1).forEach(([c,q])=>{if(Math.min(p.right,q.right)-Math.max(p.left,q.left)>2&&Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top)>5)r.push('encima: '+a+' / '+c)})});return r})")
+        if fu and (i or g.inner_text('#cz h3')) not in VI: VI.add(i or g.inner_text('#cz h3'));mal('texto',i or g.inner_text('#cz h3')[:50],fu[:3])
+        if not i:
+          if foto and 'intros' in sys.argv:g.wait_for_timeout(900);sh('in%03d'%len(IN));IN.append(1)
+          g.click('#cb');continue
+        e=next(e for e in EJ if e['id']==i)
+        if k<fallas:g.click('#ay');g.wait_for_timeout(20)
+        t=e['tipo']
+        if t=='numero':g.fill('#nu',str(e['sol']))
+        elif t=='elegir':g.locator('#pi .hielo').nth(g.locator('#pi .hielo').all_text_contents().index(e['sol'])).click()
+        elif t=='tocar':g.locator(f'.tq[data-i="{e["sol"]}"]').first.click()
+        elif t=='ordenar':
+          for o in e['sol']:g.locator('#pi .hielo').nth(e['bl'].index(o)).click()
+        else:g.evaluate("([a,b,c,x])=>{const m=document.getElementById('mo');for(let v=a;v<=b;v+=c){m.value=v;m.dispatchEvent(new Event('input'));const q=GRAF.cuenta(x.meta[0],GRAF.con(x,+m.value));if(q>=x.meta[1]&&q<=x.meta[2])break}}",[*e['r'][:3],e])
+        if foto and e['id'] in foto:g.wait_for_timeout(900);sh(e['id'])
+        if g.evaluate("document.getElementById('cb').classList.contains('espera')"):mal('botón en espera con respuesta',i)
+        g.click('#cb');g.wait_for_timeout(25)
+        if g.get_attribute('#cp','class')!='bien':mal(i,g.inner_text('#cd'));return -1
+        if foto and e['id'] in foto:g.wait_for_timeout(300);sh(e['id']+'-ok')
+        if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',i)
+        g.click('#cb');k+=1;continue
       if g.locator('#pi,#ta').count()==0:
         if g.evaluate("document.querySelector('#cz').scrollWidth>document.querySelector('#cz').clientWidth+1"):mal('ancho intro',g.inner_text('#cz h3')[:50])
         g.click('#cb');continue
@@ -45,7 +70,7 @@ try:
       if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
       g.click('#cb');k+=1
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
-  FO={'sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
+  FO={'est-b-01-2','est-b-06-2','est-b-06-1','est-b-04-1','est-b-07-1','est-b-13-2','est-b-15-1','est-b-15-4','est-b-16-1','est-b-21-2','est-b-23-4','est-b-25-1','est-b-19-1','est-b-05-5','est-b-22-2','est-b-05-4','est-b-09-2','est-b-19-5','sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
   abre()
   solo=[a[5:] for a in sys.argv if a.startswith('solo=')];mu=0
   for z in ([] if 'corto' in sys.argv else [z for z in I if not solo or z['id'].startswith(solo[0])]):
