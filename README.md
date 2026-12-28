@@ -2,7 +2,7 @@
 
 Aprende ciencia de datos jugando: https://heavyxxx.github.io/Kueri/
 
-Ya se puede jugar **SQL** completo (80 lecciones en tres niveles) y **Python básico** (35), con repasos, estrellas y un reto final por nivel.
+Ya se puede jugar **SQL** completo (80 lecciones en tres niveles), **Python básico** (35) y **Python intermedio** (35, con archivos, fechas, clases y las primeras tablas de pandas), con repasos, estrellas y un reto final por nivel.
 
 ## Cómo está armado
 
