@@ -1,6 +1,6 @@
 // Guarda Kueri en el teléfono para que funcione sin internet.
 // Cambia VERSION cada vez que publiques cambios.
-const VERSION = 'kueri-4946ed2b';
+const VERSION = 'kueri-a90aba49';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));

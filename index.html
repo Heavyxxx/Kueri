@@ -7,6 +7,8 @@
 <link rel="apple-touch-icon" href="iconos/icono-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kueri">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<script>/* Teléfono con "Sitio para computadoras" activado: el navegador finge una pantalla ancha. Se agranda todo para que se vea normal. */
+(()=>{const h=document.documentElement,f=()=>{const w=Math.min(screen.width,screen.height),z=matchMedia("(pointer:coarse)").matches&&w<600&&innerWidth>=600&&innerWidth<innerHeight?innerWidth/w:0;h.classList.toggle("ancho",!!z);h.style.setProperty("--z",z||1)};f();addEventListener("resize",f)})()</script>
 <style>
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 :root{color-scheme:light;--tinta:#17204D;--gris:#4C5680;--hilo:rgba(23,32,77,.2)}
@@ -15,6 +17,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:
 button:focus-visible{outline:2px solid var(--tinta);outline-offset:4px;border-radius:3px}
 #tel{position:relative;width:100vw;height:100dvh;overflow:clip;background:#EAF6FF}
 @media (min-width:600px){#tel{width:390px;height:min(844px,96dvh);border-radius:44px;box-shadow:0 0 0 9px #17204D}}
+.ancho #tel{zoom:var(--z);width:calc(100vw/var(--z));height:calc(100dvh/var(--z));border-radius:0;box-shadow:none}
 .pan{position:absolute;inset:0;visibility:hidden}#tel[data-p=inicio] #inicio,#tel[data-p=app] #app,#tel[data-p=mundos] #mundos,#tel.cruza #app{visibility:visible}
 /* teléfono de muestra */
 #inicio{padding:max(64px,9dvh) 28px 28px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#DCE9F8,#F3E9EE)}
