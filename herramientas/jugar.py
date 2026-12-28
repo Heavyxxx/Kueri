@@ -34,6 +34,7 @@ try:
         elif t=='ordenar':
           for o in e['sol']:g.locator('#pi .hielo').nth(e['bl'].index(o)).click()
         else:g.evaluate("([a,b,c,x])=>{const m=document.getElementById('mo');for(let v=a;v<=b;v+=c){m.value=v;m.dispatchEvent(new Event('input'));const q=GRAF.cuenta(x.meta[0],GRAF.con(x,+m.value));if(q>=x.meta[1]&&q<=x.meta[2])break}}",[*e['r'][:3],e])
+        if t=='mover' and k>0 and g.evaluate("(g=>g&&g.getBoundingClientRect().bottom>document.getElementById('cp').getBoundingClientRect().top+4)(document.getElementById('mo'))"):mal('control escondido',i)
         if foto and e['id'] in foto:g.wait_for_timeout(900);sh(e['id'])
         if g.evaluate("document.getElementById('cb').classList.contains('espera')"):mal('botón en espera con respuesta',i)
         g.click('#cb');g.wait_for_timeout(25)
@@ -70,7 +71,7 @@ try:
       if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
       g.click('#cb');k+=1
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
-  FO={'est-b-01-2','est-b-06-2','est-b-06-1','est-b-04-1','est-b-07-1','est-b-13-2','est-b-15-1','est-b-15-4','est-b-16-1','est-b-21-2','est-b-23-4','est-b-25-1','est-b-19-1','est-b-05-5','est-b-22-2','est-b-05-4','est-b-09-2','est-b-19-5','sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
+  FO={'est-i-02-3','est-i-05-4','est-i-08-2','est-i-09-4','est-i-09-6','est-i-10-1','est-i-12-2','est-i-16-3','est-i-16-5','est-i-22-1','est-i-22-5','est-i-23-4','est-i-24-3','est-i-18-4','est-i-19-4','est-i-15-5','est-b-01-2','est-b-06-2','est-b-06-1','est-b-04-1','est-b-07-1','est-b-13-2','est-b-15-1','est-b-15-4','est-b-16-1','est-b-21-2','est-b-23-4','est-b-25-1','est-b-19-1','est-b-05-5','est-b-22-2','est-b-05-4','est-b-09-2','est-b-19-5','sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
   abre()
   solo=[a[5:] for a in sys.argv if a.startswith('solo=')];mu=0
   for z in ([] if 'corto' in sys.argv else [z for z in I if not solo or z['id'].startswith(solo[0])]):

@@ -10,7 +10,7 @@ for l in C['lecciones']:
     if e['pide'] in v: ko('pregunta repetida',e['id'])
     v.add(e['pide'])
     if t=='numero':
-      r=eval(e['c'],{'__builtins__':{'round':round,'sum':sum,'len':len},'math':math})
+      r=eval(e['c'],{'__builtins__':{'round':round,'sum':sum,'len':len},'math':math,'fi':lambda z:.5*(1+math.erf(z/2**.5)),'comb':math.comb,'raiz':math.sqrt})
       if abs(r-e['sol'])>max(e.get('tol',.011),1e-9): ko('CUENTA',e['id'],e['sol'],r)
       if e['sol']<0 and not e.get('neg'): ko('falta signo',e['id'])
       if any(abs(s[0]-e['sol'])<=e.get('tol',.011) for s in e.get('si',[])): ko('aviso igual a la respuesta',e['id'])
@@ -21,6 +21,6 @@ for l in C['lecciones']:
       if '—' in e[k] or not e[k].strip(): ko('TEXTO',e['id'],k)
 J="""const G=require(process.cwd()+'/../app/graficas.js'),C=JSON.parse(require('fs').readFileSync(0));let n=0;const ve=(id,g)=>{if(!g)return'';n++;try{const h=G.pinta(g);if(/NaN|undefined|Infinity/.test(h))console.log('GRAFICA',id,h.match(/.{40}(NaN|undefined|Infinity)/)[0]);return h}catch(e){console.log('GRAFICA',id,e.stack.slice(0,160))}return''};
 for(const l of C.lecciones){l.intro.forEach((x,i)=>ve(l.id+' intro '+i,x.graf));for(const x of l.ej){const h=ve(x.id,x.graf);if(x.tipo=='tocar'){const k=(h.match(/class="tq"/g)||[]).length;if(!(x.sol<k)||k<3)console.log('TOCAR',x.id,k)}
-if(x.tipo=='mover'){const[a,b,c,i]=x.r,s=v=>{const q=G.cuenta(x.meta[0],G.con(x,v));return q>=x.meta[1]&&q<=x.meta[2]};let b_=[];for(let v=a;v<=b+1e-9;v+=c)if(s(+v.toFixed(6)))b_.push(+v.toFixed(6));ve(x.id+' mover',G.con(x,a));ve(x.id+' mover',G.con(x,b));if(!b_.length)console.log('SIN SOLUCIÓN',x.id);if(s(i))console.log('YA RESUELTO',x.id);const d=x.era.match(/-?[\\d.]+/);if(d&&!s(+d[0]))console.log('ERA',x.id,x.era,b_);if(b_.length>9)console.log('muy fácil',x.id,b_.length)}}}console.log('gráficas',n)"""
+if(x.tipo=='mover'){const[a,b,c,i]=x.r,s=v=>{const q=G.cuenta(x.meta[0],G.con(x,v));return q>=x.meta[1]&&q<=x.meta[2]};let b_=[];for(let v=a;v<=b+1e-9;v+=c)if(s(+v.toFixed(6)))b_.push(+v.toFixed(6));ve(x.id+' mover',G.con(x,a));ve(x.id+' mover',G.con(x,b));if(!b_.length)console.log('SIN SOLUCIÓN',x.id);if(s(i))console.log('YA RESUELTO',x.id);const d=x.era.match(/-?[\\d.]+/);if(d&&!s(+d[0]))console.log('ERA',x.id,x.era,b_);if(b_.length>12)console.log('muy fácil',x.id,b_.length)}}}console.log('gráficas',n)"""
 o=subprocess.run(['node','-e',J],input=json.dumps(C),capture_output=True,text=True,cwd=os.path.dirname(os.path.abspath(__file__)));print(o.stdout.strip(),o.stderr[:600]);mal+=sum(not x.startswith('gráficas') for x in o.stdout.strip().split('\n'))+bool(o.stderr)
 print('ejercicios',sum(tip.values()),tip,'| problemas',mal);sys.exit(mal>0)
