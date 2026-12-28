@@ -96,6 +96,7 @@ co('Une grafica a main y sube.',['git switch main','git merge grafica','git push
 el('Quieres que se vea como página web, gratis. ¿Qué usas?','GitHub Pages',['GitHub Pages','Git stash','Un correo'],'Es lo mismo que usa Kueri.','Ideal para mostrar tus gráficas.'),
 co('Revisa que todo quedó guardado y arriba.','git status','git status','“Up to date” y “clean”: puedes cerrar tranquilo.',pre=G0+['git remote add origin '+U,'git push -u origin main'])],te=['git init','git add','git commit','git remote','git push','git switch','git merge','git status','echo','touch'])
 JI=XX
+exec(open('git_intermedio2.py').read())
 L.append(dict(id='git-i-jefe',nombre='El nudo del bosque',intro=[],ej=[
 co('Echaste a perder leeme.md. Recupéralo.','git restore leeme.md','git restore.','Uno menos.',pre=B+['echo "zzz" > leeme.md']),
 co('Crea la rama raiz y cámbiate a ella.','git switch -c raiz','git switch -c','Terreno nuevo.',pre=B),

@@ -62,6 +62,7 @@ def compara(E):
       if NOSALE.search(l) or l in e.get('nosale',()): continue
       if nor(a,l)!=nor(b,l): mal+=1;print('SALE DISTINTO',e['id'],'$',l,'\n   Kueri:',nor(a,l)[:14],'\n   real: ',nor(b,l)[:14])
     mf={p:(None if x.get('d') else x['t']) for p,x in S['fs'].items() if p not in('/','/home','/home/ana') and not p.endswith('/.git')}
+    ha=lambda D:{k:re.sub(r'(>>>>>>> )[0-9a-f]{40}',r'\1#',v) if v else v for k,v in D.items()};mf=ha(mf);fs=ha(fs)
     if mf!=fs: mal+=1;print('ARCHIVOS DISTINTOS',e['id'],[(p,mf.get(p,'-'),fs.get(p,'-')) for p in {*mf,*fs} if mf.get(p,'-')!=fs.get(p,'-')][:4])
     if {*rep}!={*S['rep']}: mal+=1;print('REPOS DISTINTOS',e['id'],[*rep],[*S['rep']])
     else:

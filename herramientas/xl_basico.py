@@ -142,6 +142,7 @@ fx('¿Cuántos meses cumpliste la meta?',H([['mes','ahorro','¿meta?'],['Enero',
 el('¿Qué gráfica muestra mejor cómo cambió tu ahorro cada mes?','Una de línea o de columnas',['Una de línea o de columnas','Un pastel','Una de dispersión'],'El tiempo va de izquierda a derecha.','En Excel: selecciona la tabla y presiona Alt+F1.',graf=ba(['Enero','Febrero','Marzo'],[2500,800,3500],'Ahorro',pre='$'))],fn=['SUMA','SI','CONTAR.SI'])
 Z=H([['vendedor','zona','ventas','meta','bono'],['Ana','Norte',5200,5000,N],['Leo','Sur',3900,4500,N],['Eva','Norte',6100,5000,N],['Mar','Sur',4700,4500,N]],'Equipo',fmt={'C':'$0','D':'$0','E':'$0'})
 Z2=H(Z['f']+[['resultado',N,N,N,N]],'Equipo',fmt=Z['fmt'])
+exec(open('xl_basico2.py').read())
 L.append(dict(id='xl-b-jefe',nombre='El molino mayor',intro=[],ej=[
 fx('Suma todas las ventas del equipo.',Z2,'C6','=SUMA(C2:C5)','SUMA de C2 a C5.','Calentamiento.'),
 fx('Da 5% de sus ventas a quien llegó a su meta, y 0 a los demás.',Z,'E2','=SI(C2>=D2,C2*5%,0)','Compara C2 con D2. Si cumple, C2 por 5%.','Cada quien contra su propia meta.',copia='E2:E5',te=['>=','5%']),

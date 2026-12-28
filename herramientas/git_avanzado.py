@@ -76,6 +76,7 @@ el('¿Qué significa 0 7 * * 1 en cron?','Los lunes a las 7:00',['Los lunes a la
 el('¿Qué hace GitHub Actions?','Ejecuta tareas en la nube cuando pasa algo en tu repositorio',['Ejecuta tareas en la nube cuando pasa algo en tu repositorio','Dibuja gráficas','Guarda contraseñas en público'],'Por ejemplo, al hacer push.','Puede probar tu código o publicar tu página sola.'),
 co('Entrega: guarda todo con el mensaje Automatizo el reporte, y marca v1.0.',['git add .','git commit -m "Automatizo el reporte"','git tag v1.0'],'add, commit y tag.','Código, datos y versión: un proyecto profesional.',pre=AU+['echo "wc -l datos/ene.csv" > junta.sh']),
 ok('Ordena un reporte automático.',['cron lo despierta','El guion junta los datos','Python hace la gráfica','Se publica el resultado'],'Primero algo lo despierta.','Terminal, Git y Python trabajando juntos.')],te=['grep','echo','chmod','git add','git commit','git tag','>','+x'])
+exec(open('git_avanzado2.py').read())
 L.append(dict(id='git-a-jefe',nombre='La biblioteca del tiempo',intro=[],ej=[
 co('Corrige el último mensaje. Debe decir: Agrego el pan dulce','git commit --amend -m "Agrego el pan dulce"','--amend -m','Arreglado.',pre=B2),
 co('La última versión está publicada y rompió algo. Deshazla sin borrar la historia.','git revert HEAD --no-edit','git revert HEAD --no-edit','Como profesional.',pre=B3),

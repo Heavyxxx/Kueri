@@ -107,7 +107,7 @@ co('Ya modificaste precios.csv. Guárdalo en un paso con -am y el mensaje: Agreg
 nu('Hiciste git init, 3 git add y 2 git commit. ¿Cuántas versiones hay en la historia?',2,'2','Solo el commit guarda versiones.','add prepara, commit guarda.'),
 el('En git diff ves una línea roja con − y una verde con +. ¿Qué pasó?','Se cambió una línea',['Se cambió una línea','Se borró el archivo','Hay un error'],'Git muestra la vieja y la nueva.','Un cambio es quitar la vieja y poner la nueva.')],te=['git log','git diff','git show','git status','git commit','--oneline'])
 lec('Proyecto: tu primer repositorio',[
-I('Vas a hacer lo que se hace al empezar cualquier proyecto de datos: carpetas ordenadas, un leeme y todo guardado con Git.',ok_=1) if 0 else I('Vas a hacer lo que se hace al empezar cualquier proyecto de datos: carpetas ordenadas, un leeme y todo guardado con Git.')],[
+I('Vas a hacer lo que se hace al empezar cualquier proyecto de datos: carpetas ordenadas, un leeme y todo guardado con Git.')],[
 co('Crea la carpeta analisis y, dentro, las carpetas datos y codigo. Quédate en analisis.',['mkdir analisis','cd analisis','mkdir datos codigo'],'mkdir analisis, cd analisis y mkdir datos codigo.','Datos por un lado y código por otro.',pre=[]),
 co('Crea leeme.md con el texto: # Ventas de enero','echo "# Ventas de enero" > leeme.md','echo, el texto entre comillas, > y el archivo.','El # es un título en Markdown.',pre=['mkdir -p analisis/datos analisis/codigo'],cwd='analisis'),
 co('Enciende Git y guarda todo con el mensaje: Empiezo el proyecto',['git init','git add .','git commit -m "Empiezo el proyecto"'],'init, add y commit.','Tu proyecto ya tiene historia.',pre=['mkdir -p analisis/codigo','echo "# Ventas de enero" > analisis/leeme.md','echo "print(1)" > analisis/codigo/uno.py'],cwd='analisis'),
@@ -115,6 +115,7 @@ co('Agrega la línea Datos de la tienda al final de leeme.md y guarda con el men
 el('Git no muestra tu carpeta datos en git status. ¿Por qué?','Está vacía',['Está vacía','Se borró','Git no acepta carpetas'],'Git guarda archivos.','Cuando tenga un archivo, aparecerá.'),
 el('¿Cada cuánto conviene hacer un commit?','Cada vez que terminas algo pequeño que funciona',['Cada vez que terminas algo pequeño que funciona','Una vez al mes','Solo al terminar todo'],'Piensa en los puntos donde te gustaría volver.','Son como los puntos de guardado de un juego.')],te=['mkdir','cd','echo','git init','git add','git commit','.'])
 JB=['mkdir archivo','cd archivo','echo "error de red" > registro.txt','echo "todo bien" >> registro.txt','echo "error de disco" >> registro.txt','echo "error de red" >> registro.txt','echo "viejo" > borrar.txt']
+exec(open('git_basico2.py').read())
 L.append(dict(id='git-b-jefe',nombre='La cueva de los comandos',intro=[],ej=[
 co('Crea la carpeta respaldo y copia registro.txt dentro.',['mkdir respaldo','cp registro.txt respaldo'],'mkdir y cp.','A salvo.',pre=JB),
 co('¿Cuántas líneas de registro.txt dicen error?','grep -c error registro.txt','grep con -c.','Tres.',pre=JB),

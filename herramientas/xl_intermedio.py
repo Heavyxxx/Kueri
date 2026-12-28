@@ -147,6 +147,7 @@ fx('¿Cuál fue el mejor día? Trae la fecha de la venta con más piezas.',H(PF+
 dn('Para la junta: total por producto y mes.',H([['producto','mes','total'],['Café','ene',180],['Pan','ene',180],['Café','feb',90],['Té','feb',180]],'Ventas'),dict(fi='producto',co='mes',va='total'),'Filas: producto. Columnas: mes. Valores: total.','Producto en filas y mes en columnas.','Un reporte completo, hecho por ti.',pide_=['fi','co','va'])],fn=['BUSCARV','BUSCARX','MES','SUMAR.SI','INDICE','COINCIDIR','MAX'])
 JE=H([['folio','cliente','ciudad','monto'],['F-01',' ana ','CDMX',500],['F-02','LEO','Puebla',300],['F-03','eva ','CDMX',900],['F-04','mar','Puebla',450]],'Facturas')
 JT=lambda t,**k:H(JE['f']+[[t,N,N,N]],'Facturas',**k)
+exec(open('xl_intermedio2.py').read())
 L.append(dict(id='xl-i-jefe',nombre='La gran cosecha',intro=[],ej=[
 fx('Limpia el nombre: sin espacios de más y con mayúscula inicial.',H([['cliente','limpio'],[' ana ',N],['LEO',N],['eva ',N]],'Facturas'),'B2','=NOMPROPIO(ESPACIOS(A2))','Dos funciones, una dentro de otra.','Listo.',copia='B2:B4'),
 fx('Trae el monto del folio que está en A7.',H(JE['f']+[['','','',''],['F-03',N,N,N]],'Facturas'),'D7','=BUSCARV(A7,A2:D5,4,FALSO)','El monto es la columna 4.','900.'),

@@ -95,6 +95,7 @@ fx('Indicador 3: el nombre del mejor mes.',KK(0),'F4','=INDICE(A2:A5,COINCIDIR(M
 fx('Indicador 4: en cuántos meses se cumplió la meta.',KK(0),'F5','=SUMAPRODUCTO((B2:B5>=C2:C5)*1)','Compara las dos columnas y multiplica por 1.','Tres de cuatro.',te=['>=','*1']),
 el('¿Qué gráfica pondrías para ventas contra meta por mes?','Líneas o columnas con la meta marcada',['Líneas o columnas con la meta marcada','Dos pasteles','Una 3D con sombras'],'Son dos series en el tiempo.','Limpia, con pocos colores y un título que diga algo.'),
 fx('El título del panel debe cambiar solo. Une el texto con el avance en porcentaje.',H([['avance','título'],[1.0588,N]],'Panel',fmt={'A':'%1'}),'B2','="Vamos en "&TEXTO(A2,"0%")&" de la meta"','Une con & y da formato con TEXTO(A2,"0%").','Un panel que se escribe solo. Este proyecto va a tu portafolio.',te=['"Vamos en "','"0%"','" de la meta"'])],fn=['SUMA','INDICE','COINCIDIR','MAX','SUMAPRODUCTO','TEXTO'])
+exec(open('xl_avanzado2.py').read())
 L.append(dict(id='xl-a-jefe',nombre='El cielo del granjero',intro=[],ej=[
 fx('Lista las ciudades sin repetir y en orden.',DD('ciudad'),'E2','=ORDENAR(UNICOS(A2:A5))','UNICOS por dentro y ORDENAR por fuera.','Una lista viva.',esp=[['CDMX'],['Puebla'],['Toluca']]),
 fx('Filtra las ventas de Café mayores de 130.',DD('ciudad','producto','venta'),'E2','=FILTRAR(A2:C5,(B2:B5="Café")*(C2:C5>130))','Dos condiciones con *.','Solo Toluca.',te=['"Café"'],esp=[['Toluca','Café',150]]),

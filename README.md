@@ -2,7 +2,7 @@
 
 Aprende ciencia de datos jugando: https://heavyxxx.github.io/Kueri/
 
-Ya se puede jugar **SQL** completo (80 lecciones) y **Python** completo (95 lecciones: básico, intermedio y avanzado con numpy y pandas) y **Estadística** completa (70, con gráficas que se tocan y se mueven), **Excel** completo (40, con una hoja de cálculo de verdad) y **Git y terminal** completo (30, con una terminal y un historial que se dibuja), con repasos, estrellas y un reto final por nivel.
+Ya se puede jugar **SQL** completo (80 lecciones) y **Python** completo (95 lecciones: básico, intermedio y avanzado con numpy y pandas) y **Estadística** completa (70, con gráficas que se tocan y se mueven), **Excel** completo (70, con una hoja de cálculo de verdad) y **Git y terminal** completo (55, con una terminal y un historial que se dibuja), con repasos, estrellas y un reto final por nivel.
 
 ## Cómo está armado
 

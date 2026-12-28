@@ -5,9 +5,13 @@ for f in ('sql_basico.py','sql_intermedio.py','sql_avanzado.py','py_basico.py','
 I=json.load(open('../contenido/indice.json'))
 for z in I['niveles']:
   c=json.load(open('../contenido/'+z['archivo']));print(z['nombre'],len(c['lecciones'])-1,'lecciones')
-  if 1:
+  # si no cambió ni la lección ni su motor, ya está probada
+  mo={'py':'python.js pydatos.js pynum.js','est':'graficas.js','xl':'hoja.js','git':'consola.js'}.get(c.get('motor'),'motor.js').split();pr={'py':'py','est':'est','xl':'xl','git':'git'}.get(c.get('motor'),'sql');k=hashlib.sha1(b''.join(open(x,'rb').read() for x in ['../contenido/'+z['archivo'],f'probar_{pr}.py',*('../app/'+m for m in mo)])).hexdigest();lis=os.path.expanduser('~/.kueri-probados');vi=open(lis).read().split() if os.path.exists(lis) else []
+  if k in vi: print('igual que la última vez | problemas 0')
+  else:
     p=subprocess.run([sys.executable,'probar_py.py' if c.get('motor')=='py' else 'probar_est.py' if c.get('motor')=='est' else 'probar_xl.py' if c.get('motor')=='xl' else 'probar_git.py' if c.get('motor')=='git' else 'probar_sql.py','../contenido/'+z['archivo']],capture_output=True,text=True);print(p.stdout.strip().split('\n')[-1])
     if p.returncode: sys.exit(p.stdout+p.stderr)
+    open(lis,'a').write(k+'\n')
 h=lambda f:hashlib.sha1(open('../'+f,'rb').read()).hexdigest()[:8]
 s=open('../index.html').read();A=[]
 for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/app.js'):

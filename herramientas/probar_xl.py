@@ -33,14 +33,34 @@ for l in C['lecciones']:
 # LibreOffice: un libro con una hoja por prueba. Las funciones nuevas de Excel 365 no existen ahí y se comparan con el valor esperado (esp)
 import openpyxl
 from openpyxl.worksheet.formula import ArrayFormula
-NUEVAS=re.compile(r'\b(XLOOKUP|FILTER|SORT|SORTBY|UNIQUE|SEQUENCE|LET|TEXTBEFORE|TEXTAFTER|TEXTSPLIT|TAKE)\(')
+NUEVAS=re.compile(r'\b(XLOOKUP|FILTER|SORT|SORTBY|UNIQUE|SEQUENCE|LET|TEXTBEFORE|TEXTAFTER|TEXTSPLIT|TAKE|DROP|VSTACK)\(')
 wb=openpyxl.Workbook();wb.remove(wb.active);Q=[];nn=0
 def dato(v):
   if isinstance(v,str) and re.fullmatch(r'\d{4}-\d\d-\d\d',v): return datetime.datetime.strptime(v,'%Y-%m-%d')
   return v
 EN=json.loads(subprocess.run(['node','-e',"const H=require(process.cwd()+'/../app/hoja.js');console.log(JSON.stringify(H.EN))"],capture_output=True,text=True,cwd=AQ).stdout);ES={v:k for k,v in EN.items()}
 def ing(s): return re.sub(r'"[^"]*"|([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ.0-9]*)(?=\()|VERDADERO|FALSO',lambda m:m[0] if m[0][0]=='"' else {'VERDADERO':'TRUE','FALSO':'FALSE'}.get(m[0]) or ES.get(m[1],m[1]),s)
-def xls(s): return re.sub(r'\b(STDEV\.S|STDEV\.P|RANK\.EQ|MODE\.SNGL|PERCENTILE\.INC|QUARTILE\.INC|MAXIFS|MINIFS|IFS|TEXTJOIN|CONCAT|FORECAST\.LINEAR)\(',r'_xlfn.\1(',s).replace('aaaa','yyyy')
+def xls(s): return re.sub(r'\b(STDEV\.S|STDEV\.P|RANK\.EQ|MODE\.SNGL|PERCENTILE\.INC|QUARTILE\.INC|MAXIFS|MINIFS|IFS|SWITCH|TEXTJOIN|CONCAT|FORECAST\.LINEAR)\(',r'_xlfn.\1(',s).replace('aaaa','yyyy')
+def vacia():
+  global wb,Q,hechas
+  if Q:
+    d=tempfile.mkdtemp();wb.save(d+'/p.xlsx');subprocess.run(['soffice','--headless','--convert-to','ods','--outdir',d,d+'/p.xlsx'],capture_output=True,timeout=240);subprocess.run(['soffice','--headless','--convert-to','xlsx:Calc MS Excel 2007 XML','--outdir',d+'/o',d+'/p.ods'],capture_output=True,timeout=240)
+    w=openpyxl.load_workbook(d+'/o/p.xlsx',data_only=True)
+    ER={'#DIV/0!':'#¡DIV/0!','#NAME?':'#¿NOMBRE?','#N/A':'#N/D','#VALUE!':'#¡VALOR!','#REF!':'#¡REF!','#NUM!':'#¡NUM!'}
+    for t,c,k in Q:
+      r=w[f's{k}'][c].value;v=t['v']
+      if isinstance(r,datetime.datetime): r=(r-datetime.datetime(1899,12,30)).days
+      if isinstance(r,datetime.timedelta): r=r.total_seconds()/86400
+      if isinstance(r,datetime.time): r=(r.hour*3600+r.minute*60+r.second)/86400
+      if isinstance(r,str): r=dict(Mon='lun',Tue='mar',Wed='mié',Thu='jue',Fri='vie',Sat='sáb',Sun='dom').get(r,r)
+      if isinstance(r,str):
+        for p,q in zip('January February March April May June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(),'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre lunes martes miércoles jueves viernes sábado domingo'.split()): r=r.replace(p,q)
+      if isinstance(v,dict) and 'e' in v: v=v['e'];r=ER.get(r,r)
+      if v=='' and r is None: r=''
+      ig=abs(r-v)<=1e-6*max(1,abs(v)) if isinstance(r,(int,float)) and isinstance(v,(int,float)) else r==v
+      if not ig: ko('DISTINTO',t['id'],t['c'],t['f'],'| Kueri',v,'| LibreOffice',r)
+  hechas+=len(Q);wb=openpyxl.Workbook();wb.remove(wb.active);Q=[]
+hechas=0
 for t in D['T']:
   h=t['h'];tx=t['x']
   if NUEVAS.search(tx) or '[' in tx or isinstance(t['v'],dict) and 'm' in t['v'] and 'SUMPRODUCT' not in tx: nn+=1;continue
@@ -61,20 +81,8 @@ for t in D['T']:
     for u in D['T']:
       if u['id']==t['id'] and u['c'] in t['cop'] and u['c']!=t['c']: sh[u['c']]=xls(u['x'])
   sh[t['c']]=xls(g);Q.append((t,t['c'],k))
-if Q:
-  d=tempfile.mkdtemp();wb.save(d+'/p.xlsx');subprocess.run(['soffice','--headless','--convert-to','ods','--outdir',d,d+'/p.xlsx'],capture_output=True,timeout=240);subprocess.run(['soffice','--headless','--convert-to','xlsx:Calc MS Excel 2007 XML','--outdir',d+'/o',d+'/p.ods'],capture_output=True,timeout=240)
-  w=openpyxl.load_workbook(d+'/o/p.xlsx',data_only=True)
-  ER={'#DIV/0!':'#¡DIV/0!','#NAME?':'#¿NOMBRE?','#N/A':'#N/D','#VALUE!':'#¡VALOR!','#REF!':'#¡REF!','#NUM!':'#¡NUM!'}
-  for t,c,k in Q:
-    r=w[f's{k}'][c].value;v=t['v']
-    if isinstance(r,datetime.datetime): r=(r-datetime.datetime(1899,12,30)).days
-    if isinstance(r,datetime.timedelta): r=r.days
-    if isinstance(r,str):
-      for p,q in zip('January February March April May June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(),'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre lunes martes miércoles jueves viernes sábado domingo'.split()): r=r.replace(p,q)
-    if isinstance(v,dict) and 'e' in v: v=v['e'];r=ER.get(r,r)
-    if v=='' and r is None: r=''
-    ig=abs(r-v)<=1e-6*max(1,abs(v)) if isinstance(r,(int,float)) and isinstance(v,(int,float)) else r==v
-    if not ig: ko('DISTINTO',t['id'],t['c'],t['f'],'| Kueri',v,'| LibreOffice',r)
+  if len(Q)>=130: vacia()
+vacia()
 # funciones nuevas: el resultado esperado se escribe a mano en la lección
 for l in C['lecciones']:
   for e in l['ej']:
@@ -82,4 +90,4 @@ for l in C['lecciones']:
       v=next(t['v'] for t in D['T'] if t['id']==e['id']);v=v.get('m',v.get('e')) if isinstance(v,dict) else v
       if 'esp' not in e: ko('falta esp',e['id'],v)
       elif json.dumps(e['esp'])!=json.dumps(v) and not(isinstance(v,(int,float)) and abs(v-e['esp'])<1e-6): ko('ESPERADO',e['id'],e['esp'],v)
-print('ejercicios',sum(tip.values()),tip,'| fórmulas contra LibreOffice',len(Q),'| solo con valor esperado',nn,'| problemas',mal);sys.exit(mal>0)
+print('ejercicios',sum(tip.values()),tip,'| fórmulas contra LibreOffice',hechas,'| solo con valor esperado',nn,'| problemas',mal);sys.exit(mal>0)
