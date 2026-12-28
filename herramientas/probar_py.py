@@ -1,0 +1,47 @@
+"""Compara el Python de Kueri con el Python real y revisa cada ejercicio.  Uso: python3 probar_py.py ../contenido/python-basico.json"""
+import json,subprocess,sys,io,contextlib,signal
+class Tarda(BaseException): pass
+def corta(*a): raise Tarda()
+signal.signal(signal.SIGALRM,corta)
+C=json.load(open(sys.argv[1]));mal=0
+def ko(*a):
+  global mal;mal+=1;print(*a)
+def real(c,ent=()):
+  b=io.StringIO();er=None;q=list(ent)
+  def inp(p=''):
+    b.write(str(p));v=q.pop(0);b.write(v+'\n');return v
+  signal.setitimer(signal.ITIMER_REAL,.4)
+  try:
+    with contextlib.redirect_stdout(b): exec(compile(c,'x','exec'),{'__name__':'__main__','input':inp})
+  except BaseException as e: er=type(e).__name__
+  signal.setitimer(signal.ITIMER_REAL,0)
+  return b.getvalue(),er
+une=lambda *l:'\n'.join(x for x in l if x)
+job=[]
+for l in C['lecciones']:
+  for i in l['intro']: job.append((l['id'],i['q'],i.get('entra',[])))
+  for e in l['ej']:
+    for a,en in {(e.get('antes',''),tuple(e.get('entra',[]))),(e.get('otro') or e.get('antes',''),tuple(e.get('otra') or e.get('entra',[])))}:
+      for q in [e['sol']]+([e['q']] if e['tipo']=='corregir' else [e['q'].replace('___',o) for o in e['op']] if e['tipo']=='completar' else []): job.append((e['id'],une(a,q,e.get('prueba')),list(en)))
+    if e['tipo']=='bloques':
+      r=e['sol'].split('\n') if e.get('lin') else [' '.join(e['sol'].split())];b=sorted(e['bl'],key=len,reverse=True)
+      if e.get('lin'):
+        if any(x not in b for x in r) or len(e['bl'])<=len(r) and len(set(e['bl']))<len(r): ko('BLOQUES',e['id'],r,b)
+      else:
+        r=r[0]
+        while r:
+          k=next((k for k in b if r.startswith(k)),None)
+          if k is None: ko('BLOQUES',e['id'],r,b);break
+          b.remove(k);r=r[len(k):].strip()
+js="const K=require('../app/python.js');const j=JSON.parse(require('fs').readFileSync(0));console.log(JSON.stringify(j.map(([,c,e])=>{const r=K.corre(c,{entra:e});return[r.sale,r.err?r.err.tipo:null,r.err&&r.err.msg]})))"
+R=json.loads(subprocess.run(['node','-e',js],input=json.dumps(job),capture_output=True,text=True,check=True).stdout);er=0
+for (i,c,en),(s,t,m) in zip(job,R):
+  a,b=real(c,en)
+  if b=='Tarda' and t=='RuntimeError': er+=1;continue
+  if b in('IndentationError','TabError'): b='SyntaxError'
+  if t=='IndentationError': t='SyntaxError'
+  if (a,b)!=(s,t): ko('DISTINTO',i,repr(c),'\n  real',repr(a),b,'\n  kueri',repr(s),t,m)
+  er+=bool(b)
+J="const K=require('../app/python.js'),C=JSON.parse(require('fs').readFileSync(0));let n=0;for(const l of C.lecciones){const v=new Set;for(const x of l.ej){n++;if(v.has(x.pide))console.log('pregunta repetida',x.id);v.add(x.pide);const ok=q=>{try{return !!K.juzga(x,q).ok}catch(e){return console.log('JS',x.id,e.stack.slice(0,200))}};if(x.tipo=='predecir'){const b=x.fijo||K.prog(x,x.sol).sale.trimEnd();if(x.op.filter(o=>o==b).length!=1)console.log('PREDECIR',x.id,JSON.stringify(b),JSON.stringify(x.op))}else{if(!ok(x.sol))console.log('SOL',x.id,JSON.stringify(K.juzga(x,x.sol)));if(!K.prog(x,x.sol).sale.trim())console.log('sin salida',x.id)}if(x.tipo=='corregir'&&ok(x.q))console.log('YA CORRECTA',x.id);if(x.tipo=='completar')x.op.forEach(o=>{const q=x.q.replace('___',o);if(ok(q)!=(q==x.sol))console.log('OPCION',x.id,o)});if(x.op&&new Set(x.op).size<x.op.length)console.log('opción repetida',x.id);if((x.tipo=='escribir'||x.tipo=='corregir')&&!x.otro&&!x.otra&&!x.prueba&&x.antes)console.log('aviso: sin segundo juego',x.id)}}console.log('ejercicios',n)"
+o=subprocess.run(['node','-e',J],input=json.dumps(C),capture_output=True,text=True);print(o.stdout,o.stderr);mal+=sum(not x.startswith(('aviso','ejercicios')) for x in o.stdout.strip().split('\n'))
+print('programas',len(job),'con error en los dos',er,'| problemas',mal);sys.exit(mal>0)

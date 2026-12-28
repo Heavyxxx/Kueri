@@ -2,14 +2,14 @@
 
 Aprende ciencia de datos jugando: https://heavyxxx.github.io/Kueri/
 
-Ya se puede jugar **SQL básico** (25 lecciones), **SQL intermedio** (30) y **SQL avanzado** (25), con repasos, estrellas y un reto final por nivel.
+Ya se puede jugar **SQL** completo (80 lecciones en tres niveles) y **Python básico** (35), con repasos, estrellas y un reto final por nivel.
 
 ## Cómo está armado
 
 | Carpeta | Qué es |
 |---|---|
 | `index.html` | La página y los planetas |
-| `app/` | Motor de SQL, juego y estilos |
+| `app/` | Motores de SQL y de Python, sonidos, juego y estilos |
 | `contenido/` | Las lecciones: un archivo por nivel y `indice.json`, que dice cuáles existen |
 | `herramientas/` | Donde se escriben y se prueban las lecciones |
 | `sw.js` | Hace que funcione sin internet |
@@ -25,7 +25,7 @@ La app lo muestra sola, sin tocar nada más.
 
 ```
 cd herramientas
-python3 publicar.py          # arma los paquetes y compara cada consulta con SQLite
+python3 publicar.py          # arma los paquetes y compara todo con SQLite y Python reales
 python3 jugar.py 390 844     # juega todos los niveles en un navegador
 ```
 

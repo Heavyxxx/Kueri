@@ -1,16 +1,16 @@
 """Arma los paquetes, los prueba y deja todo listo para subir.  Uso: cd herramientas && python3 publicar.py"""
 import json,hashlib,re,subprocess,sys,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-for f in ('sql_basico.py','sql_intermedio.py','sql_avanzado.py'): subprocess.run([sys.executable,f],check=True)
+for f in ('sql_basico.py','sql_intermedio.py','sql_avanzado.py','py_basico.py'): subprocess.run([sys.executable,f],check=True)
 I=json.load(open('../contenido/indice.json'))
 for z in I['niveles']:
   c=json.load(open('../contenido/'+z['archivo']));print(z['nombre'],len(c['lecciones'])-1,'lecciones')
-  if z['id'].startswith('sql'):
-    p=subprocess.run([sys.executable,'probar_sql.py','../contenido/'+z['archivo']],capture_output=True,text=True);print(p.stdout.strip().split('\n')[-1])
+  if 1:
+    p=subprocess.run([sys.executable,'probar_py.py' if c.get('motor')=='py' else 'probar_sql.py','../contenido/'+z['archivo']],capture_output=True,text=True);print(p.stdout.strip().split('\n')[-1])
     if p.returncode: sys.exit(p.stdout+p.stderr)
 h=lambda f:hashlib.sha1(open('../'+f,'rb').read()).hexdigest()[:8]
 s=open('../index.html').read();A=[]
-for f in('app/estilo.css','app/motor.js','app/sonido.js','app/app.js'):
+for f in('app/estilo.css','app/motor.js','app/python.js','app/sonido.js','app/app.js'):
   s=re.sub(re.escape(f)+r'(\?v=\w+)?',f+'?v='+h(f),s);A.append(f+'?v='+h(f))
 open('../index.html','w').write(s)
 B=['./','index.html','manifest.webmanifest',*A,'contenido/indice.json',*('contenido/'+z['archivo'] for z in I['niveles']),'iconos/icono-180.png','iconos/icono-192.png','iconos/icono-512.png']

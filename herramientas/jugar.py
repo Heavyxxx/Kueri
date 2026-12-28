@@ -23,18 +23,18 @@ try:
       if len(c)>1:
         q=n1(g.locator('#cz .sql').first.inner_text() or g.locator('#cz .sql').first.text_content()) if g.locator('#cz .sql').count() else '';v=n1(g.input_value('#ta')) if g.locator('#ta').count() else ''
         tx=[n1(o) for o in g.locator('#pi .hielo').all_text_contents()]
-        c=[e for e in c if (e['tipo']=='predecir' and n1(e.get('ver',e['sol']))==q) or (e['tipo']=='corregir' and n1(e['q'])==v) or (e['tipo'] in('completar','bloques') and sorted(n1(o) for o in e.get('op',e.get('bl')))==sorted(tx)) or (e['tipo']=='escribir' and g.locator('#ta').count() and not v)]
+        c=[e for e in c if (e['tipo']=='predecir' and n1(e.get('ver',(e['antes']+'\n' if e.get('antes') else '')+e['sol']))==q) or (e['tipo']=='corregir' and n1(e['q'])==v) or (e['tipo'] in('completar','bloques') and sorted(n1(o) for o in e.get('op',e.get('bl')))==sorted(tx)) or (e['tipo']=='escribir' and g.locator('#ta').count() and not v)]
       if not c:sh('perdido');mal('no la encuentro',repr(h),z['id']);raise SystemExit
       e=c[0]
       if k<fallas:g.click('#ay');g.wait_for_timeout(20)
       if e['tipo']=='bloques':
-        r=n1(e['sol']);u=set();S=sorted(range(len(e['bl'])),key=lambda i:-len(e['bl'][i]))
+        py=e.get('lin');r=e['sol'] if py else n1(e['sol']);u=set();S=sorted(range(len(e['bl'])),key=lambda i:-len(e['bl'][i]))
         while r:
-          i=next(i for i in S if i not in u and r.startswith(e['bl'][i]));u.add(i);g.locator('#pi .hielo').nth(i).click();r=r[len(e['bl'][i]):].strip()
+          i=next(i for i in S if i not in u and r.startswith(e['bl'][i]) and (not py or r[len(e['bl'][i]):][:1] in('','\n')));u.add(i);g.locator('#pi .hielo').nth(i).click();r=r[len(e['bl'][i]):].lstrip('\n') if py else r[len(e['bl'][i]):].strip()
       elif 'op' in e:
         for o in e['op']:
-          ok=n1(e['q'].replace('___',o))==n1(e['sol']) if e['tipo']=='completar' else g.evaluate("([x,o,d])=>{if(x.fijo)return x.fijo==o;const s=KSQL.exec(x.sol,d);return ({filas:''+s.filas.length,columnas:''+s.cols.length,valores:s.filas.map(f=>f[0]).join(', '),titulos:s.cols.join(', ')})[x.mide]==o}",[e,o,C['datos']])
-          if ok:g.locator('#pi .hielo').filter(has_text=re.compile('^'+re.escape(o)+'$')).click();break
+          ok=n1(e['q'].replace('___',o))==n1(e['sol']) if e['tipo']=='completar' else (o==(e.get('fijo') or g.evaluate('x=>KPY.prog(x,x.sol).sale.trimEnd()',e))) if C.get('motor')=='py' else g.evaluate("([x,o,d])=>{if(x.fijo)return x.fijo==o;const s=KSQL.exec(x.sol,d);return ({filas:''+s.filas.length,columnas:''+s.cols.length,valores:s.filas.map(f=>f[0]).join(', '),titulos:s.cols.join(', ')})[x.mide]==o}",[e,o,C.get('datos')])
+          if ok:g.locator('#pi .hielo').nth(g.locator('#pi .hielo').all_text_contents().index(o)).click();break
       else:g.fill('#ta',e['sol'])
       if foto and e['id'] in foto:g.wait_for_timeout(250);sh(e['id'])
       if g.evaluate("document.getElementById('cb').classList.contains('espera')"):mal('botón en espera con respuesta',e['id'])
@@ -45,9 +45,12 @@ try:
       if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
       g.click('#cb');k+=1
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
-  FO={'sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2'}
+  FO={'sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
   abre()
-  for z in ([] if 'corto' in sys.argv else I):
+  solo=[a[5:] for a in sys.argv if a.startswith('solo=')];mu=0
+  for z in ([] if 'corto' in sys.argv else [z for z in I if not solo or z['id'].startswith(solo[0])]):
+    if z['mundo']!=mu or solo:
+      mu=z['mundo'];solo and g.evaluate("i=>{const G=JSON.parse(localStorage['kueri-avance']||'{\"n\":{}}');G.salto={};i.forEach(x=>G.salto[x]=1);localStorage['kueri-avance']=JSON.stringify(G)}",[y['id'] for y in I]);g.evaluate("localStorage['kueri-visto']='x'");abre();g.keyboard.press('Escape');g.wait_for_timeout(500);g.locator(f'.mundo[data-i=\"{mu}\"]').evaluate('b=>b.click()');g.wait_for_timeout(600)
     C=json.load(open('../contenido/'+z['archivo']));T=len(C['lecciones'])-1;nodos=T+(T-1)//5+1
     g.wait_for_timeout(500);print(z['nombre'],g.inner_text('#lv button[aria-pressed=true]').replace('\n',' ') if g.is_visible('#lv') else g.inner_text('#ct'))
     if g.is_visible('#va'):g.click('#va')

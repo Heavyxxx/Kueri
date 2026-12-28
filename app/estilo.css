@@ -187,3 +187,10 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 @media(max-height:700px){#cz h3{font-size:21.5px!important}.fin h3{font-size:29px!important}.niv{margin-top:14px}#lugar h3{font-size:31px}#lugar .va{margin:20px auto 14px}.lu{width:50px;height:50px}.niv::before{top:23px}}
 #lugar .cerrado{text-wrap:balance}
 @media(max-height:620px){#lugar .arte:not(.luz){min-height:96px}#lugar .txt{padding-top:16px}.lu{width:44px;height:44px}.niv::before{top:20px}.niv{margin-top:12px}.niv b{margin-top:10px!important}#lugar .cerrado{font-size:15px;padding-top:4px}}
+/* ===== Python ===== */
+[data-tema=lava] #camino,[data-tema=lava] #clase{--aro:#FFB77A;--boton:#B2371A;--a0:#FFF6F1;--linea:#F5D8CA;--sombra:rgba(150,60,20,.1)}#lugar[data-m="1"] .va{--aro:#FFB77A}
+.sql s{text-decoration:none;color:#64708F}.sql em{font-style:normal;color:#7A3FB0}.sql.dado{padding:12px 18px;background:color-mix(in srgb,var(--boton) 5%,#fff);box-shadow:0 0 0 1px var(--linea)}.sql.dado+.sql,.sql.dado+.arma,.sql.dado+.hoja-c{margin-top:10px}
+.con pre{padding:4px 18px 12px;margin:0;font:15px/1.65 "JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.con pre span{color:var(--gris)}.con q{quotes:none;color:#A93A17}.dice .con pre{padding:10px 16px}.dice .con{max-height:27dvh}
+.pila.sal .hielo{font:16px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace!important;white-space:pre-wrap}.dice p.sal{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:15px;white-space:pre-wrap}
+.arma.lin,.pila.lin{flex-direction:column;align-items:stretch;flex-wrap:nowrap}.arma.lin{gap:6px}.lin .hielo{text-align:left;white-space:pre-wrap;font-size:14.5px}
+.nota{margin-top:14px;padding:0 4px;color:var(--gris);font-size:16px}
