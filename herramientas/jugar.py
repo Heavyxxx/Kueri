@@ -16,7 +16,7 @@ try:
     while True:
       g.wait_for_timeout(25)
       if g.locator('.fin').count():return k
-      if C.get('motor')=='est':
+      if C.get('motor') in('est','xl'):
         i=g.evaluate("document.querySelector('#cz').dataset.e||''")
         an=g.evaluate("document.querySelector('#cz').scrollWidth>document.querySelector('#cz').clientWidth+1")
         if an: mal('ancho',i or g.inner_text('#cz h3')[:40])
@@ -30,6 +30,39 @@ try:
         t=e['tipo']
         if t=='numero':g.fill('#nu',str(e['sol']))
         elif t=='elegir':g.locator('#pi .hielo').nth(g.locator('#pi .hielo').all_text_contents().index(e['sol'])).click()
+        elif t=='formula':
+          # la mitad se escribe con teclado; la otra mitad, tocando celdas y teclas
+          s=e['sol']
+          if k%2:g.fill('#fx',s)
+          else:
+            g.fill('#fx','=');g.evaluate("document.getElementById('fx').blur()");rs=g.evaluate("s=>HOJA.refs(s).map(r=>[r.i,r.z,r.h])",s);p=1
+            for a,z,ho in rs+[[len(s),len(s),None]]:
+              if a>p:g.evaluate("t=>{const i=document.getElementById('fx');i.setRangeText(t,i.value.length,i.value.length,'end');i.dispatchEvent(new Event('input'))}",s[p:a])
+              if z>a:
+                tr=s[a:z]
+                if ho or '$' in tr or g.locator(f'#xw td[data-c="{tr.split(":")[0]}"]').count()==0:g.evaluate("t=>{const i=document.getElementById('fx');i.setRangeText(t,i.value.length,i.value.length,'end');i.dispatchEvent(new Event('input'))}",tr)
+                else:
+                  q=tr.split(':');g.locator('#xw').scroll_into_view_if_needed();c1=g.locator(f'#xw td[data-c="{q[0]}"]').bounding_box();c2=g.locator(f'#xw td[data-c="{q[-1]}"]').bounding_box();g.mouse.move(c1['x']+c1['width']/2,c1['y']+c1['height']/2);g.mouse.down()
+                  if len(q)>1:g.mouse.move(c2['x']+c2['width']/2,c2['y']+c2['height']/2,steps=3)
+                  g.mouse.up()
+              p=z
+            if g.input_value('#fx')!=s:mal('tocar celdas no escribió la fórmula',i,g.input_value('#fx'),s);g.fill('#fx',s)
+        elif t=='celda':
+          q=e['sol'].split('!')[-1].split(':')
+          if '!' in e['sol']:g.locator('#xl .pes button').filter(has_text=e['sol'].split('!')[0]).click()
+          g.locator('#xw').scroll_into_view_if_needed();c1=g.locator(f'#xw td[data-c="{q[0]}"]').bounding_box();c2=g.locator(f'#xw td[data-c="{q[-1]}"]').bounding_box();g.mouse.move(c1['x']+c1['width']/2,c1['y']+c1['height']/2);g.mouse.down();g.mouse.move(c2['x']+c2['width']/2,c2['y']+c2['height']/2,steps=3);g.mouse.up()
+        elif t=='tabla':
+          for c,vs in e['meta']['f'].items():
+            g.locator(f'#xw [data-k="{c}"]').click()
+            for v in vs:g.locator(f'#mt [data-v="{v}"]').click()
+          if e['meta']['o']:
+            c,d=e['meta']['o']
+            if g.locator(f'#xw [data-k="{c}"]').get_attribute('aria-expanded')!='true':g.locator(f'#xw [data-k="{c}"]').click()
+            g.locator(f'#mt [data-d="{d}"]').click()
+        elif t=='dinamica':
+          for s_ in('fi','co','va','op'):
+            v=e['meta'].get(s_)
+            if v and g.locator(f'#mt [data-s="{s_}"][data-v="{v}"]').get_attribute('aria-pressed')!='true':g.locator(f'#mt [data-s="{s_}"][data-v="{v}"]').click()
         elif t=='tocar':g.locator(f'.tq[data-i="{e["sol"]}"]').first.click()
         elif t=='ordenar':
           for o in e['sol']:g.locator('#pi .hielo').nth(e['bl'].index(o)).click()
@@ -71,7 +104,7 @@ try:
       if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
       g.click('#cb');k+=1
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
-  FO={'est-a-01-4','est-a-03-4','est-a-05-1','est-a-12-5','est-a-13-1','est-a-14-5','est-a-15-1','est-a-18-6','est-a-04-5','est-a-20-3','est-a-08-6','est-a-20-6','est-i-02-3','est-i-05-4','est-i-08-2','est-i-09-4','est-i-09-6','est-i-10-1','est-i-12-2','est-i-16-3','est-i-16-5','est-i-22-1','est-i-22-5','est-i-23-4','est-i-24-3','est-i-18-4','est-i-19-4','est-i-15-5','est-b-01-2','est-b-06-2','est-b-06-1','est-b-04-1','est-b-07-1','est-b-13-2','est-b-15-1','est-b-15-4','est-b-16-1','est-b-21-2','est-b-23-4','est-b-25-1','est-b-19-1','est-b-05-5','est-b-22-2','est-b-05-4','est-b-09-2','est-b-19-5','sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
+  FO={'xl-i-01-3','xl-i-03-4','xl-i-05-4','xl-i-11-2','xl-i-12-5','xl-i-13-1','xl-i-14-1','xl-i-14-2','xl-i-15-2','xl-a-01-1','xl-a-02-2','xl-a-04-2','xl-a-07-1','xl-a-10-2','xl-a-10-6','xl-a-09-2','xl-b-01-4','xl-b-02-1','xl-b-03-1','xl-b-06-1','xl-b-07-5','xl-b-10-1','xl-b-12-4','xl-b-13-4','xl-b-15-4','xl-b-11-4','xl-b-14-3','xl-b-13-1','est-a-01-4','est-a-03-4','est-a-05-1','est-a-12-5','est-a-13-1','est-a-14-5','est-a-15-1','est-a-18-6','est-a-04-5','est-a-20-3','est-a-08-6','est-a-20-6','est-i-02-3','est-i-05-4','est-i-08-2','est-i-09-4','est-i-09-6','est-i-10-1','est-i-12-2','est-i-16-3','est-i-16-5','est-i-22-1','est-i-22-5','est-i-23-4','est-i-24-3','est-i-18-4','est-i-19-4','est-i-15-5','est-b-01-2','est-b-06-2','est-b-06-1','est-b-04-1','est-b-07-1','est-b-13-2','est-b-15-1','est-b-15-4','est-b-16-1','est-b-21-2','est-b-23-4','est-b-25-1','est-b-19-1','est-b-05-5','est-b-22-2','est-b-05-4','est-b-09-2','est-b-19-5','sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
   abre()
   solo=[a[5:] for a in sys.argv if a.startswith('solo=')];mu=0
   for z in ([] if 'corto' in sys.argv else [z for z in I if not solo or z['id'].startswith(solo[0])]):
