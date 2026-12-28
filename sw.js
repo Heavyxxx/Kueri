@@ -1,7 +1,7 @@
 // Guarda Kueri en el teléfono para que funcione sin internet.
 // herramientas/publicar.py cambia VERSION y BASE cada vez que se publica.
-const VERSION = 'kueri-1948fffe';
-const BASE = ["./", "index.html", "manifest.webmanifest", "app/estilo.css?v=862ddb09", "app/motor.js?v=cc7d9518", "app/python.js?v=81ba7baf", "app/pydatos.js?v=422dbb58", "app/pynum.js?v=ecb6c0b6", "app/graficas.js?v=775d650f", "app/sonido.js?v=5e1bec7b", "app/app.js?v=529e2436", "contenido/indice.json", "contenido/sql-basico.json", "contenido/sql-intermedio.json", "contenido/sql-avanzado.json", "contenido/python-basico.json", "contenido/python-intermedio.json", "contenido/python-avanzado.json", "contenido/estadistica-basico.json", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png"];
+const VERSION = 'kueri-6bac7523';
+const BASE = ["./", "index.html", "manifest.webmanifest", "app/estilo.css?v=0aa69290", "app/motor.js?v=cc7d9518", "app/python.js?v=81ba7baf", "app/pydatos.js?v=422dbb58", "app/pynum.js?v=ecb6c0b6", "app/graficas.js?v=775d650f", "app/sonido.js?v=5e1bec7b", "app/app.js?v=d19bef69", "contenido/indice.json", "contenido/sql-basico.json", "contenido/sql-intermedio.json", "contenido/sql-avanzado.json", "contenido/python-basico.json", "contenido/python-intermedio.json", "contenido/python-avanzado.json", "contenido/estadistica-basico.json", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png"];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(BASE.map(u => new Request(u, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

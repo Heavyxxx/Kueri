@@ -14,6 +14,10 @@ Ya se puede jugar **SQL** completo (80 lecciones) y **Python** completo (95 lecc
 | `herramientas/` | Donde se escriben y se prueban las lecciones |
 | `sw.js` | Hace que funcione sin internet |
 
+## Candado de diseño
+
+Mientras se construye, todos los niveles están abiertos. En Cielo hay un interruptor para probar los bloqueos. Para la versión final, en `app/app.js` se cambia `DISENO=true` por `DISENO=false`.
+
 ## Agregar un nivel
 
 1. Se sube su archivo a `contenido/`.
