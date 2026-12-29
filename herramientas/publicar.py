@@ -1,7 +1,7 @@
 """Arma los paquetes, los prueba y deja todo listo para subir.  Uso: cd herramientas && python3 publicar.py"""
 import json,hashlib,re,subprocess,sys,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-for f in ('sql_basico.py','sql_intermedio.py','sql_avanzado.py','py_basico.py','py_intermedio.py','py_avanzado.py','est_basico.py','est_intermedio.py','est_avanzado.py','xl_basico.py','xl_intermedio.py','xl_avanzado.py','git_basico.py','git_intermedio.py','git_avanzado.py','lim_basico.py','lim_intermedio.py','lim_avanzado.py','vis_basico.py','vis_intermedio.py','vis_avanzado.py','mat_basico.py'): subprocess.run([sys.executable,f],check=True)
+for f in ('sql_basico.py','sql_intermedio.py','sql_avanzado.py','py_basico.py','py_intermedio.py','py_avanzado.py','est_basico.py','est_intermedio.py','est_avanzado.py','xl_basico.py','xl_intermedio.py','xl_avanzado.py','git_basico.py','git_intermedio.py','git_avanzado.py','lim_basico.py','lim_intermedio.py','lim_avanzado.py','vis_basico.py','vis_intermedio.py','vis_avanzado.py','mat_basico.py','mat_intermedio.py'): subprocess.run([sys.executable,f],check=True)
 I=json.load(open('../contenido/indice.json'))
 for z in I['niveles']:
   c=json.load(open('../contenido/'+z['archivo']));print(z['nombre'],len(c['lecciones'])-1,'lecciones')

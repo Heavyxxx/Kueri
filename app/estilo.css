@@ -276,3 +276,4 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 [data-tema=lavanda] #camino,[data-tema=lavanda] #clase{--aro:#F2C77B;--boton:#5F4B96;--g1:#7E68BD;--g2:#D9862E;--a0:#FCFBFE;--linea:#E4DDF2;--sombra:rgba(80,60,140,.1)}
 [data-tema=galeria] #camino,[data-tema=galeria] #clase{--aro:#F0BE8E;--boton:#1F625F;--g1:#2F8A84;--g2:#CF6A50;--a0:#F9FCFB;--linea:#D3E6E2;--sombra:rgba(20,85,80,.1)}
 [data-tema=observatorio] #camino,[data-tema=observatorio] #clase{--aro:#F2C24E;--boton:#3F5E9A;--g1:#5577B8;--g2:#C9822B;--a0:#FBFCFE;--linea:#DAE3F2;--sombra:rgba(45,75,140,.1)}
+[data-tema=cumbre] #camino,[data-tema=cumbre] #clase{--aro:#F0BE6A;--boton:#A54A3A;--g1:#C96A55;--g2:#3F7FA0;--a0:#FEFCFB;--linea:#F3DED8;--sombra:rgba(140,60,45,.1)}
