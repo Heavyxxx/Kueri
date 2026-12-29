@@ -6,7 +6,7 @@ I=json.load(open('../contenido/indice.json'))
 for z in I['niveles']:
   c=json.load(open('../contenido/'+z['archivo']));print(z['nombre'],len(c['lecciones'])-1,'lecciones')
   # si no cambió ni la lección ni su motor, ya está probada
-  mo={'py':'python.js pydatos.js pynum.js pyplot.js aprende.js','est':'graficas.js','xl':'hoja.js','git':'consola.js','mix':'python.js pydatos.js pynum.js pyplot.js aprende.js graficas.js hoja.js'}.get(c.get('motor'),'motor.js').split();pr={'py':'py','est':'est','xl':'xl','git':'git','mix':'mix'}.get(c.get('motor'),'sql');k=hashlib.sha1(b''.join(open(x,'rb').read() for x in ['../contenido/'+z['archivo'],f'probar_{pr}.py',*('../app/'+m for m in mo)])).hexdigest();lis=os.path.expanduser('~/.kueri-probados');vi=open(lis).read().split() if os.path.exists(lis) else []
+  mo={'py':'python.js pydatos.js pynum.js pyplot.js aprende.js taller.js motor.js','est':'graficas.js','xl':'hoja.js','git':'consola.js','mix':'python.js pydatos.js pynum.js pyplot.js aprende.js taller.js motor.js graficas.js hoja.js'}.get(c.get('motor'),'motor.js').split();pr={'py':'py','est':'est','xl':'xl','git':'git','mix':'mix'}.get(c.get('motor'),'sql');k=hashlib.sha1(b''.join(open(x,'rb').read() for x in ['../contenido/'+z['archivo'],f'probar_{pr}.py',*('../app/'+m for m in mo)])).hexdigest();lis=os.path.expanduser('~/.kueri-probados');vi=open(lis).read().split() if os.path.exists(lis) else []
   if k in vi: print('igual que la última vez | problemas 0')
   else:
     p=subprocess.run([sys.executable,'probar_py.py' if c.get('motor')=='py' else 'probar_est.py' if c.get('motor')=='est' else 'probar_xl.py' if c.get('motor')=='xl' else 'probar_git.py' if c.get('motor')=='git' else 'probar_mix.py' if c.get('motor')=='mix' else 'probar_sql.py','../contenido/'+z['archivo']],capture_output=True,text=True);print(p.stdout.strip().split('\n')[-1])
@@ -14,7 +14,7 @@ for z in I['niveles']:
     open(lis,'a').write(k+'\n')
 h=lambda f:hashlib.sha1(open('../'+f,'rb').read()).hexdigest()[:8]
 s=open('../index.html').read();A=[]
-for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/pyplot.js','app/aprende.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/app.js'):
+for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/pyplot.js','app/aprende.js','app/taller.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/app.js'):
   s=re.sub(re.escape(f)+r'(\?v=\w+)?',f+'?v='+h(f),s);A.append(f+'?v='+h(f))
 open('../index.html','w').write(s)
 B=['./','index.html','manifest.webmanifest',*A,'contenido/indice.json',*('contenido/'+z['archivo'] for z in I['niveles']),'iconos/icono-180.png','iconos/icono-192.png','iconos/icono-512.png']

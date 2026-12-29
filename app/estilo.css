@@ -285,3 +285,7 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 [data-tema=puerto] #camino,[data-tema=puerto] #clase{--aro:#8FC3D1;--boton:#9A5512;--g1:#CC7A2A;--g2:#2F7F98;--a0:#FFFCF8;--linea:#F3E2CC;--sombra:rgba(130,75,15,.1)}
 [data-tema=teatro] #camino,[data-tema=teatro] #clase{--aro:#F0C277;--boton:#96294A;--g1:#C04A6C;--g2:#3F8C84;--a0:#FEFAFB;--linea:#F3D9E0;--sombra:rgba(130,35,65,.1)}
 @media(max-width:400px){.cuatro.tb table{font-size:14.5px}.cuatro.tb th{font-size:13px;line-height:1.15}.cuatro.tb :is(td,th){padding-right:7px;padding-left:0}.cuatro.tb tr>:first-child{padding-left:14px}}
+/* lo que queda tapado se queda quieto: así el teléfono solo trabaja en lo que se ve */
+#tel:has(#camino.ver) :is(#mundos,#lugar) :is(svg,svg *,.halo),#tel:has(#clase.ver) :is(#mundos,#camino,#lugar) :is(svg,svg *,.halo),#tel[data-p=app] #mundos :is(svg,svg *,.halo),#tel:not([data-p=app]) #app svg *{animation-play-state:paused!important}
+/* teléfonos con poca fuerza: se quitan los adornos que se mueven dentro de los dibujos, se queda lo principal */
+.ligero svg [class^=a-],.ligero .halo{animation:none!important}

@@ -124,5 +124,7 @@ let R=G.map((g,gi)=>{wi=gi;const f=g[0]||CO.map(()=>null),u=ag?g:null;const v=q.
 if(q.d){const s=new Set();R=R.filter(r=>{const c=JSON.stringify(r.v);return!s.has(c)&&s.add(c)})}
 if(q.o)R=R.map((r,i)=>[r,i]).sort((x,y)=>{for(let i=0;i<q.o.length;i++){const a=x[0].o[i],b=y[0].o[i];const c=a==null?(b==null?0:-1):b==null?1:cmp(a,b);if(c)return c*q.o[i].d}return x[1]-y[1]}).map(r=>r[0]);
 const lim=q.l?num(ev(q.l,[])):Infinity,sal=q.f?num(ev(q.f,[])):0;R=R.slice(sal,lim<0?undefined:sal+lim);return{cols,filas:R.map(r=>r.v),pegadas:q.pegadas}}
-return{exec}})();
+/* para sqlite3 en Python: una orden a la vez, y regresa cómo quedó la base */
+const ejec=(sql,db)=>{let r=null;const L_=arma(sql);for(const q of L_){if(!q.ord){r={...corre(q,db,null),q,db};continue}if(/begin|commit|rollback/.test(q.ord)){r={ord:q.ord};continue}const a=db,[d]=hace(q,db);db=d;let n=-1;if(/mete|borra|cambia/.test(q.ord)||q.t){const k=Object.keys(d).find(x=>x.toLowerCase()==q.t.toLowerCase()),x=a[k]?.filas||[],y=d[k].filas;if(q.ord=='crea'){d[k].tipos=Object.fromEntries(q.c.map(c=>[c[0],c[1]]));n=-1}else if(q.ord=='indice'){n=-1}else n=y.length!=x.length?Math.abs(y.length-x.length):y.filter((f,i)=>f!==x[i]).length}r={ord:q.ord,n}}return[db,r]};
+return{exec,ejec,real}})();
 if(typeof module!='undefined')module.exports=KSQL;

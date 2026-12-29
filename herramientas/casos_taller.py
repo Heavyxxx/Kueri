@@ -1,0 +1,55 @@
+"""sqlite3, yield, itertools, hashlib y demás: los mismos programas en Python real y en Kueri."""
+import json,subprocess,io,contextlib,os,tempfile
+B='import sqlite3\nimport pandas as pd\ncon = sqlite3.connect(":memory:")\ncon.execute("CREATE TABLE v (id INTEGER PRIMARY KEY, tienda TEXT NOT NULL, total REAL, n INTEGER)")\ncon.executemany("INSERT INTO v VALUES (?, ?, ?, ?)", [(1, "Centro", 10.0, 2), (2, "Norte", 5.5, 1), (3, "Centro", 4, None)])\n'
+C=[B+c for c in '''print(con.execute("SELECT * FROM v").fetchall())
+print(con.execute("SELECT tienda, SUM(total), COUNT(*), AVG(n), MAX(n) FROM v GROUP BY tienda ORDER BY tienda").fetchall())
+c=con.execute("SELECT id FROM v WHERE tienda = ?", ("Centro",));print(c.fetchone(), c.fetchone(), c.fetchone())
+for f in con.execute("SELECT id, total * 2 AS doble FROM v"):~    print(f)
+print([d[0] for d in con.execute("SELECT id, total AS t FROM v").description])
+con.execute("INSERT INTO v VALUES (1, 'x', 1, 1)")
+try:~    con.execute("INSERT INTO v VALUES (1, 'x', 1, 1)")~except sqlite3.IntegrityError as e:~    print(e)
+try:~    con.execute("INSERT INTO v (id, tienda) VALUES (9, NULL)")~except sqlite3.IntegrityError as e:~    print(e)
+try:~    con.execute("SELECT * FROM nada")~except sqlite3.OperationalError as e:~    print(e)
+con.commit();con.execute("DELETE FROM v");print(con.execute("SELECT COUNT(*) FROM v").fetchone());con.rollback();print(con.execute("SELECT COUNT(*) FROM v").fetchone()[0])
+con.execute("INSERT INTO v VALUES (1, 'Sur', 9, 9) ON CONFLICT(id) DO UPDATE SET total = excluded.total, n = n + excluded.n");print(con.execute("SELECT * FROM v").fetchall())
+con.execute("INSERT OR REPLACE INTO v VALUES (2, 'Sur', 9, 9)");print(con.execute("SELECT * FROM v ORDER BY id").fetchall())
+print(con.execute("INSERT OR IGNORE INTO v VALUES (2, 'Sur', 9, 9)").rowcount, con.execute("UPDATE v SET n = 5 WHERE id > 1").rowcount, con.execute("DELETE FROM v WHERE id = 3").rowcount)
+con.execute("CREATE TABLE IF NOT EXISTS v (a INTEGER)");con.execute("DROP TABLE IF EXISTS zz");con.execute("DROP TABLE v");print(con.execute("SELECT name FROM sqlite_master").fetchall()) if 0 else print("ok")
+print(pd.read_sql("SELECT * FROM v", con))
+print(pd.read_sql("SELECT tienda, total FROM v WHERE total > ?", con, params=(5,)))
+pd.DataFrame({"a":[1,2],"b":[1.5,None],"c":["x","y"]}).to_sql("t", con, index=False);print(con.execute("SELECT * FROM t").fetchall());pd.DataFrame({"a":[3],"b":[2.0],"c":["z"]}).to_sql("t", con, index=False, if_exists="append");print(pd.read_sql("SELECT SUM(a) AS s, SUM(b) AS r FROM t", con))
+pd.DataFrame({"a":[1]}).to_sql("v", con, index=False)
+con.executescript("CREATE TABLE q (a INTEGER); INSERT INTO q VALUES (1); INSERT INTO q VALUES (2);");print(con.execute("SELECT SUM(a) FROM q").fetchone())
+try:~    with con:~        con.execute("INSERT INTO v VALUES (7, 'a', 1, 1)")~        con.execute("INSERT INTO v VALUES (7, 'a', 1, 1)")~except sqlite3.IntegrityError:~    print("nada se guardó")~print(con.execute("SELECT COUNT(*) FROM v").fetchone()[0])
+print(con.execute("WITH x AS (SELECT tienda, SUM(total) AS t FROM v GROUP BY tienda) SELECT tienda, t FROM x WHERE t > 6").fetchall())
+print(con.execute("SELECT v.tienda, ROW_NUMBER() OVER (ORDER BY total DESC) AS r, total FROM v").fetchall())
+con.execute("SELECT * FROM v WHERE id = ?", (1, 2))
+print(con.execute("SELECT * FROM v WHERE tienda = :t", {"t": "Norte"}).fetchall())
+print(con.execute("INSERT INTO v (tienda, total) SELECT tienda, total FROM v").rowcount, con.execute("SELECT MAX(id) FROM v").fetchone())
+con.execute("CREATE TABLE r AS SELECT tienda, SUM(total) AS t FROM v GROUP BY tienda");print(con.execute("SELECT * FROM r ORDER BY 1").fetchall())'''.split('\n')]+[x.replace('~','\n') for x in '''def g(n):~    print("inicia")~    for i in range(n):~        yield i * 2~x = g(3)~print(next(x))~print(list(x))
+def g():~    i = 0~    while True:~        if i % 2:~            i += 1~            continue~        yield i~        i += 1~from itertools import islice~print(list(islice(g(), 4)))
+def a():~    yield from [1, 2]~    return~    yield 3~print(sum(a()), [x for x in a()], type(a()).__name__)
+def lee(f):~    with open(f) as h:~        for r in h:~            yield r.strip()~with open("z.txt", "w") as f:~    f.write("a\\nb\\n")~print(list(lee("z.txt")))
+def g():~    try:~        yield 1~        yield 1 / 0~    except ZeroDivisionError:~        yield "mal"~    finally:~        print("fin")~print(list(g()))
+from itertools import chain, groupby, accumulate, pairwise, product, combinations, batched~print(list(chain([1], "ab")), list(accumulate([1, 2, 3])), list(pairwise([1, 2, 3])), list(product([1, 2], "a")), list(combinations([1, 2, 3], 2)), list(batched([1, 2, 3], 2)))~print([(k, list(v)) for k, v in groupby("aab")])
+from collections import deque~q = deque([1, 2], maxlen=3)~q.append(3)~q.append(4)~q.appendleft(9)~print(q, len(q), q[0], q.popleft(), 3 in q, list(q))
+import hashlib~print(hashlib.sha256("hola".encode()).hexdigest())~print(hashlib.sha256(b"").hexdigest()[:10] if 0 else hashlib.sha256(("sal" + "ñandú").encode()).hexdigest()[:12])
+import functools~print(functools.reduce(lambda a, b: a * b, [1, 2, 3, 4]))~f = functools.partial(pow, 2)~print(f(5))~@functools.lru_cache~def h(n):~    print("calcula")~    return n * 2~print(h(2), h(2))
+import time~t = time.time()~time.sleep(0)~print(time.time() >= t)
+import os~with open("a.csv", "w") as f:~    f.write("x\\n1\\n")~print(os.path.exists("a.csv"), os.path.exists("b.csv"), os.path.basename("d/a.csv"), os.path.join("d", "a.csv"), os.path.splitext("a.csv"), os.path.getsize("a.csv"))
+import os~os.environ["LLAVE"] = "x1"~print(os.environ["LLAVE"], os.environ.get("OTRA"), os.getenv("OTRA", "nada"))
+import sqlite3~c = sqlite3.connect("t.db")~c.execute("CREATE TABLE a (x INTEGER)")~c.execute("INSERT INTO a VALUES (1)")~c.commit()~c.execute("INSERT INTO a VALUES (2)")~c.close()~print(sqlite3.connect("t.db").execute("SELECT * FROM a").fetchall())'''.split('\n')]
+js="const K=require('../app/taller.js');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(c=>{try{const r=K.corre(c);return[r.sale,r.err&&r.err.tipo,r.err&&r.err.msg]}catch(e){return['','JS',e.stack.slice(0,400)]}})))"
+o=subprocess.run(['node','-e',js],input=json.dumps(C),capture_output=True,text=True)
+if o.returncode: raise SystemExit(o.stderr[-1500:])
+mal=0;aq=os.getcwd()
+for p,(s,t,m) in zip(C,json.loads(o.stdout)):
+  b=io.StringIO();er=None
+  with tempfile.TemporaryDirectory() as d:
+    os.chdir(d)
+    try:
+      with contextlib.redirect_stdout(b): exec(p,{'__name__':'__main__'})
+    except Exception as e: er=type(e).__name__
+    os.chdir(aq)
+  if (b.getvalue(),er)!=(s,t): mal+=1;print('DISTINTO',p.replace(B,'')[:300],'\n--real',b.getvalue()[-400:],er,'\n--kueri',s[-400:],t,m)
+print('casos',len(C),'| distintos',mal)

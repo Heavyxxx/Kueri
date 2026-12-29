@@ -52,7 +52,8 @@ const DISENO=true;let LIBRE=DISENO;try{if(DISENO&&localStorage.getItem('kueri-li
 const LV=id=>G.n[id]||(G.n[id]={ya:0,est:{}}),ganado=z=>!z.pide||!!LV(z.pide).fin||!!G.salto[z.id],abierto=z=>LIBRE||ganado(z);
 const baja=async f=>{const x=await fetch('contenido/'+f);if(!x.ok)throw Error(f);return x.json()};
 const nodos=c=>{const l=c.lecciones,o=[];l.forEach((x,i)=>{const u=i==l.length-1;if(i&&i%5==0&&!u)o.push({n:'Repaso',k:'r',g:i/5-1});o.push({n:x.nombre,k:u?'j':'l',no:u?0:i+1,g:i})});o.forEach((n,i)=>{n.x=195+Math.sin(i*.95+.4)*-92;n.y=196+i*122});return o};
-const trae=async id=>{if(PQ[id])return PQ[id];const c=await baja(IDX.find(z=>z.id==id).archivo);c.id=id;c.motor=c.motor||'sql';c.N=nodos(c);c.lecciones.forEach(l=>l.ej.forEach(x=>{x.co=c;EJ[x.id]=x}));return PQ[id]=c};
+const YA={},pide_=u=>YA[u]||(YA[u]=new Promise((si,no)=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=si;s.onerror=()=>{delete YA[u];no(Error(u))};document.head.appendChild(s)})),motores=c=>Promise.all([...MOTORES.est,...(c.motor=='git'?MOTORES.git:[]),...(/sql|py|mix/.test(c.motor)?MOTORES.sql:[]),...(/py|mix/.test(c.motor)?MOTORES.py:[])].map(pide_));
+const trae=async id=>{if(PQ[id])return PQ[id];const c=await baja(IDX.find(z=>z.id==id).archivo);c.id=id;c.motor=c.motor||'sql';await motores(c);c.N=nodos(c);c.lecciones.forEach(l=>l.ej.forEach(x=>{x.co=c;EJ[x.id]=x}));return PQ[id]=c};
 const usa=async id=>{const c=await trae(id);P=IDX.find(z=>z.id==id);V=LV(id);if(CO!=c){CO=c;N=c.N;rio()}el=Math.min(V.ya,N.length-1)};
 const suE=(c=CO,v=V)=>c.N.reduce((a,n,i)=>a+(n.k!='j'?v.est[i]||0:0),0),tope=()=>Math.ceil(2.25*(N.length-1)),pc=v=>v/3.9+'cqw';
 /* camino de lecciones */
@@ -189,14 +190,20 @@ const cielo=()=>{let h=0,e=0;IDX.forEach(z=>{const v=LV(z.id);h+=Math.max(0,v.ya
 const candado=()=>{$('lib').hidden=!DISENO;$('lb0').setAttribute('aria-checked',LIBRE);cielo();if(CO)sigue()};$('lb0').onclick=()=>{LIBRE=!LIBRE;try{localStorage.setItem('kueri-libre',LIBRE?'1':'0')}catch{}candado()};candado();
 let seguro=0;$('cero').onclick=()=>{if(!seguro){seguro=1;$('cero').textContent='¿Borrar tu avance? Toca otra vez';setTimeout(()=>{seguro=0;$('cero').textContent='Empezar de cero'},4000);return}Object.assign(G,{n:{},salto:{},rep:[],racha:0,dia:''});guarda();CO=null;cielo();seguro=0;$('cero').textContent='Listo, empiezas de cero'};
 Object.defineProperty(PR,'rep',{get(){const p=G.rep.filter(x=>x.para<=dia()).length,m=G.rep.length-p;return p?{n:'Repaso',t:`Tienes ${p} ${p==1?'ejercicio que quiere':'ejercicios que quieren'} volver a verte.`,h:'<button class="va" id="irep"><span>Empezar el repaso</span><svg class="ar at" aria-hidden="true" viewBox="0 0 312 100"><g transform="rotate(-5 156 50)"><path d="M306 52A150 25 0 0 0 6 52"/><g class="nv"><use href="#nave" transform="rotate(90) scale(.4)"/></g></g></svg><svg class="ar ad" aria-hidden="true" viewBox="0 0 312 100"><g transform="rotate(-5 156 50)"><path d="M6 52A150 25 0 0 0 306 52"/><g class="nv"><use href="#nave" transform="rotate(90) scale(.4)"/></g></g></svg></button>'}:{n:'Repaso',t:m?`Nada para hoy. ${m==1?'Hay 1 ejercicio que vuelve':`Hay ${m} ejercicios que vuelven`} en los próximos días.`:'Lo que fallas vuelve al día siguiente. Si lo aciertas, tarda cada vez más en regresar. Aún no tienes nada pendiente.'}}});
-$('lx').addEventListener('click',e=>{if(e.target.closest('#irep')){sale();jugar('rep')}});
+$('lx').addEventListener('click',e=>{if(e.target.closest('#irep')){sale();const h=G.rep.filter(x=>x.para<=dia());Promise.all(IDX.filter(z=>h.some(x=>x.id.startsWith(z.pre))).map(z=>trae(z.id).catch(()=>{}))).then(()=>jugar('rep'))}});
 /* arranque: la entrada se ve siempre y espera hasta que la persona toca el botón */
 pinta();marca(0);letrero(); /* la animación ya empezó sola desde el HTML: no se reinicia */
 /* si estuvo fuera más de 10 minutos y no dejó una lección a medias, vuelve a la entrada */
 let fuera=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)fuera=Date.now();else if(fuera&&Date.now()-fuera>6e5&&!$('clase').classList.contains('ver')&&t.dataset.p!='app'){$('lugar').classList.remove('ver');$('camino').classList.remove('ver');cerca();entrada()}});
-(async()=>{try{IDX=(await baja('indice.json')).niveles;cielo();for(const z of IDX)await trae(z.id).catch(()=>{})}catch{$('cifra').textContent='No se pudo cargar el contenido. Revisa tu internet y vuelve a abrir Kueri.'}})();
+(async()=>{try{IDX=(await baja('indice.json')).niveles;cielo()}catch{$('cifra').textContent='No se pudo cargar el contenido. Revisa tu internet y vuelve a abrir Kueri.'}})();
 /* instalar */
 let ins=null;const bi=$('instala');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ins=e;bi.hidden=false});addEventListener('appinstalled',()=>{bi.hidden=true});
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)bi.hidden=false;
 bi.onclick=async()=>{if(ins){ins.prompt();await ins.userChoice;ins=null;bi.hidden=true}else bi.textContent='En Safari: Compartir y luego Agregar a inicio'};
-if('serviceWorker'in navigator){if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{$('nuevo').hidden=false});$('nuevo').onclick=()=>location.reload();navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}navigator.storage?.persist?.();}
+if('serviceWorker'in navigator){if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{$('nuevo').hidden=false});$('nuevo').onclick=()=>location.reload();navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}navigator.storage?.persist?.();
+/* si el teléfono no alcanza a dibujar fluido, Kueri se quita adornos solo y lo recuerda */
+const ligero=()=>{$('tel').classList.add('ligero');try{localStorage.setItem('kueri-ligero','1')}catch{}};
+try{localStorage.getItem('kueri-ligero')&&ligero()}catch{}
+let midio=0;const mide=()=>{if(midio||$('tel').classList.contains('ligero')||document.hidden||$('tel').dataset.p=='app'||$('camino').classList.contains('ver'))return;midio=1;const f=[];let a=0,t0=0;const c=n=>{t0=t0||n;if(a)f.push(n-a);a=n;if(document.hidden)return;if(f.length<90&&n-t0<2500)requestAnimationFrame(c);else{f.sort((x,y)=>x-y);if(f[f.length>>1]>24)ligero()}};requestAnimationFrame(c)};
+$('empezar').addEventListener('click',()=>setTimeout(mide,3200));
+}
