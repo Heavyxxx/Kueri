@@ -4,7 +4,7 @@ PRE[0]='ia-a-'
 NQ='import numpy as np\n'
 
 lec('Darle manos',[
-T('Un modelo solo escribe. Si le dices qué funciones existen, puede pedir que las uses: “llama a clima con ciudad = Mérida”. Tú la corres, le das el resultado y él contesta.',tb=tb(['quién','qué dice'],[['persona','¿Hay concha hoy?'],['modelo','usa inventario(producto="concha")'],['tu programa','{"piezas": 14}'],['modelo','Sí, quedan 14.']],'Una herramienta en acción')),
+T('Un modelo solo escribe. Si le dices qué funciones existen, puede pedir que las uses: “llama a clima con ciudad = Mérida”. Tú la corres, le das el resultado y él contesta.',tb=tb(['quién','qué dice'],[['persona','¿Hay concha hoy?'],['modelo','usa inventario con “concha”'],['tu programa','{"piezas": 14}'],['modelo','Sí, quedan 14.']],'Una herramienta en acción')),
 Y('El modelo pide; tu código decide si lo hace.','def inventario(producto):\n    return {"concha": 14, "dona": 0}.get(producto, 0)\n\nherramientas = {"inventario": inventario}\npedido = {"nombre": "inventario", "datos": {"producto": "concha"}}\nr = herramientas[pedido["nombre"]](**pedido["datos"])\nprint("resultado:", r)')],[
 el('¿Quién ejecuta la función?','Mi programa',['Mi programa','El modelo'],'Él solo escribe texto.','Ahí es donde pones tus candados.'),
 py(w,'Ejecuta el pedido: busca la función en h por su nombre y pásale los datos con **. Muestra el resultado.','print(h[p["nombre"]](**p["datos"]))','h[p["nombre"]](**p["datos"])','El puente entre palabras y acciones.',**S('h = {"suma": lambda a, b: a + b}\np = {"nombre": "suma", "datos": {"a": 2, "b": 5}}','h = {"suma": lambda a, b: a + b}\np = {"nombre": "suma", "datos": {"a": 0, "b": 1}}')),

@@ -183,7 +183,7 @@ ok('Ordena la receta.',['Sujeto','Lugar','Luz','Estilo','Encuadre'],'Lo principa
 el('Tu cartel generado dice “TAQEURÍA”.','Quitar el texto y ponerlo yo después',['Quitar el texto y ponerlo yo después','Dejarlo'],'¿En qué fallan?','Imagen de un lado, letras del otro.')])
 
 lec('Lo que aprendió de nosotros',[
-T('Aprendió de textos escritos por gente, sobre todo en inglés y de ciertos países. Con lo bueno vienen los prejuicios, y saben esconderse en frases amables.',graf=ba(['inglés','otros','español','lenguas indígenas'],[60,34,6,.01],'Páginas de internet por idioma (%, aproximado)')),
+T('Aprendió de textos escritos por gente, sobre todo en inglés y de ciertos países. Con lo bueno vienen los prejuicios, y saben esconderse en frases amables.',graf=ba(['inglés','otros','español','indígenas'],[60,34,6,.01],'Páginas de internet por idioma (%, aproximado)')),
 T('Una prueba fácil: cambia solo el nombre o el género y compara las respuestas.')],[
 el('Carta de recomendación para Carlos: “líder”. Para Carla, con los mismos logros: “muy amable”.','Hay un sesgo',['Hay un sesgo','Es correcto'],'¿Qué cambió?','Mismos logros, distintas palabras.'),
 el('Le pides cuentos y todos pasan en Nueva York.','Pedir el lugar y los personajes',['Pedir el lugar y los personajes','Aceptarlo'],'¿Qué leyó más?','Di Oaxaca y habrá Oaxaca.'),

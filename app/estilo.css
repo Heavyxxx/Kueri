@@ -305,3 +305,11 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 [data-tema=ahuehuete] #camino,[data-tema=ahuehuete] #clase{--aro:#F2C27C;--boton:#3D6B38;--g1:#568A4F;--g2:#C2683F;--a0:#FEFCF6;--linea:color-mix(in srgb,#3D6B38 13%,#fff);--sombra:rgba(61,107,56,.1)}
 [data-tema=represa] #camino,[data-tema=represa] #clase{--aro:#F2C27C;--boton:#2B5878;--g1:#3F7CA6;--g2:#CC7430;--a0:#F9FCFE;--linea:#D3E3ED;--sombra:rgba(35,80,115,.1)}
 .rg{display:block;padding-left:var(--s);text-indent:calc(var(--s)*-1)}.rg>*{text-indent:0}.lin .hielo.rl{padding-left:calc(13px + var(--s));text-indent:calc(var(--s)*-1)}
+/* ===== en computadora: marco suave, y la lección se abre a lo ancho ===== */
+@media (min-width:1000px) and (min-height:560px){body{background:linear-gradient(160deg,#EDF3FB,#E9ECF7 55%,#F5EEF2)}
+html:not(.ancho) #tel{border-radius:34px;box-shadow:0 0 0 1px rgba(23,32,77,.05),0 34px 80px -34px rgba(23,32,77,.38);transition:width .55s cubic-bezier(.3,.8,.3,1)}html:not(.ancho) #tel:has(#clase.ver){width:min(980px,94vw)}
+html:not(.ancho) :is(#app,#mundos,#camino,#lugar){left:50%;right:auto;width:390px;margin-left:-195px}
+html:not(.ancho) #cz{padding-inline:max(20px,calc(50% - 350px))}html:not(.ancho) #cp{padding-inline:max(20px,calc(50% - 350px))}html:not(.ancho) .avance{padding-inline:max(16px,calc(50% - 400px))}
+html:not(.ancho) #clase :is(.sql,#ta){font-size:16.5px}html:not(.ancho) #clase .con pre{font-size:15.5px}html:not(.ancho) #cz .gf .gd svg{max-width:460px}
+#clase #cp[class=""]::after{content:'Enter revisa · 1, 2, 3 eligen · Ctrl + Enter dentro del código';display:block;text-align:center;font-size:14px;color:var(--gris);margin:-4px 0 6px}}
+@media (min-width:1000px) and (min-height:560px) and (pointer:coarse){#clase #cp[class=""]::after{display:none}}

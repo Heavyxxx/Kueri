@@ -223,4 +223,6 @@ const ligero=()=>{$('tel').classList.add('ligero');try{localStorage.setItem('kue
 try{localStorage.getItem('kueri-ligero')&&ligero()}catch{}
 let midio=0;const mide=()=>{if(midio||$('tel').classList.contains('ligero')||document.hidden||$('tel').dataset.p=='app'||$('camino').classList.contains('ver'))return;midio=1;const f=[];let a=0,t0=0;const c=n=>{t0=t0||n;if(a)f.push(n-a);a=n;if(document.hidden)return;if(f.length<90&&n-t0<2500)requestAnimationFrame(c);else{f.sort((x,y)=>x-y);if(f[f.length>>1]>24)ligero()}};requestAnimationFrame(c)};
 $('empezar').addEventListener('click',()=>setTimeout(mide,3200));
+/* teclado, para quien juega en computadora */
+addEventListener('keydown',e=>{if(!$('clase').classList.contains('ver')||e.isComposing)return;const t=e.target,es=t.matches?.('input,textarea,select'),b=$('cb');if(e.key=='Enter'&&(!es||(t.matches('textarea')&&(e.ctrlKey||e.metaKey)))){if(t.closest?.('.tq,#cx,.ayuda,.teclas,.xl')&&!e.ctrlKey)return;e.preventDefault();if(!e.repeat&&!b.classList.contains('espera'))b.click()}else if(!es&&/^[1-9]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const o=$$('#pi .hielo:not(.usa)')[e.key-1];if(o){e.preventDefault();o.click()}}},true);
 }
