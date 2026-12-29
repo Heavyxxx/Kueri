@@ -47,6 +47,7 @@ for (i,c,en,ar),(s,t,m) in zip(job,R):
   if b==t=='RecursionError': er+=1;continue
   if b=='Tarda' and t=='RuntimeError': er+=1;continue
   if b in('IndentationError','TabError'): b='SyntaxError'
+  if b=='IntCastingNaNError': b='ValueError'
   if t=='IndentationError': t='SyntaxError'
   if (a,b)!=(s,t): ko('DISTINTO',i,repr(c),'\n  real',repr(a),b,'\n  kueri',repr(s),t,m)
   er+=bool(b)

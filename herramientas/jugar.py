@@ -16,8 +16,8 @@ try:
     while True:
       g.wait_for_timeout(25)
       if g.locator('.fin').count():return k
-      if C.get('motor') in('est','xl','git'):
-        i=g.evaluate("document.querySelector('#cz').dataset.e||''")
+      mix=C.get('motor')=='mix';i=g.evaluate("document.querySelector('#cz').dataset.e||''") if mix or C.get('motor') in('est','xl','git') else '';eX=next((e for e in EJ if e['id']==i),None) if mix and i else None
+      if C.get('motor') in('est','xl','git') or mix and not(eX and eX.get('mo')=='py'):
         an=g.evaluate("document.querySelector('#cz').scrollWidth>document.querySelector('#cz').clientWidth+1")
         if an: mal('ancho',i or g.inner_text('#cz h3')[:40])
         fu=g.evaluate("[...document.querySelectorAll('.gd svg')].flatMap(s=>{const b=s.getBoundingClientRect(),t=[...s.querySelectorAll('text')].map(x=>[x.textContent,x.getBoundingClientRect()]),r=[];t.forEach(([a,p],i)=>{if(p.left<b.left-9||p.right>b.right+9)r.push('fuera: '+a);t.slice(i+1).forEach(([c,q])=>{if(Math.min(p.right,q.right)-Math.max(p.left,q.left)>2&&Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top)>5)r.push('encima: '+a+' / '+c)})});return r})")
@@ -59,6 +59,8 @@ try:
               g.click('#co_') if re.sub(r'\s+','',g.input_value('#co'))==re.sub(r'\s+','',q) else (mal('teclas',i,g.input_value('#co'),q),g.fill('#co',q),g.press('#co','Enter'))
             else:g.fill('#co',q);g.press('#co','Enter')
             if g.locator('#ed').count():g.fill('#ed',e['edita'][q.split()[1].split('/')[-1]]);g.click('#eg')
+        elif t=='marcar':
+          for q in e['sol']:g.locator(f'#xw td[data-c="{q}"]').click()
         elif t=='celda':
           q=e['sol'].split('!')[-1].split(':')
           if '!' in e['sol']:g.locator('#xl .pes button').filter(has_text=e['sol'].split('!')[0]).click()
@@ -90,7 +92,7 @@ try:
       if g.locator('#pi,#ta').count()==0:
         if g.evaluate("document.querySelector('#cz').scrollWidth>document.querySelector('#cz').clientWidth+1"):mal('ancho intro',g.inner_text('#cz h3')[:50])
         g.click('#cb');continue
-      h=g.text_content('#cz h3');c=[e for e in EJ if n1(e['pide'])==n1(h)]
+      h=g.text_content('#cz h3');c=[e for e in EJ if n1(e['pide'])==n1(h)] if not eX else [eX]
       if len(c)>1:
         q=n1(g.locator('#cz .sql').first.inner_text() or g.locator('#cz .sql').first.text_content()) if g.locator('#cz .sql').count() else '';v=n1(g.input_value('#ta')) if g.locator('#ta').count() else ''
         tx=[n1(o) for o in g.locator('#pi .hielo').all_text_contents()]
@@ -104,7 +106,7 @@ try:
           i=next(i for i in S if i not in u and r.startswith(e['bl'][i]) and (not py or r[len(e['bl'][i]):][:1] in('','\n')));u.add(i);g.locator('#pi .hielo').nth(i).click();r=r[len(e['bl'][i]):].lstrip('\n') if py else r[len(e['bl'][i]):].strip()
       elif 'op' in e:
         for o in e['op']:
-          ok=n1(e['q'].replace('___',o))==n1(e['sol']) if e['tipo']=='completar' else (o==(e.get('fijo') or g.evaluate('x=>KPY.prog(x,x.sol).sale.trimEnd()',e))) if C.get('motor')=='py' else g.evaluate("([x,o,d])=>{if(x.fijo)return x.fijo==o;const s=KSQL.exec(x.sol,d);return ({filas:''+s.filas.length,columnas:''+s.cols.length,valores:s.filas.map(f=>f[0]).join(', '),titulos:s.cols.join(', ')})[x.mide]==o}",[e,o,C.get('datos')])
+          ok=n1(e['q'].replace('___',o))==n1(e['sol']) if e['tipo']=='completar' else (o==(e.get('fijo') or g.evaluate('x=>KPY.prog(x,x.sol).sale.trimEnd()',e))) if C.get('motor')=='py' or eX else g.evaluate("([x,o,d])=>{if(x.fijo)return x.fijo==o;const s=KSQL.exec(x.sol,d);return ({filas:''+s.filas.length,columnas:''+s.cols.length,valores:s.filas.map(f=>f[0]).join(', '),titulos:s.cols.join(', ')})[x.mide]==o}",[e,o,C.get('datos')])
           if ok:g.locator('#pi .hielo').nth(g.locator('#pi .hielo').all_text_contents().index(o)).click();break
       else:g.fill('#ta',e['sol'])
       if foto and e['id'] in foto:g.wait_for_timeout(250);sh(e['id'])
@@ -116,7 +118,7 @@ try:
       if g.evaluate("document.getElementById('cb').getBoundingClientRect().bottom>innerHeight"):mal('panel fuera',e['id'])
       g.click('#cb');k+=1
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']"))
-  FO={'xl-b-18-1','xl-b-21-4','xl-b-23-4','xl-b-25-1','xl-i-19-3','xl-i-24-3','xl-i-17-1','xl-a-12-2','xl-a-13-1','xl-a-16-1','xl-a-20-4','git-b-13-2','git-b-15-3','git-i-15-1','git-i-13-2','git-i-14-2','git-a-10-1','git-a-13-1','git-a-15-1','git-b-01-2','git-b-02-5','git-b-03-4','git-b-06-6','git-b-08-4','git-b-10-1','git-b-10-3','git-b-11-2','git-i-03-4','git-i-04-3','git-i-05-1','git-i-05-2','git-i-06-2','git-i-06-6','git-i-07-3','git-i-08-2','git-a-04-1','git-a-05-3','git-a-01-3','git-a-03-1','git-a-07-5','xl-i-01-3','xl-i-03-4','xl-i-05-4','xl-i-11-2','xl-i-12-5','xl-i-13-1','xl-i-14-1','xl-i-14-2','xl-i-15-2','xl-a-01-1','xl-a-02-2','xl-a-04-2','xl-a-07-1','xl-a-10-2','xl-a-10-6','xl-a-09-2','xl-b-01-4','xl-b-02-1','xl-b-03-1','xl-b-06-1','xl-b-07-5','xl-b-10-1','xl-b-12-4','xl-b-13-4','xl-b-15-4','xl-b-11-4','xl-b-14-3','xl-b-13-1','est-a-01-4','est-a-03-4','est-a-05-1','est-a-12-5','est-a-13-1','est-a-14-5','est-a-15-1','est-a-18-6','est-a-04-5','est-a-20-3','est-a-08-6','est-a-20-6','est-i-02-3','est-i-05-4','est-i-08-2','est-i-09-4','est-i-09-6','est-i-10-1','est-i-12-2','est-i-16-3','est-i-16-5','est-i-22-1','est-i-22-5','est-i-23-4','est-i-24-3','est-i-18-4','est-i-19-4','est-i-15-5','est-b-01-2','est-b-06-2','est-b-06-1','est-b-04-1','est-b-07-1','est-b-13-2','est-b-15-1','est-b-15-4','est-b-16-1','est-b-21-2','est-b-23-4','est-b-25-1','est-b-19-1','est-b-05-5','est-b-22-2','est-b-05-4','est-b-09-2','est-b-19-5','sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
+  FO={'lim-i-05-1','lim-i-03-4','lim-i-15-3','lim-i-13-1','lim-i-18-4','lim-i-23-3','lim-i-10-3','lim-a-02-5','lim-a-04-1','lim-a-05-3','lim-a-12-1','lim-a-14-1','lim-a-18-1','lim-a-08-2','lim-b-01-1','lim-b-06-1','lim-b-06-5','lim-b-09-3','lim-b-14-3','lim-b-16-1','lim-b-18-1','lim-b-19-1','lim-b-21-3','lim-b-25-3','lim-b-jefe-1','lim-b-12-3','xl-b-18-1','xl-b-21-4','xl-b-23-4','xl-b-25-1','xl-i-19-3','xl-i-24-3','xl-i-17-1','xl-a-12-2','xl-a-13-1','xl-a-16-1','xl-a-20-4','git-b-13-2','git-b-15-3','git-i-15-1','git-i-13-2','git-i-14-2','git-a-10-1','git-a-13-1','git-a-15-1','git-b-01-2','git-b-02-5','git-b-03-4','git-b-06-6','git-b-08-4','git-b-10-1','git-b-10-3','git-b-11-2','git-i-03-4','git-i-04-3','git-i-05-1','git-i-05-2','git-i-06-2','git-i-06-6','git-i-07-3','git-i-08-2','git-a-04-1','git-a-05-3','git-a-01-3','git-a-03-1','git-a-07-5','xl-i-01-3','xl-i-03-4','xl-i-05-4','xl-i-11-2','xl-i-12-5','xl-i-13-1','xl-i-14-1','xl-i-14-2','xl-i-15-2','xl-a-01-1','xl-a-02-2','xl-a-04-2','xl-a-07-1','xl-a-10-2','xl-a-10-6','xl-a-09-2','xl-b-01-4','xl-b-02-1','xl-b-03-1','xl-b-06-1','xl-b-07-5','xl-b-10-1','xl-b-12-4','xl-b-13-4','xl-b-15-4','xl-b-11-4','xl-b-14-3','xl-b-13-1','est-a-01-4','est-a-03-4','est-a-05-1','est-a-12-5','est-a-13-1','est-a-14-5','est-a-15-1','est-a-18-6','est-a-04-5','est-a-20-3','est-a-08-6','est-a-20-6','est-i-02-3','est-i-05-4','est-i-08-2','est-i-09-4','est-i-09-6','est-i-10-1','est-i-12-2','est-i-16-3','est-i-16-5','est-i-22-1','est-i-22-5','est-i-23-4','est-i-24-3','est-i-18-4','est-i-19-4','est-i-15-5','est-b-01-2','est-b-06-2','est-b-06-1','est-b-04-1','est-b-07-1','est-b-13-2','est-b-15-1','est-b-15-4','est-b-16-1','est-b-21-2','est-b-23-4','est-b-25-1','est-b-19-1','est-b-05-5','est-b-22-2','est-b-05-4','est-b-09-2','est-b-19-5','sql-b-03-1','sql-b-03-2','sql-b-03-3','sql-b-03-6','sql-i-06-1','sql-i-12-1','sql-i-20-6','sql-i-29-2','sql-i-30-6','sql-i-14-4','sql-i-23-3','sql-a-04-1','sql-a-05-3','sql-a-09-4','sql-a-15-6','sql-a-18-6','sql-a-21-3','sql-a-22-4','sql-a-20-2','py-b-01-3','py-b-01-1','py-a-02-6','py-a-jefe-5','py-a-15-2','py-a-20-6','py-a-16-5','py-a-04-6','py-a-11-1','py-a-13-6','py-a-19-6','py-a-21-1','py-a-25-6','py-a-07-6','py-a-20-6','py-i-03-3','py-i-12-3','py-i-19-3','py-i-21-6','py-i-26-3','py-i-34-5','py-i-35-6','py-i-30-6','py-b-05-6','py-b-12-3','py-b-14-5','py-b-13-1','py-b-23-6','py-b-28-5','py-b-35-5','py-b-08-4','py-b-10-5'}
   abre()
   solo=[a[5:] for a in sys.argv if a.startswith('solo=')];mu=0
   for z in ([] if 'corto' in sys.argv else [z for z in I if not solo or z['id'].startswith(tuple(solo[0].split(',')))]):

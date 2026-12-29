@@ -13,5 +13,8 @@
  {"id": "excel-avanzado", "mundo": 3, "nivel": 2, "nombre": "Excel avanzado", "tema": "globos", "archivo": "excel-avanzado.json", "pide": "excel-intermedio"},
  {"id": "git-basico", "mundo": 4, "nivel": 0, "nombre": "Terminal y Git básico", "tema": "cueva", "archivo": "git-basico.json", "pide": "sql-basico"},
  {"id": "git-intermedio", "mundo": 4, "nivel": 1, "nombre": "Git intermedio", "tema": "bosque", "archivo": "git-intermedio.json", "pide": "git-basico"},
- {"id": "git-avanzado", "mundo": 4, "nivel": 2, "nombre": "Git avanzado", "tema": "biblioteca", "archivo": "git-avanzado.json", "pide": "git-intermedio"}
+ {"id": "git-avanzado", "mundo": 4, "nivel": 2, "nombre": "Git avanzado", "tema": "biblioteca", "archivo": "git-avanzado.json", "pide": "git-intermedio"},
+ {"id": "limpieza-basico", "mundo": 5, "nivel": 0, "nombre": "Limpieza básica", "tema": "manantial", "archivo": "limpieza-basico.json", "pide": "sql-basico"},
+ {"id": "limpieza-intermedio", "mundo": 5, "nivel": 1, "nombre": "Limpieza intermedia", "tema": "faro", "archivo": "limpieza-intermedio.json", "pide": "limpieza-basico"},
+ {"id": "limpieza-avanzado", "mundo": 5, "nivel": 2, "nombre": "Limpieza avanzada", "tema": "cristal", "archivo": "limpieza-avanzado.json", "pide": "limpieza-intermedio"}
 ]}

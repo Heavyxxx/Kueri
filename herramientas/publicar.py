@@ -1,15 +1,15 @@
 """Arma los paquetes, los prueba y deja todo listo para subir.  Uso: cd herramientas && python3 publicar.py"""
 import json,hashlib,re,subprocess,sys,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-for f in ('sql_basico.py','sql_intermedio.py','sql_avanzado.py','py_basico.py','py_intermedio.py','py_avanzado.py','est_basico.py','est_intermedio.py','est_avanzado.py','xl_basico.py','xl_intermedio.py','xl_avanzado.py','git_basico.py','git_intermedio.py','git_avanzado.py'): subprocess.run([sys.executable,f],check=True)
+for f in ('sql_basico.py','sql_intermedio.py','sql_avanzado.py','py_basico.py','py_intermedio.py','py_avanzado.py','est_basico.py','est_intermedio.py','est_avanzado.py','xl_basico.py','xl_intermedio.py','xl_avanzado.py','git_basico.py','git_intermedio.py','git_avanzado.py','lim_basico.py','lim_intermedio.py','lim_avanzado.py'): subprocess.run([sys.executable,f],check=True)
 I=json.load(open('../contenido/indice.json'))
 for z in I['niveles']:
   c=json.load(open('../contenido/'+z['archivo']));print(z['nombre'],len(c['lecciones'])-1,'lecciones')
   # si no cambió ni la lección ni su motor, ya está probada
-  mo={'py':'python.js pydatos.js pynum.js','est':'graficas.js','xl':'hoja.js','git':'consola.js'}.get(c.get('motor'),'motor.js').split();pr={'py':'py','est':'est','xl':'xl','git':'git'}.get(c.get('motor'),'sql');k=hashlib.sha1(b''.join(open(x,'rb').read() for x in ['../contenido/'+z['archivo'],f'probar_{pr}.py',*('../app/'+m for m in mo)])).hexdigest();lis=os.path.expanduser('~/.kueri-probados');vi=open(lis).read().split() if os.path.exists(lis) else []
+  mo={'py':'python.js pydatos.js pynum.js','est':'graficas.js','xl':'hoja.js','git':'consola.js','mix':'python.js pydatos.js pynum.js graficas.js hoja.js'}.get(c.get('motor'),'motor.js').split();pr={'py':'py','est':'est','xl':'xl','git':'git','mix':'mix'}.get(c.get('motor'),'sql');k=hashlib.sha1(b''.join(open(x,'rb').read() for x in ['../contenido/'+z['archivo'],f'probar_{pr}.py',*('../app/'+m for m in mo)])).hexdigest();lis=os.path.expanduser('~/.kueri-probados');vi=open(lis).read().split() if os.path.exists(lis) else []
   if k in vi: print('igual que la última vez | problemas 0')
   else:
-    p=subprocess.run([sys.executable,'probar_py.py' if c.get('motor')=='py' else 'probar_est.py' if c.get('motor')=='est' else 'probar_xl.py' if c.get('motor')=='xl' else 'probar_git.py' if c.get('motor')=='git' else 'probar_sql.py','../contenido/'+z['archivo']],capture_output=True,text=True);print(p.stdout.strip().split('\n')[-1])
+    p=subprocess.run([sys.executable,'probar_py.py' if c.get('motor')=='py' else 'probar_est.py' if c.get('motor')=='est' else 'probar_xl.py' if c.get('motor')=='xl' else 'probar_git.py' if c.get('motor')=='git' else 'probar_mix.py' if c.get('motor')=='mix' else 'probar_sql.py','../contenido/'+z['archivo']],capture_output=True,text=True);print(p.stdout.strip().split('\n')[-1])
     if p.returncode: sys.exit(p.stdout+p.stderr)
     open(lis,'a').write(k+'\n')
 h=lambda f:hashlib.sha1(open('../'+f,'rb').read()).hexdigest()[:8]

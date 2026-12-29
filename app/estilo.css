@@ -205,6 +205,9 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 [data-tema=cueva] #camino,[data-tema=cueva] #clase{--aro:#F7CF85;--boton:#4C5A88;--g1:#6373A8;--g2:#D9862E;--a0:#FAFBFD;--linea:#DDE1ED;--sombra:rgba(50,60,100,.1)}
 [data-tema=bosque] #camino,[data-tema=bosque] #clase{--aro:#A9D6C6;--boton:#356354;--g1:#4B8A75;--g2:#CF6B3C;--a0:#F9FCFB;--linea:#D5E5DF;--sombra:rgba(30,80,65,.1)}
 [data-tema=biblioteca] #camino,[data-tema=biblioteca] #clase{--aro:#EBC79F;--boton:#7A4A2D;--g1:#A3683F;--g2:#4F8A94;--a0:#FDFBF8;--linea:#EADCCD;--sombra:rgba(100,60,30,.1)}
+[data-tema=manantial] #camino,[data-tema=manantial] #clase{--aro:#9FDDE0;--boton:#0E7383;--g1:#2292A2;--g2:#D9862E;--a0:#F7FCFC;--linea:#D0E7E8;--sombra:rgba(10,90,100,.1)}
+[data-tema=faro] #camino,[data-tema=faro] #clase{--aro:#F7CF7A;--boton:#2F6288;--g1:#477FA8;--g2:#D8574B;--a0:#F9FBFD;--linea:#D8E4EE;--sombra:rgba(30,70,110,.1)}
+[data-tema=cristal] #camino,[data-tema=cristal] #clase{--aro:#F2B9C8;--boton:#4B7432;--g1:#64934A;--g2:#C85C80;--a0:#FBFDF9;--linea:#DEE9D4;--sombra:rgba(60,95,40,.1)}
 [data-tema=huerto] #camino,[data-tema=huerto] #clase{--aro:#D3DD7C;--boton:#5F6C14;--g1:#7F8F1E;--g2:#D9731F;--a0:#FCFDF7;--linea:#E4E9CB;--sombra:rgba(80,95,20,.1)}
 [data-tema=globos] #camino,[data-tema=globos] #clase{--aro:#B9C3F3;--boton:#4450A0;--g1:#5B69C4;--g2:#D9623E;--a0:#F9FAFF;--linea:#DCE1F3;--sombra:rgba(50,60,140,.1)}
 [data-tema=orquidea] #camino,[data-tema=orquidea] #clase{--aro:#E3AED8;--boton:#82407A;--g1:#A8548F;--g2:#2C9A6A;--a0:#FCF8FB;--linea:#EBDAE7;--sombra:rgba(110,50,100,.1)}
@@ -261,3 +264,4 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 @media(max-height:700px){.gr_{padding:8px 0}.gr_ p{display:none}.ter .tn{padding-top:8px;padding-bottom:6px}.rol{max-height:23dvh}}
 #cz .ter{padding-bottom:0;overflow:hidden}.rol.todo{max-height:none!important}#vt{padding-top:14px}.cpt>p>svg{color:#F0B95A}.nb>p>svg{color:#8FB4E8}
 #cz h3{overflow-wrap:anywhere}
+.sinl .lt{display:none}.sinl thead{display:none}.sinl td{cursor:pointer;height:40px;transition:background .15s,box-shadow .15s}.sinl tbody tr:first-child td{background:color-mix(in srgb,var(--boton) 6%,#fff)}.sinl td.sel{background:color-mix(in srgb,var(--boton) 14%,#fff)!important;box-shadow:inset 0 0 0 2.5px var(--boton)}.sinl td:focus-visible{outline:2px solid var(--boton);outline-offset:-4px}

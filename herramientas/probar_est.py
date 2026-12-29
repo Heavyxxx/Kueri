@@ -10,7 +10,7 @@ for l in C['lecciones']:
     if e['pide'] in v: ko('pregunta repetida',e['id'])
     v.add(e['pide'])
     if t=='numero':
-      r=eval(e['c'],{'__builtins__':{'round':round,'sum':sum,'len':len},'math':math,'fi':lambda z:.5*(1+math.erf(z/2**.5)),'comb':math.comb,'raiz':math.sqrt})
+      r=eval(e['c'],{'__builtins__':{'round':round,'sum':sum,'len':len,'abs':abs},'math':math,'fi':lambda z:.5*(1+math.erf(z/2**.5)),'comb':math.comb,'raiz':math.sqrt})
       if abs(r-e['sol'])>max(e.get('tol',.011),1e-9): ko('CUENTA',e['id'],e['sol'],r)
       if e['sol']<0 and not e.get('neg'): ko('falta signo',e['id'])
       if any(abs(s[0]-e['sol'])<=e.get('tol',.011) for s in e.get('si',[])): ko('aviso igual a la respuesta',e['id'])
