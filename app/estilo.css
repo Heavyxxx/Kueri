@@ -279,3 +279,5 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 [data-tema=cumbre] #camino,[data-tema=cumbre] #clase{--aro:#F0BE6A;--boton:#A54A3A;--g1:#C96A55;--g2:#3F7FA0;--a0:#FEFCFB;--linea:#F3DED8;--sombra:rgba(140,60,45,.1)}
 [data-tema=piramide] #camino,[data-tema=piramide] #clase{--aro:#9CC7B0;--boton:#8A5A12;--g1:#C08A2C;--g2:#3E8079;--a0:#FEFDF9;--linea:#EFE3C8;--sombra:rgba(120,80,15,.1)}
 [data-tema=taquilla] #camino,[data-tema=taquilla] #clase{--aro:#F2B84B;--boton:#4B35B8;--g1:#6A55D9;--g2:#DB8A2B;--a0:#FCFBFF;--linea:#E1DCF5;--sombra:rgba(65,45,160,.1)}
+[data-tema=arrecife] #camino,[data-tema=arrecife] #clase{--aro:#F4B79B;--boton:#1F6A78;--g1:#2E8E9E;--g2:#D9705E;--a0:#F8FDFD;--linea:#CFE8EA;--sombra:rgba(20,90,105,.1)}
+[data-tema=tren] #camino,[data-tema=tren] #clase{--aro:#F0C277;--boton:#8C3A28;--g1:#B85A43;--g2:#35808C;--a0:#FEFBFA;--linea:#F2DAD2;--sombra:rgba(125,50,35,.1)}

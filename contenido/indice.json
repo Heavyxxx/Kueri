@@ -23,5 +23,7 @@
  {"id": "matematicas-basico", "mundo": 7, "nivel": 0, "nombre": "Matemáticas básicas", "tema": "observatorio", "archivo": "matematicas-basico.json", "pide": "sql-basico"},
  {"id": "matematicas-intermedio", "mundo": 7, "nivel": 1, "nombre": "Matemáticas intermedias", "tema": "cumbre", "archivo": "matematicas-intermedio.json", "pide": "matematicas-basico"},
  {"id": "matematicas-avanzado", "mundo": 7, "nivel": 2, "nombre": "Matemáticas avanzadas", "tema": "piramide", "archivo": "matematicas-avanzado.json", "pide": "matematicas-intermedio"},
- {"id": "ml-basico", "mundo": 8, "nivel": 0, "nombre": "Machine learning básico", "tema": "taquilla", "archivo": "ml-basico.json", "pide": "python-basico"}
+ {"id": "ml-basico", "mundo": 8, "nivel": 0, "nombre": "Machine learning básico", "tema": "taquilla", "archivo": "ml-basico.json", "pide": "python-basico"},
+ {"id": "ml-intermedio", "mundo": 8, "nivel": 1, "nombre": "Machine learning intermedio", "tema": "arrecife", "archivo": "ml-intermedio.json", "pide": "ml-basico"},
+ {"id": "ml-avanzado", "mundo": 8, "nivel": 2, "nombre": "Machine learning avanzado", "tema": "tren", "archivo": "ml-avanzado.json", "pide": "ml-intermedio"}
 ]}
