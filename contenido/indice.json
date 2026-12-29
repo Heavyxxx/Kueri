@@ -21,5 +21,6 @@
  {"id": "visualizacion-intermedio", "mundo": 6, "nivel": 1, "nombre": "Visualización intermedia", "tema": "lavanda", "archivo": "visualizacion-intermedio.json", "pide": "visualizacion-basico"},
  {"id": "visualizacion-avanzado", "mundo": 6, "nivel": 2, "nombre": "Visualización avanzada", "tema": "galeria", "archivo": "visualizacion-avanzado.json", "pide": "visualizacion-intermedio"},
  {"id": "matematicas-basico", "mundo": 7, "nivel": 0, "nombre": "Matemáticas básicas", "tema": "observatorio", "archivo": "matematicas-basico.json", "pide": "sql-basico"},
- {"id": "matematicas-intermedio", "mundo": 7, "nivel": 1, "nombre": "Matemáticas intermedias", "tema": "cumbre", "archivo": "matematicas-intermedio.json", "pide": "matematicas-basico"}
+ {"id": "matematicas-intermedio", "mundo": 7, "nivel": 1, "nombre": "Matemáticas intermedias", "tema": "cumbre", "archivo": "matematicas-intermedio.json", "pide": "matematicas-basico"},
+ {"id": "matematicas-avanzado", "mundo": 7, "nivel": 2, "nombre": "Matemáticas avanzadas", "tema": "piramide", "archivo": "matematicas-avanzado.json", "pide": "matematicas-intermedio"}
 ]}
