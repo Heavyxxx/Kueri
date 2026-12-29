@@ -281,3 +281,7 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 [data-tema=taquilla] #camino,[data-tema=taquilla] #clase{--aro:#F2B84B;--boton:#4B35B8;--g1:#6A55D9;--g2:#DB8A2B;--a0:#FCFBFF;--linea:#E1DCF5;--sombra:rgba(65,45,160,.1)}
 [data-tema=arrecife] #camino,[data-tema=arrecife] #clase{--aro:#F4B79B;--boton:#1F6A78;--g1:#2E8E9E;--g2:#D9705E;--a0:#F8FDFD;--linea:#CFE8EA;--sombra:rgba(20,90,105,.1)}
 [data-tema=tren] #camino,[data-tema=tren] #clase{--aro:#F0C277;--boton:#8C3A28;--g1:#B85A43;--g2:#35808C;--a0:#FEFBFA;--linea:#F2DAD2;--sombra:rgba(125,50,35,.1)}
+[data-tema=mercado] #camino,[data-tema=mercado] #clase{--aro:#F4B07E;--boton:#2B4FA3;--g1:#4A70C9;--g2:#DE6E4B;--a0:#FAFBFE;--linea:#D9E2F7;--sombra:rgba(35,70,150,.1)}
+[data-tema=puerto] #camino,[data-tema=puerto] #clase{--aro:#8FC3D1;--boton:#9A5512;--g1:#CC7A2A;--g2:#2F7F98;--a0:#FFFCF8;--linea:#F3E2CC;--sombra:rgba(130,75,15,.1)}
+[data-tema=teatro] #camino,[data-tema=teatro] #clase{--aro:#F0C277;--boton:#96294A;--g1:#C04A6C;--g2:#3F8C84;--a0:#FEFAFB;--linea:#F3D9E0;--sombra:rgba(130,35,65,.1)}
+@media(max-width:400px){.cuatro.tb table{font-size:14.5px}.cuatro.tb th{font-size:13px;line-height:1.15}.cuatro.tb :is(td,th){padding-right:7px;padding-left:0}.cuatro.tb tr>:first-child{padding-left:14px}}

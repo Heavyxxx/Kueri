@@ -25,5 +25,8 @@
  {"id": "matematicas-avanzado", "mundo": 7, "nivel": 2, "nombre": "Matemáticas avanzadas", "tema": "piramide", "archivo": "matematicas-avanzado.json", "pide": "matematicas-intermedio"},
  {"id": "ml-basico", "mundo": 8, "nivel": 0, "nombre": "Machine learning básico", "tema": "taquilla", "archivo": "ml-basico.json", "pide": "python-basico"},
  {"id": "ml-intermedio", "mundo": 8, "nivel": 1, "nombre": "Machine learning intermedio", "tema": "arrecife", "archivo": "ml-intermedio.json", "pide": "ml-basico"},
- {"id": "ml-avanzado", "mundo": 8, "nivel": 2, "nombre": "Machine learning avanzado", "tema": "tren", "archivo": "ml-avanzado.json", "pide": "ml-intermedio"}
+ {"id": "ml-avanzado", "mundo": 8, "nivel": 2, "nombre": "Machine learning avanzado", "tema": "tren", "archivo": "ml-avanzado.json", "pide": "ml-intermedio"},
+ {"id": "negocio-basico", "mundo": 9, "nivel": 0, "nombre": "Datos y negocio básico", "tema": "mercado", "archivo": "negocio-basico.json", "pide": "visualizacion-basico"},
+ {"id": "negocio-intermedio", "mundo": 9, "nivel": 1, "nombre": "Datos y negocio intermedio", "tema": "puerto", "archivo": "negocio-intermedio.json", "pide": "negocio-basico"},
+ {"id": "negocio-avanzado", "mundo": 9, "nivel": 2, "nombre": "Datos y negocio avanzado", "tema": "teatro", "archivo": "negocio-avanzado.json", "pide": "negocio-intermedio"}
 ]}
