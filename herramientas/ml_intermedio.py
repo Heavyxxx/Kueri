@@ -71,7 +71,7 @@ ok('Ordena el camino.',['Apartar el examen final','Buscar ajustes con validació
 
 lec('La sabiduría del montón',[
 T('En una feria, 800 personas adivinaron el peso de un buey. Casi todas fallaron, pero el promedio quedó a menos de 1% del peso real. Los errores se cancelan.',graf=pu([480,510,525,540,548,560,575,590,610],460,630,'Lo que dijo cada persona, en kilos',media=1)),
-T('Un bosque hace lo mismo con árboles. Entrena cien, cada uno con datos un poco distintos, y todos votan. Mueve la vista entre un árbol y un bosque:',graf=zo(SO,t='Un solo árbol: islas y picos',bos=1,sem=3,**AB))],[
+T('Un bosque hace lo mismo con árboles. Entrena cien, cada uno con datos un poco distintos, y todos votan. Este es uno solo:',graf=zo(SO,t='Un solo árbol: islas y picos',bos=1,sem=3,**AB))],[
 mo('Suma al menos 25 árboles y mira la frontera.','k',[1,41,4,1],[['=k','árboles votando','',0],['aciertos','aciertos al entrenar','%',0]],['=k',24.5,41.5],'25',zo(SO,bos='k',k=1,sem=3,alto=150,**AB),'Mueve el control a la derecha.','Los caprichos de cada árbol se cancelan entre sí.',ctl='Árboles'),
 el('Cinco árboles votan: sí, sí, no, sí, no. ¿Qué dice el bosque?','Sí',['Sí','No','Empate'],'Cuenta.','3 de 5: probabilidad de 0.6.'),
 nu('De 200 árboles, 150 votan “fraude”. ¿Qué probabilidad da el bosque?',75,'150/200*100','150 entre 200.','Los votos se leen como probabilidad.',u='%'),
@@ -150,7 +150,7 @@ NO2='metros,cuartos,ruido1,ruido2,renta\n10,1,3,7,3.0\n22,2,1,2,6.6\n31,1,8,5,6.
 MN='\nX = df.drop(columns="renta")\ny = df["renta"]'
 MZ='\nX = StandardScaler().fit_transform(df.drop(columns="renta"))\ny = df["renta"]'
 lec('Cobrar por complicarse',[
-T('Ridge y Lasso son regresiones con multa: cada peso grande cuesta. Si una columna no ayuda lo suficiente, no vale la pena pagar por ella.',graf=ba(['metros','cuartos','ruido 1','ruido 2'],[4.1,1.2,.3,-.2],'Pesos sin multa')),
+T('Ridge y Lasso son regresiones con multa: cada peso grande cuesta. Si una columna no ayuda lo suficiente, no vale la pena pagar por ella.',graf=ba(['metros','cuartos','ruido 1','ruido 2'],[4.1,1.2,.3,.2],'Pesos sin multa')),
 Y('Lasso lleva algunos pesos justo a cero: elige columnas por ti. Ridge los encoge todos sin llegar a cero. alpha es el tamaño de la multa.','import pandas as pd\nfrom sklearn.linear_model import LinearRegression, Lasso\nfrom sklearn.preprocessing import StandardScaler\ndf = pd.read_csv("rentas.csv")\nX = StandardScaler().fit_transform(df.drop(columns="renta"))\ny = df["renta"]\nprint(LinearRegression().fit(X, y).coef_.round(2) + 0)\nprint(Lasso(alpha=0.2).fit(X, y).coef_.round(2) + 0)',archivos={'rentas.csv':NO})],[
 el('Tienes 500 columnas y sospechas que sirven 10. ¿Cuál usas?','Lasso',['Lasso','Ridge','Ninguna multa'],'¿Cuál apaga columnas?','Los pesos en cero son columnas descartadas.'),
 py(w,'X ya está escalada. Entrena Lasso(alpha=0.5) con X y y, y muestra coef_ con 2 decimales, sumando 0 para que no salga −0.','m = Lasso(alpha=0.5)\nm.fit(X, y)\nprint(m.coef_.round(2) + 0)','m.coef_.round(2) + 0','Los ruidos quedaron en cero.',**F([ES,LS],NO,NO2,MZ)),
@@ -179,7 +179,7 @@ el('AUC de 0.5. ¿Qué tan bueno es?','Igual que adivinar',['Igual que adivinar'
 nu('Hay 4 fraudes y 5 pagos buenos. ¿Cuántas parejas de uno y uno hay?',20,'4*5','Cada fraude con cada bueno.','El AUC es la parte de esas parejas que quedó en orden correcto.'),
 py(w,'Muestra el AUC de df con roc_auc_score, a 2 decimales.','print(round(roc_auc_score(df["real"], df["prob"]), 2))','roc_auc_score(real, prob)','Recibe probabilidades, no ceros y unos.',**F([RO],UM,UM2)),
 py(x,'Se le pasaron respuestas ya cortadas en 0.5. Pásale las probabilidades.','print(round(roc_auc_score(df["real"], df["prob"]), 2))','El segundo dato es df["prob"].','Con ceros y unos pierdes casi toda la información.',q='print(round(roc_auc_score(df["real"], df["prob"] >= 0.5), 2))',**F([RO],UM,UM2)),
-mo('Mejora el modelo hasta que el AUC pase de 0.85.','k',[1,9,1,1],[['=k/(k+1)','AUC','',2]],['=k/(k+1)',.85,.95],'k = 6',fu([dict(e='100*(1-(1-x/100)**k)',n='modelo'),dict(e='x',n='al azar',p=1,c=1)],[0,100],[0,100],'Curva ROC',k=1,alto=140,ex='falsas alarmas, %',ey='fraudes atrapados, %'),'La curva sube hacia la esquina.','Arriba de 0.85 ya es un modelo muy útil.',ctl='Calidad del modelo'),
+mo('Mejora el modelo hasta que el AUC pase de 0.85.','k',[1,9,1,1],[['=k/(k+1)','AUC','',2]],['=k/(k+1)',.85,.95],'k = 6',fu([dict(e='100*(1-(1-x/100)**k)',n='modelo'),dict(e='x',n='al azar',p=1,c=1)],[0,100],[0,100],'Curva ROC',k=1,alto=120,ex='falsas alarmas, %',ey='fraudes atrapados, %'),'La curva sube hacia la esquina.','Arriba de 0.85 ya es un modelo muy útil.',ctl='Calidad del modelo'),
 el('AUC de 0.2. ¿Qué hay raro?','Ordena al revés: quizá volteaste las clases',['Ordena al revés: quizá volteaste las clases','Es malísimo y ya','Es excelente'],'Peor que el azar es sospechoso.','Si inviertes la respuesta, queda en 0.8.')])
 
 PRC=('metrics','precision_recall_curve, average_precision_score')

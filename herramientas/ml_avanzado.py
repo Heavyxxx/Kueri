@@ -30,7 +30,7 @@ ok('Ordena el arranque del proyecto.',['Escribir qué se decide con la predicci�
 
 lec('Conocer antes de modelar',[
 Y('Primero describe. Aquí se ve el tamaño, los rangos y cómo cambia el precio según la marca.','import pandas as pd\ndf = pd.read_csv("autos.csv")\nprint(df.shape)\nprint(df["precio"].describe().round(1))\nprint(df.groupby("marca")["precio"].agg(["count", "median"]))',archivos={'autos.csv':AU}),
-T('Luego dibuja. El precio cae rápido al principio y después más lento: no es una recta.',graf=di([[int(r.split(',')[0]),int(r.split(',')[3])] for r in AU.strip().split('\n')[1:]],'Precio según el año',ex='año',ey='precio, en miles'))],[
+T('Luego dibuja. El precio cae rápido al principio y después más lento: no es una recta.',graf=di([[2026-int(r.split(',')[0]),int(r.split(',')[3])] for r in AU.strip().split('\n')[1:]],'Precio según la edad del auto',ex='años de uso',ey='precio, en miles'))],[
 py(w,'Muestra el precio mediano de cada marca.','print(df.groupby("marca")["precio"].median())','df.groupby("marca")["precio"].median()','La marca separa los precios.',**F([],AU,AU2)),
 py(w,'Muestra la correlación entre km y precio con 2 decimales.','print(round(df["km"].corr(df["precio"]), 2))','df["km"].corr(df["precio"])','Negativa: más kilómetros, menos precio.',**F([],AU,AU2)),
 py(w,'¿Cuántos huecos y cuántos repetidos hay? Muestra df.isna().sum().sum() y df.duplicated().sum() en un print.','print(df.isna().sum().sum(), df.duplicated().sum())','Los dos en el mismo print.','Revísalo siempre, aunque te juren que está limpio.',**F([],AU,'año,km,marca,precio\n2010,100,Alfa,90\n2010,100,Alfa,90\n2012,,Beta,80\n')),
@@ -104,7 +104,7 @@ nu('Dijo 0.8 de probabilidad y no pasó. ¿Cuánto suma ese caso al Brier?',.64,
 el('¿Cómo se corrige un modelo mal calibrado?','Con un segundo modelito que traduce sus probabilidades',['Con un segundo modelito que traduce sus probabilidades','Multiplicando por 2','No se puede'],'Aprende que su 90 es en realidad un 76.','En scikit-learn: CalibratedClassifierCV.')])
 
 lec('¿Por qué me lo negaron?',[
-T('Una persona tiene derecho a saber por qué. En un modelo lineal, cada columna empuja la decisión: su peso por qué tan lejos está del promedio.',graf=ba(['cuenta nueva','monto','hora'],[1.9,1.2,-.3],'Lo que empujó este pago hacia “fraude”')),
+T('Una persona tiene derecho a saber por qué. En un modelo lineal, cada columna empuja la decisión: su peso por qué tan lejos está del promedio.',graf=ba(['cuenta nueva','monto','hora'],[1.9,1.2,.1],'Lo que empujó este pago hacia “fraude”')),
 Y('Peso por lo que se aleja del promedio. Con los datos escalados es una multiplicación.','import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\ndf = pd.read_csv("pagos.csv")\nX = df[["monto", "hora", "nueva"]]\nZ = StandardScaler().fit_transform(X)\nm = LogisticRegression().fit(Z, df["fraude"])\ncaso = pd.Series(m.coef_[0] * Z[0], index=X.columns)\nprint(caso.round(2))',archivos={'pagos.csv':FR})],[
 nu('El peso de monto es 0.8 y este pago está a 2.5 desviaciones del promedio. ¿Cuánto empuja?',2,'.8*2.5','Multiplica.','Positivo: hacia fraude.'),
 py(w,'Calcula los empujes del renglón 3: m.coef_[0] * Z[3]. Muéstralos con 2 decimales, sumando 0.','print((m.coef_[0] * Z[3]).round(2) + 0)','m.coef_[0] * Z[3]','Una explicación para una sola persona.',**F([ES,LO],FR,FR2,'\nZ = StandardScaler().fit_transform(df[["monto", "hora", "nueva"]])\nm = LogisticRegression().fit(Z, df["fraude"])')),
@@ -135,7 +135,7 @@ py(w,'Crea dia_semana como el residuo de día − 1 entre 7. Muestra el promedio
 nu('Un pan que sobra cuesta $4 y uno que falta pierde $10. ¿Conviene hornear un poco de más o de menos? Responde cuántas veces más cuesta que falte.',2.5,'10/4','Divide.','Conviene de más. Otra vez, el costo decide.')])
 
 lec('El piso de los pronósticos',[
-T('En series de tiempo, el modelo tonto es muy bueno: “lo mismo que hace una semana”. Muchos modelos caros no le ganan.',graf=ba(['igual que ayer','igual que hace 7 días','tu modelo'],[11.6,5.1,3.4],'Error medio, en panes',res=1)),
+T('En series de tiempo, el modelo tonto es muy bueno: “lo mismo que hace una semana”. Muchos modelos caros no le ganan.',graf=ba(['ayer','hace 7 días','modelo'],[11.6,4.3,3.4],'Error medio, en panes',res=1)),
 Y('Se mide como cualquier modelo.','import pandas as pd\nfrom sklearn.metrics import mean_absolute_error\ndf = pd.read_csv("ventas.csv")\ndf["ayer"] = df["ventas"].shift(1)\ndf["hace_7"] = df["ventas"].shift(7)\nd = df.dropna()\nprint(round(mean_absolute_error(d["ventas"], d["ayer"]), 1))\nprint(round(mean_absolute_error(d["ventas"], d["hace_7"]), 1))',archivos={'ventas.csv':VE})],[
 py(w,'Mide el piso: crea hace_7, quita vacíos en d y muestra el error medio absoluto con 2 decimales.','df["hace_7"] = df["ventas"].shift(7)\nd = df.dropna()\nprint(round(mean_absolute_error(d["ventas"], d["hace_7"]), 2))','mean_absolute_error(d["ventas"], d["hace_7"])','El número que hay que vencer.',**F([MAE],VE,VE2)),
 el('Un modelo de acciones “predice” muy bien: su línea va pegada a la real, un día tarde. ¿Qué hace?','Repite el valor de ayer',['Repite el valor de ayer','Ve el futuro','Es excelente'],'Un día tarde...','La trampa más vieja de los pronósticos.'),
@@ -245,7 +245,7 @@ el('¿Raro es lo mismo que malo?','No, hay que revisarlo',['No, hay que revisarl
 
 UP='recibió,compró\n1,1\n1,0\n1,1\n1,0\n1,0\n0,0\n0,1\n0,0\n0,0\n0,0\n';UP2='recibió,compró\n1,1\n1,1\n0,1\n0,0\n'
 lec('¿A quién sí le cambia algo?',[
-T('Mandas descuentos a quienes tienen más probabilidad de comprar. Muchos iban a comprar de todos modos: regalaste dinero. Lo que importa es a quién le cambia la decisión.',tb=tb(['tipo','con descuento','sin descuento','¿le mandas?'],[['convencible','compra','no compra','sí'],['seguro','compra','compra','no'],['perdido','no compra','no compra','no'],['se molesta','no compra','compra','¡no!']],'Cuatro tipos de cliente')),
+T('Mandas descuentos a quienes tienen más probabilidad de comprar. Muchos iban a comprar de todos modos: regalaste dinero. Lo que importa es a quién le cambia la decisión.',tb=tb(['tipo','con','sin','¿va?'],[['convencible','compra','no','sí'],['seguro','compra','compra','no'],['perdido','no','no','no'],['se molesta','no','compra','¡no!']],'Con y sin descuento')),
 Y('Se aprende con un experimento: a unos al azar les mandas y a otros no. El efecto es la resta.','import pandas as pd\ndf = pd.read_csv("prueba.csv")\nt = df.groupby("recibió")["compró"].mean()\nprint(t)\nprint(round(t[1] - t[0], 2))',archivos={'prueba.csv':UP})],[
 nu('Con descuento compra 12% y sin descuento 9%. ¿De cuántos puntos es el efecto?',3,'12-9','Resta.','Los otros 9 iban a comprar igual.'),
 py(w,'Calcula el efecto: promedio de compró de quienes recibieron menos el de quienes no. Muéstralo con 2 decimales.','t = df.groupby("recibió")["compró"].mean()\nprint(round(t[1] - t[0], 2))','t[1] - t[0]','Eso es lo que logró el descuento.',**F([],UP,UP2)),

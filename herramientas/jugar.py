@@ -10,7 +10,7 @@ try:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--no-proxy-server']);x=b.new_context(viewport=dict(width=W,height=H),has_touch=True);g=x.new_page();g.on('pageerror',lambda e:mal('js',e));g.set_default_timeout(5000);x.add_init_script("localStorage['kueri-libre']||='0'")
   sh=lambda k:g.screenshot(path=f'/tmp/j{W}-{k}.png')
   def abre():
-    g.goto(U,wait_until='commit');g.wait_for_timeout(700);g.click('#app',position=dict(x=20,y=20));g.wait_for_timeout(200);g.add_style_tag(content='#cz>*,.fin *,.tb td,.dice .car{animation-duration:.01s!important;animation-delay:0s!important}');g.click('#empezar');g.wait_for_timeout(1200);g.click('.aqui');g.wait_for_timeout(700)
+    g.goto(U,wait_until='commit');g.wait_for_timeout(700);g.click('#app',position=dict(x=20,y=20));g.wait_for_timeout(200);g.add_style_tag(content='#cz>*,.fin *,.tb td,.dice .car{animation-duration:.01s!important;animation-delay:0s!important}');g.click('#empezar');g.wait_for_timeout(400);g.keyboard.press('Escape');g.wait_for_timeout(1200);g.click('.aqui');g.wait_for_timeout(700)
   def juega(C,fallas=0,foto=None):
     EJ=[e for l in C['lecciones'] for e in l['ej']];k=0
     while True:

@@ -228,7 +228,7 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 @media (prefers-reduced-motion:reduce){.tz{stroke-dasharray:none}}
 /* modo diseño */
 .sw span{display:block;text-align:left;font-size:inherit;color:inherit}.sw small{display:block;font-size:14.5px;color:var(--gris);margin-top:2px}.ayuda{vertical-align:middle}.salta{margin-left:10px;padding:0 10px 0 17px}.salta svg{width:18px;fill:none;stroke:var(--gris);stroke-width:2}.ayuda[hidden],#cp:not([class=""]) .salta{display:none}
-#camino .cab h2.lar{font-size:clamp(15.5px,4.5vw,21px)!important;letter-spacing:-.01em}
+#camino .cab h2.lar{font-size:clamp(15.5px,4.5vw,21px)!important;letter-spacing:-.01em;white-space:normal;text-wrap:balance;line-height:1.14!important}
 @media(max-height:760px){.cm .gd svg{max-height:23dvh}.cm .gf{padding:10px 14px 8px!important}.cm .tn{padding-bottom:2px!important}.cm .ley{padding-top:2px}.cm+.mv{margin-top:10px;padding:8px 18px 10px}.cm+.mv #mo{margin-top:0}}
 /* ===== Hoja de cálculo ===== */
 #clase{--r1:#2F6FD0;--r2:#C23E86;--r3:#1E8A5C}
