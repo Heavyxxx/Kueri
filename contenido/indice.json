@@ -16,5 +16,6 @@
  {"id": "git-avanzado", "mundo": 4, "nivel": 2, "nombre": "Git avanzado", "tema": "biblioteca", "archivo": "git-avanzado.json", "pide": "git-intermedio"},
  {"id": "limpieza-basico", "mundo": 5, "nivel": 0, "nombre": "Limpieza básica", "tema": "manantial", "archivo": "limpieza-basico.json", "pide": "sql-basico"},
  {"id": "limpieza-intermedio", "mundo": 5, "nivel": 1, "nombre": "Limpieza intermedia", "tema": "faro", "archivo": "limpieza-intermedio.json", "pide": "limpieza-basico"},
- {"id": "limpieza-avanzado", "mundo": 5, "nivel": 2, "nombre": "Limpieza avanzada", "tema": "cristal", "archivo": "limpieza-avanzado.json", "pide": "limpieza-intermedio"}
+ {"id": "limpieza-avanzado", "mundo": 5, "nivel": 2, "nombre": "Limpieza avanzada", "tema": "cristal", "archivo": "limpieza-avanzado.json", "pide": "limpieza-intermedio"},
+ {"id": "visualizacion-basico", "mundo": 6, "nivel": 0, "nombre": "Visualización básica", "tema": "taller", "archivo": "visualizacion-basico.json", "pide": "sql-basico"}
 ]}

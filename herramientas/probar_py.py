@@ -4,6 +4,8 @@ warnings.filterwarnings('ignore')
 try: import pandas
 except ImportError: pass
 AQUI=os.getcwd()
+VIS='matplotlib' in open(sys.argv[1]).read()
+if VIS: import ficha_real as FR
 class Tarda(BaseException): pass
 def corta(*a): raise Tarda()
 signal.signal(signal.SIGALRM,corta)
@@ -14,6 +16,7 @@ def real(c,ent=(),arch={}):
   tmp=tempfile.mkdtemp();os.chdir(tmp)
   for n,t in arch.items(): open(n,'w').write(t)
   b=io.StringIO();er=None;q=list(ent)
+  if VIS: FR.abre()
   def inp(p=''):
     b.write(str(p));v=q.pop(0);b.write(v+'\n');return v
   signal.setitimer(signal.ITIMER_REAL,1.5)
@@ -21,6 +24,7 @@ def real(c,ent=(),arch={}):
     with contextlib.redirect_stdout(b): exec(compile(c,'x','exec'),{'__name__':'__main__','input':inp})
   except BaseException as e: er=type(e).__name__
   signal.setitimer(signal.ITIMER_REAL,0);os.chdir(AQUI);shutil.rmtree(tmp)
+  global fig;fig=FR.cierra() if VIS and not er else []
   return b.getvalue(),er
 une=lambda *l:'\n'.join(x for x in l if x)
 job=[]
@@ -39,9 +43,9 @@ for l in C['lecciones']:
           k=next((k for k in b if r.startswith(k)),None)
           if k is None: ko('BLOQUES',e['id'],r,b);break
           b.remove(k);r=r[len(k):].strip()
-js="const K=require('../app/pynum.js');const j=JSON.parse(require('fs').readFileSync(0));console.log(JSON.stringify(j.map(([,c,e,a])=>{try{const r=K.corre(c,{entra:e,archivos:{...a}});return[r.sale,r.err?r.err.tipo:null,r.err&&r.err.msg]}catch(e){return['','JS',String(e.stack).slice(0,300)]}})))"
+js="const K=require('../app/pyplot.js');const j=JSON.parse(require('fs').readFileSync(0));console.log(JSON.stringify(j.map(([,c,e,a])=>{try{const r=K.corre(c,{entra:e,archivos:{...a}});const h=r.fig?K.pinta(r.fig):'';return[r.sale,r.err?r.err.tipo:null,r.err&&r.err.msg,r.fig?K._.FIN.ficha(r.fig):[],/NaN|undefined|Infinity/.test(h)]}catch(e){return['','JS',String(e.stack).slice(0,300),[],0]}})))"
 R=json.loads(subprocess.run(['node','-e',js],input=json.dumps(job),capture_output=True,text=True,check=True).stdout);er=0
-for (i,c,en,ar),(s,t,m) in zip(job,R):
+for (i,c,en,ar),(s,t,m,fi,nan) in zip(job,R):
   a,b=real(c,en,ar)
   a=re.sub(r'<(__main__\.)?(\w[\w ]*?) at 0x\w+>',r'<\2>',a)
   if b==t=='RecursionError': er+=1;continue
@@ -51,6 +55,9 @@ for (i,c,en,ar),(s,t,m) in zip(job,R):
   if t=='IndentationError': t='SyntaxError'
   if (a,b)!=(s,t): ko('DISTINTO',i,repr(c),'\n  real',repr(a),b,'\n  kueri',repr(s),t,m)
   er+=bool(b)
-J="const K=require('../app/pynum.js'),C=JSON.parse(require('fs').readFileSync(0));let n=0;for(const l of C.lecciones){const v=new Set;for(const x of l.ej){n++;if(v.has(x.pide))console.log('pregunta repetida',x.id);v.add(x.pide);const ok=q=>{try{return !!K.juzga(x,q).ok}catch(e){return console.log('JS',x.id,e.stack.slice(0,200))}};if(x.tipo=='predecir'){const b=x.fijo||K.prog(x,x.sol).sale.trimEnd();if(x.op.filter(o=>o==b).length!=1)console.log('PREDECIR',x.id,JSON.stringify(b),JSON.stringify(x.op))}else{if(!ok(x.sol))console.log('SOL',x.id,JSON.stringify(K.juzga(x,x.sol)));if(!K.prog(x,x.sol).sale.trim())console.log('sin salida',x.id)}if(x.tipo=='corregir'&&ok(x.q))console.log('YA CORRECTA',x.id);if(x.tipo=='completar')x.op.forEach(o=>{const q=x.q.replace('___',o);if(ok(q)!=(q==x.sol))console.log('OPCION',x.id,o)});if(x.op&&new Set(x.op).size<x.op.length)console.log('opción repetida',x.id);if((x.tipo=='escribir'||x.tipo=='corregir')&&!x.otro&&!x.otra&&!x.otros&&!x.prueba&&x.antes)console.log('aviso: sin segundo juego',x.id)}}console.log('ejercicios',n)"
+  if VIS and not b:
+    d=FR.compara(fig,fi)
+    if d or nan: ko('FIGURA',i,repr(c),str(d)[:300],'NaN' if nan else '')
+J="const K=require('../app/pyplot.js'),C=JSON.parse(require('fs').readFileSync(0));let n=0;for(const l of C.lecciones){const v=new Set;for(const x of l.ej){n++;if(v.has(x.pide))console.log('pregunta repetida',x.id);v.add(x.pide);const ok=q=>{try{return !!K.juzga(x,q).ok}catch(e){return console.log('JS',x.id,e.stack.slice(0,200))}};if(x.tipo=='predecir'){const b=x.fijo||K.prog(x,x.sol).sale.trimEnd();if(x.op.filter(o=>o==b).length!=1)console.log('PREDECIR',x.id,JSON.stringify(b),JSON.stringify(x.op))}else{if(!ok(x.sol))console.log('SOL',x.id,JSON.stringify(K.juzga(x,x.sol)));if(!K.prog(x,x.sol).sale.trim()&&!K.prog(x,x.sol).fig)console.log('sin salida',x.id)}if(x.tipo=='corregir'&&ok(x.q))console.log('YA CORRECTA',x.id);if(x.tipo=='completar')x.op.forEach(o=>{const q=x.q.replace('___',o);if(ok(q)!=(q==x.sol))console.log('OPCION',x.id,o)});if(x.op&&new Set(x.op).size<x.op.length)console.log('opción repetida',x.id);if((x.tipo=='escribir'||x.tipo=='corregir')&&!x.otro&&!x.otra&&!x.otros&&!x.prueba&&x.antes)console.log('aviso: sin segundo juego',x.id)}}console.log('ejercicios',n)"
 o=subprocess.run(['node','-e',J],input=json.dumps(C),capture_output=True,text=True);print(o.stdout,o.stderr);mal+=sum(not x.startswith(('aviso','ejercicios')) for x in o.stdout.strip().split('\n'))
 print('programas',len(job),'con error en los dos',er,'| problemas',mal);sys.exit(mal>0)

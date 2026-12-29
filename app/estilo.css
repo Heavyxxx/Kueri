@@ -268,3 +268,8 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 
 #nuevo{position:absolute;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 58px);translate:-50% 0;z-index:6;border:0;border-radius:99px;padding:11px 18px;background:#fff;color:var(--tinta);font:500 15px var(--txt,inherit);font-family:inherit;box-shadow:0 1px 2px #17204d1f,0 8px 24px #17204d26;white-space:nowrap;cursor:pointer}
 #nuevo[hidden]{display:none}#nuevo b{font-weight:600;color:#1F6FC0;margin-left:6px}
+
+.meta{font-size:16px;font-weight:500;color:var(--gris);margin:14px 4px -6px}#cz .fi{padding:12px 8px 8px}.fi .gd svg{max-width:460px}
+#cp .fi,#cd .fi{background:#fff;border-radius:18px;margin-top:10px;padding:10px 8px 6px;max-height:none}#cd .fi svg{max-height:30dvh}
+.pila.col .hielo.gr{padding:10px 12px 12px;text-align:center}.pila.col .hielo.gr::before{left:14px;top:22px}.hielo.gr .tb{background:none!important;box-shadow:none!important;border:0!important;margin:0!important;padding:2px 24px 4px!important;pointer-events:none}.hielo.gr .gd svg{max-height:22dvh}.hielo.gr span{font-size:17px}.hielo.gr .ley span{font-size:14px}
+[data-tema=taller] #camino,[data-tema=taller] #clase{--aro:#F2C77B;--boton:#8E3A5D;--g1:#C0567F;--g2:#4F8FA8;--a0:#FEFBFC;--linea:#F0DBE3;--sombra:rgba(120,40,80,.1)}
