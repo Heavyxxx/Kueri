@@ -102,6 +102,109 @@ window.Yago = (() => {
 })();
 </script>
 <!-- ▲▲▲ YAGO FIN ▲▲▲ -->
+
+<!-- ▼▼▼ ENTRADA INICIO ▼▼▼ -->
+<style>
+#tel.despega #app{visibility:visible;z-index:3;animation:none!important;pointer-events:none}
+#tel.despega #mundos{visibility:visible;z-index:0}
+/* mientras vuela la nave, los dibujos se quedan quietos: el teléfono solo mueve capas ya pintadas */
+#tel.despega svg,#tel.despega svg *,#tel.despega .halo{animation-play-state:paused!important}
+#tel.despega .tx.ent-v{animation:ent-asoma .24s 1.24s ease-out both}@keyframes ent-asoma{from{opacity:0}to{opacity:1}}
+#ent-toque{position:absolute;inset:0;z-index:7;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ent-toque>*{position:absolute;left:0;top:0;will-change:transform,opacity}
+.ent-nave{width:0;height:0}.ent-nave svg{position:absolute;left:-40px;top:-24px;width:80px;height:48px}
+.ent-nave::before{content:'';position:absolute;right:30px;top:-3px;width:130px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(255,176,32,0),#FFB020)}
+.ent-luz{width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;background:#FFB020;opacity:0}
+</style>
+<script>
+/* Entrada (ligera) · lo que pasa al tocar “Empezar”. Sin librerías ni archivos externos.
+   La nave del botón despega, da la vuelta por el anillo de Kueri y entra; de ahí salen los mundos.
+   Solo mueve y desvanece capas, que es lo que un teléfono sencillo hace sin esfuerzo: no redibuja nada en cada cuadro.
+   Lee los mundos de la página al momento. Un toque, Escape o Enter la salta. Si algo falla, la app sigue como siempre. */
+document.addEventListener('DOMContentLoaded', () => {
+  const VUELO = 900, SALEN = 860, TOTAL = 1560;   // ms: fin del vuelo, salen los mundos, termina
+  const $ = i => document.getElementById(i), tel = $('tel'), boton = $('empezar'), kueri = $('kueri');
+  const sigue = boton && boton.onclick;   // lo que la app ya hacía con el botón
+  if (!sigue || !tel || !kueri || !boton.animate) return;
+  let activa = false;
+
+  function despega(evento) {
+    if (activa) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return sigue.call(boton, evento);
+    activa = true;
+    const anima = [], marcados = [], nace = performance.now(); let capa, fin = false, paso = false, r1 = 0, r2 = 0;
+    const mueve = (e, cuadros, o) => { if (e) anima.push(e.animate(cuadros, {fill: 'both', ...o})); };
+    const entra = () => { if (paso) return; paso = true; sigue.call(boton, evento); };
+    const termina = () => {
+      if (fin) return; fin = true; clearTimeout(r1); clearTimeout(r2);
+      try { entra(); } finally {
+        tel.classList.remove('despega', 'cruza'); marcados.forEach(e => e.classList.remove('ent-v')); anima.forEach(a => a.cancel()); if (capa) capa.remove();
+        window.removeEventListener('keydown', tecla, true); document.removeEventListener('visibilitychange', oculta);
+        activa = false;
+      }
+    };
+    const tecla = e => { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) termina(); } };
+    const oculta = () => { if (document.hidden) termina(); };
+
+    try {
+      // Medidas en píxeles de #tel, aunque la página esté agrandada
+      const base = tel.getBoundingClientRect(), W = tel.offsetWidth, H = tel.offsetHeight, z = base.width / W;
+      const centro = e => { const r = e.getBoundingClientRect(); return [(r.left + r.width / 2 - base.left) / z, (r.top + r.height / 2 - base.top) / z, r.width / 2 / z]; };
+      const [cx, cy, R] = centro(kueri.querySelector('.b circle')), u = R / 176;
+      const naves = [...boton.querySelectorAll('.nv')], S = centro(naves.find(n => getComputedStyle(n).opacity > .5) || boton);
+
+      // El recorrido se calcula una sola vez: botón, anillo (el mismo del logo) y adentro del planeta. [x, y, tamaño, se ve]
+      const G = -14 * Math.PI / 180, anillo = a => { const x = 232 * u * Math.cos(a), y = 50 * u * Math.sin(a); return [cx + x * Math.cos(G) - y * Math.sin(G), cy + 56 * u + x * Math.sin(G) + y * Math.cos(G)]; };
+      const curva = (a, b, c, d, x) => { const y = 1 - x; return [0, 1].map(i => y * y * y * a[i] + 3 * y * y * x * b[i] + 3 * y * x * x * c[i] + x * x * x * d[i]); };
+      const p = [], D = anillo(0), A = -1.62 * Math.PI, F = anillo(A), F2 = anillo(A - .5);
+      for (let i = 0; i <= 10; i++) p.push([...curva(S, [Math.min(W - 20, S[0] + 70), S[1] + 6], [D[0] + 14 * u, D[1] + 150 * u], D, i / 10), .4 + .015 * i, 1]);
+      for (let i = 1; i <= 20; i++) { const a = A * i / 20, q = anillo(a); p.push([...q, .55 + .2 * Math.sin(a), Math.sin(a) < 0 && Math.hypot(q[0] - cx, q[1] - cy) < R ? 0 : 1]); }
+      for (let i = 1; i <= 6; i++) p.push([...curva(F, F2, [cx + 60 * u, cy + 20 * u], [cx, cy], i / 6), .7 - .1 * i, 1]);
+      const largo = [0]; for (let i = 1; i < p.length; i++) largo[i] = largo[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+      let giro = 0;
+      const cuadros = p.map((q, i) => {
+        const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], s = largo[i] / largo[p.length - 1]; let g = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+        while (g - giro > 180) g -= 360; while (g - giro < -180) g += 360; giro = g;
+        return {offset: (Math.sqrt(.2025 + 2.2 * s) - .45) / 1.1, transform: `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) rotate(${g.toFixed(1)}deg) scale(${q[2].toFixed(2)})`, opacity: q[3]};
+      });
+      cuadros[cuadros.length - 1].offset = 1;
+
+      capa = document.createElement('div'); capa.id = 'ent-toque'; capa.setAttribute('aria-hidden', 'true');
+      capa.innerHTML = '<div class="ent-luz"></div><div class="ent-nave"><svg viewBox="-40 -24 80 48"><use href="#nave" transform="rotate(90)"/></svg></div>';
+      tel.appendChild(capa);
+      mueve(capa.lastChild, cuadros, {duration: VUELO});
+      mueve(capa.lastChild, [{opacity: 0}, {opacity: 0}], {duration: 1, delay: VUELO, fill: 'forwards'});
+      naves.forEach(n => mueve(n, [{opacity: 0}, {opacity: 0}], {duration: 1}));
+      mueve(boton, [{transform: 'none', opacity: 1}, {transform: 'translateY(40px)', opacity: 0}], {duration: 320, delay: 40, easing: 'ease-in'});
+      mueve(document.querySelector('#app .pres'), [{transform: 'none', opacity: 1}, {transform: 'translateY(22px)', opacity: 0}], {duration: 260, delay: 30, easing: 'ease-in'});
+      const luz = s => `translate(${cx}px,${cy}px) scale(${s})`;
+      // El destello tapa a Kueri justo cuando se hace el cambio de pantalla
+      const tapa = R * 1.12 / 80;
+      mueve(capa.firstChild, [{transform: luz(.05), opacity: 1}, {transform: luz(tapa), opacity: 1, offset: .42}, {transform: luz(tapa * 1.12), opacity: 1, offset: .56}, {transform: luz(tapa * 1.9), opacity: 0}], {duration: 460, delay: SALEN - 190, easing: 'linear', fill: 'forwards'});
+      mueve($('app'), [{opacity: 1}, {opacity: 0}], {duration: 110, delay: SALEN, easing: 'linear'});
+      tel.classList.add('despega');
+      capa.addEventListener('click', e => { e.stopPropagation(); if (performance.now() - nace > 350) termina(); });   // un doble toque no la salta sin querer
+      window.addEventListener('keydown', tecla, true); document.addEventListener('visibilitychange', oculta);
+
+      // La nave ya va volando: mientras, por debajo se preparan los mundos para que no se trabe al llegar
+      r1 = setTimeout(() => {
+        try {
+          entra(); const lista = [...tel.querySelector('.vista[data-v="0"] .gal').querySelectorAll('.mundo')].map(m => [m, m.querySelector('.pl')]).filter(x => x[1]).map(([m, e]) => [m, e, centro(e)]).filter(([, , [, y, r]]) => y - r < H);
+          const falta = Math.max(0, SALEN - (performance.now() - nace));
+          lista.forEach(([m, e, [x, y]], i) => {
+            mueve(e, [{transform: `translate(${cx - x}px,${cy - y}px) scale(.1)`}, {transform: 'none'}], {duration: 520, delay: falta + Math.min(i, 5) * 40, easing: 'cubic-bezier(.2,.9,.3,1.08)'});
+            const t = m.querySelector('.tx'); if (t) { t.classList.add('ent-v'); marcados.push(t); }
+          });
+        } catch (e) { termina(); }
+      }, 70);
+      r2 = setTimeout(termina, TOTAL);
+    } catch (e) { termina(); }
+  }
+  boton.onclick = despega;
+});
+</script>
+<!-- ▲▲▲ ENTRADA FIN ▲▲▲ -->
+
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="iconos/icono-192.png?v=2">
 <link rel="apple-touch-icon" href="iconos/icono-180.png?v=2">
