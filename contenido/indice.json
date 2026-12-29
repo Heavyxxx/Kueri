@@ -28,5 +28,11 @@
  {"id": "ml-avanzado", "pre": "ml-a-", "mundo": 8, "nivel": 2, "nombre": "Machine learning avanzado", "tema": "tren", "archivo": "ml-avanzado.json", "pide": "ml-intermedio"},
  {"id": "negocio-basico", "pre": "neg-b-", "mundo": 9, "nivel": 0, "nombre": "Datos y negocio básico", "tema": "mercado", "archivo": "negocio-basico.json", "pide": "visualizacion-basico"},
  {"id": "negocio-intermedio", "pre": "neg-i-", "mundo": 9, "nivel": 1, "nombre": "Datos y negocio intermedio", "tema": "puerto", "archivo": "negocio-intermedio.json", "pide": "negocio-basico"},
- {"id": "negocio-avanzado", "pre": "neg-a-", "mundo": 9, "nivel": 2, "nombre": "Datos y negocio avanzado", "tema": "teatro", "archivo": "negocio-avanzado.json", "pide": "negocio-intermedio"}
+ {"id": "negocio-avanzado", "pre": "neg-a-", "mundo": 9, "nivel": 2, "nombre": "Datos y negocio avanzado", "tema": "teatro", "archivo": "negocio-avanzado.json", "pide": "negocio-intermedio"},
+ {"id": "ingenieria-basico", "pre": "ing-b-", "mundo": 10, "nivel": 0, "nombre": "Ingeniería básica", "tema": "acueducto", "archivo": "ingenieria-basico.json", "pide": "python-basico"},
+ {"id": "ingenieria-intermedio", "pre": "ing-i-", "mundo": 10, "nivel": 1, "nombre": "Ingeniería intermedia", "tema": "fabrica", "archivo": "ingenieria-intermedio.json", "pide": "ingenieria-basico"},
+ {"id": "ingenieria-avanzado", "pre": "ing-a-", "mundo": 10, "nivel": 2, "nombre": "Ingeniería avanzada", "tema": "represa", "archivo": "ingenieria-avanzado.json", "pide": "ingenieria-intermedio"},
+ {"id": "nube-basico", "pre": "nub-b-", "mundo": 11, "nivel": 0, "nombre": "Nube básica", "tema": "papalotes", "archivo": "nube-basico.json", "pide": "python-basico"},
+ {"id": "nube-intermedio", "pre": "nub-i-", "mundo": 11, "nivel": 1, "nombre": "Nube intermedia", "tema": "teleferico", "archivo": "nube-intermedio.json", "pide": "nube-basico"},
+ {"id": "nube-avanzado", "pre": "nub-a-", "mundo": 11, "nivel": 2, "nombre": "Nube avanzada", "tema": "eolico", "archivo": "nube-avanzado.json", "pide": "nube-intermedio"}
 ]}

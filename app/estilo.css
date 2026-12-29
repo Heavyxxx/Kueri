@@ -289,3 +289,10 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 #tel:has(#camino.ver) :is(#mundos,#lugar) :is(svg,svg *,.halo),#tel:has(#clase.ver) :is(#mundos,#camino,#lugar) :is(svg,svg *,.halo),#tel[data-p=app] #mundos :is(svg,svg *,.halo),#tel:not([data-p=app]) #app svg *{animation-play-state:paused!important}
 /* teléfonos con poca fuerza: se quitan los adornos que se mueven dentro de los dibujos, se queda lo principal */
 .ligero svg [class^=a-],.ligero .halo{animation:none!important}
+[data-tema=acueducto] #camino,[data-tema=acueducto] #clase{--aro:#EFC98B;--boton:#246355;--g1:#368A77;--g2:#C97B3A;--a0:#F9FDFC;--linea:#D2E8E1;--sombra:rgba(25,95,80,.1)}
+[data-tema=fabrica] #camino,[data-tema=fabrica] #clase{--aro:#8FB1D4;--boton:#80560F;--g1:#B8831F;--g2:#3F6E9E;--a0:#FFFDF8;--linea:#F0E3C6;--sombra:rgba(115,80,15,.1)}
+[data-tema=papalotes] #camino,[data-tema=papalotes] #clase{--aro:#F2C27C;--boton:#A94A2C;--g1:#C9613F;--g2:#3A7DAE;--a0:#FAFDFF;--linea:#DCE9F1;--sombra:rgba(120,70,45,.1)}
+[data-tema=teleferico] #camino,[data-tema=teleferico] #clase{--aro:#F2C27C;--boton:#3A5E80;--g1:#4C7BA3;--g2:#C2583B;--a0:#FAFCFE;--linea:#D8E3ED;--sombra:rgba(45,75,105,.1)}
+[data-tema=eolico] #camino,[data-tema=eolico] #clase{--aro:#F2C27C;--boton:#3F6B50;--g1:#4E8465;--g2:#C2643F;--a0:#FFFCF6;--linea:#EBE1CF;--sombra:rgba(80,75,45,.1)}
+[data-tema=represa] #camino,[data-tema=represa] #clase{--aro:#F2C27C;--boton:#2B5878;--g1:#3F7CA6;--g2:#CC7430;--a0:#F9FCFE;--linea:#D3E3ED;--sombra:rgba(35,80,115,.1)}
+.rg{display:block;padding-left:var(--s);text-indent:calc(var(--s)*-1)}.rg>*{text-indent:0}.lin .hielo.rl{padding-left:calc(13px + var(--s));text-indent:calc(var(--s)*-1)}

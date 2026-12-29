@@ -1,0 +1,91 @@
+"""PyTorch de Kueri (app/redes.js) contra herramientas/torch_ref. Si hay un torch de verdad instalado, úsalo con: REAL=1 python3 casos_torch.py"""
+import json,subprocess,io,contextlib,os,sys,traceback
+if not os.environ.get('REAL'): sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'torch_ref'))
+I='import torch\nfrom torch import nn\nimport torch.nn.functional as F\nfrom torch.utils.data import DataLoader, TensorDataset, Dataset, random_split\n'
+C=[I+x.replace('~','\n') for x in r'''print(torch.tensor([1, 2, 3]), torch.tensor([1.5, 2]), torch.tensor(3), torch.tensor([True, False]), torch.tensor([[1.0, 2], [3, 4]]))
+x = torch.tensor([[1, 2, 3], [4, 5, 6]])~print(x.shape, x.dtype, x.ndim, x.size(), x.size(0), len(x), x.numel(), x[0], x[1, 2], x[:, 1], x[0, 1:], x.T, x[-1])
+print(torch.tensor([0.0001, 1000.0]), torch.tensor([1e-5, 1.0]), torch.tensor([1e9, 1.0]), torch.tensor([-1.5, 2.25, 100.0]), torch.tensor([0.0, 0.0]), torch.tensor([float("nan"), 1.0, float("inf")]))
+print(torch.zeros(2, 3), torch.ones(2), torch.eye(2), torch.arange(5), torch.arange(0, 1, 0.25), torch.linspace(0, 1, 5), torch.full((2, 2), 7))
+print(torch.arange(30.0), torch.arange(12).reshape(2, 2, 3), torch.rand(2, 0), torch.tensor([]))
+a = torch.tensor([1.0, 2, 3])~print(a + 1, 2 * a, a * a, a / 2, 1 / a, a ** 2, 2 ** a, -a, 1 - a, a // 2, a % 2, a @ a, a > 1.5, (a > 1) & (a < 3), a == 2)
+a = torch.tensor([1, 2, 3])~print(a / 2, a * 1.5, a + True, a.float().mean(), a.sum(), a.max(), a ** 2, a // 2, a.float().std(), a.prod())
+a = torch.arange(6.0).reshape(2, 3)~print(a.sum(0), a.sum(dim=1), a.mean(dim=1, keepdim=True), a.max(dim=1), a.argmax(), a.argmax(1), a.min(0).values, a.std(dim=1), a.var(0), a.cumsum(1))
+a = torch.arange(6.0).reshape(2, 3)~b = torch.tensor([[1.0], [2.0]])~print(a * b, a + torch.tensor([10.0, 20, 30]), a @ a.T, a.view(3, 2), a.view(-1), a.unsqueeze(0).shape, a.unsqueeze(-1).squeeze().shape, a.flatten(), a.transpose(0, 1))
+a = torch.arange(24).view(2, 3, 4)~print(a.permute(2, 0, 1).shape, a[0, :, 1], a[:, 1:, ::2], a[1].tolist(), a.sum((0, 1)), a.reshape(2, -1).shape)
+print(torch.cat([torch.ones(2, 2), torch.zeros(1, 2)]), torch.stack([torch.tensor([1, 2]), torch.tensor([3, 4])]), torch.stack([torch.tensor([1, 2]), torch.tensor([3, 4])], dim=1), torch.cat([torch.ones(1, 1), torch.zeros(1, 2)], dim=1))
+a = torch.tensor([5, 3, 9, 1])~print(a[a > 2], a[[0, 2]], a[torch.tensor([3, 3])], a.topk(2), a.sort(), a.argsort(), torch.where(a > 3, a, 0), torch.where(a > 3, 1.0, 0.0), a.flip(0), a.clamp(2, 6))
+x = torch.zeros(3, 3)~x[1] = 5~x[0, 2] = 1.5~x[:, 0] = torch.tensor([7.0, 8, 9])~x[x > 6] = -1~print(x)
+x = torch.tensor(2.0, requires_grad=True)~y = x ** 2 + 3 * x~print(x, y, x.grad)~y.backward()~print(x.grad, x.is_leaf, y.is_leaf, y.requires_grad)
+x = torch.tensor([1.0, 2, 3], requires_grad=True)~y = (x ** 2).sum()~print(y)~y.backward()~print(x.grad)~(x * 2).sum().backward()~print(x.grad)~x.grad.zero_()~print(x.grad)
+x = torch.tensor([1.0, 2, 3], requires_grad=True)~y = x * 2~y.backward()
+x = torch.tensor(1.0, requires_grad=True)~y = x * x~y.backward()~y.backward()
+x = torch.tensor(1.0)~(x * 2).backward()
+x = torch.tensor(1.0, requires_grad=True)~x += 1
+x = torch.tensor([1, 2], requires_grad=True)
+w = torch.tensor([0.5, -0.5], requires_grad=True)~x = torch.tensor([[1.0, 2], [3, 4], [5, 6]])~y = torch.tensor([1.0, 2, 3])~for i in range(20):~    e = ((x @ w - y) ** 2).mean()~    e.backward()~    with torch.no_grad():~        w -= 0.01 * w.grad~    w.grad.zero_()~print(w, f"{e:.4f}", round(e.item(), 4), w.requires_grad)
+x = torch.tensor([0.5, -1.0, 2.0], requires_grad=True)~for f in [torch.sigmoid, torch.tanh, torch.relu, torch.exp, torch.abs, torch.sin, torch.cos, lambda t: torch.log(t ** 2), lambda t: F.gelu(t), lambda t: F.leaky_relu(t, 0.1), lambda t: torch.softmax(t, dim=0) ** 2, lambda t: torch.log_softmax(t, 0) * t, lambda t: t.max() * t, lambda t: t.std() * t, lambda t: t.clamp(0, 1) * 3, lambda t: 1 / t, lambda t: 2 ** t, lambda t: t.norm(), lambda t: t[1:] * t[:-1], lambda t: t[[0, 0, 2]] ** 2, lambda t: torch.stack([t, t * 2]).mean(0), lambda t: torch.cat([t, t ** 2]) , lambda t: torch.where(t > 0, t, t * 0.1), lambda t: t.view(3, 1) @ t.view(1, 3), lambda t: t.expand(2, 3) * torch.tensor([[1.0], [3.0]]), lambda t: F.normalize(t, dim=0)]:~    x.grad = None~    r = f(x).sum()~    r.backward()~    print(f"{r.item():.4f}", x.grad)
+torch.manual_seed(1)~l = nn.Linear(3, 2)~print(l, l.weight, l.bias, l.weight.shape)~y = l(torch.ones(4, 3))~print(y, l(torch.ones(3)))~y.sum().backward()~print(l.weight.grad, l.bias.grad)
+torch.manual_seed(0)~red = nn.Sequential(nn.Linear(2, 4), nn.ReLU(), nn.Linear(4, 1))~print(red)~print(sum(p.numel() for p in red.parameters()), [p.shape for p in red.parameters()], [n for n, p in red.named_parameters()], len(red), red[0], red[:2])
+class Red(nn.Module):~    def __init__(self, n):~        super().__init__()~        self.a = nn.Linear(2, n)~        self.b = nn.Linear(n, 1)~        self.act = nn.Tanh()~        self.w = nn.Parameter(torch.ones(1))~    def forward(self, x):~        return self.b(self.act(self.a(x))) * self.w~torch.manual_seed(3)~r = Red(3)~print(r, r(torch.ones(2, 2)).shape, list(r.state_dict()), sum(p.numel() for p in r.parameters()))~print(r.training, r.eval().training, r.a.training)
+torch.manual_seed(0)~X = torch.tensor([[0.0, 0], [0, 1], [1, 0], [1, 1]])~y = torch.tensor([[0.0], [1], [1], [0]])~red = nn.Sequential(nn.Linear(2, 8), nn.Tanh(), nn.Linear(8, 1))~op = torch.optim.Adam(red.parameters(), lr=0.05)~per = nn.BCEWithLogitsLoss()~for i in range(200):~    op.zero_grad()~    e = per(red(X), y)~    e.backward()~    op.step()~    if i % 50 == 0:~        print(i, f"{e.item():.3f}")~print((torch.sigmoid(red(X)) > 0.5).int().T)
+torch.manual_seed(0)~X = torch.randn(60, 2)~y = (X[:, 0] * X[:, 1] > 0).long()~red = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Linear(16, 2))~op = torch.optim.SGD(red.parameters(), lr=0.1, momentum=0.9)~for e in range(60):~    p = nn.CrossEntropyLoss()(red(X), y)~    op.zero_grad()~    p.backward()~    op.step()~print(f"{p.item():.3f}", (red(X).argmax(1) == y).float().mean())
+for O, k in [(torch.optim.SGD, dict(lr=0.1)), (torch.optim.SGD, dict(lr=0.1, momentum=0.9)), (torch.optim.SGD, dict(lr=0.1, weight_decay=0.1)), (torch.optim.Adam, dict(lr=0.1)), (torch.optim.AdamW, dict(lr=0.1)), (torch.optim.Adam, dict(lr=0.1, weight_decay=0.1))]:~    w = torch.tensor([3.0, -2.0], requires_grad=True)~    o = O([w], **k)~    for i in range(5):~        o.zero_grad()~        (w ** 2).sum().backward()~        o.step()~    print(w)
+x = torch.tensor([[2.0, 1, 0.1], [0.5, 2.5, 0.2]], requires_grad=True)~y = torch.tensor([0, 1])~e = F.cross_entropy(x, y)~print(e, F.cross_entropy(x, y, reduction="none"), F.softmax(x, dim=1))~e.backward()~print(x.grad, nn.CrossEntropyLoss(weight=torch.tensor([1.0, 2, 3]))(x, y).item() > 0)
+a = torch.tensor([1.0, 2, 3])~b = torch.tensor([1.5, 2, 5])~print(nn.MSELoss()(a, b), nn.L1Loss()(a, b), F.mse_loss(a, b, reduction="sum"), nn.BCELoss()(torch.tensor([0.9, 0.2]), torch.tensor([1.0, 0])), F.cosine_similarity(a, b, dim=0))
+nn.Linear(3, 1)(torch.ones(4, 2))
+nn.Linear(2, 1)(torch.ones(4, 2).long())
+torch.ones(3) + torch.ones(2)
+torch.ones(2, 3) @ torch.ones(2, 3)
+torch.ones(2, 3).view(4)
+torch.tensor([1, 2]).mean()
+nn.CrossEntropyLoss()(torch.ones(2, 3), torch.tensor([0, 3]))
+nn.CrossEntropyLoss()(torch.ones(2, 3), torch.tensor([0.0, 1.0]))
+nn.BCEWithLogitsLoss()(torch.ones(2, 1), torch.ones(2))
+torch.ones(3)[5]
+torch.ones(3).item()
+torch.tensor([[1, 2], [3]])
+torch.tensor(["a"])
+print(torch.tensor([1.0], requires_grad=True).numpy())
+print(torch.tensor(0.5).item(), torch.tensor([0.5, 1.5]).tolist(), torch.tensor([1.5]).numpy())
+import numpy as np~a = np.array([[1.0, 2], [3, 4]])~t = torch.tensor(a)~print(t, t.dtype, torch.from_numpy(a).float(), torch.tensor(a, dtype=torch.float32), torch.tensor(np.array([1, 2])))
+torch.manual_seed(0)~c = nn.Conv2d(1, 2, 3, padding=1)~x = torch.randn(1, 1, 5, 5)~y = c(x)~print(c, y.shape, y[0, 0], sum(p.numel() for p in c.parameters()))~(y ** 2).mean().backward()~print(c.weight.grad[1], c.bias.grad)
+x = torch.arange(16.0).view(1, 1, 4, 4).requires_grad_()~k = torch.tensor([[[[1.0, 0], [0, -1]]]])~print(F.conv2d(x, k), F.conv2d(x, k, stride=2), F.max_pool2d(x, 2), F.avg_pool2d(x, 2))~(F.max_pool2d(x, 2) ** 2 + F.avg_pool2d(x, 2)).sum().backward()~print(x.grad)
+print(nn.Conv2d(3, 8, 3, stride=2, padding=1), nn.MaxPool2d(2), nn.Flatten(), nn.Dropout(0.2), nn.Embedding(10, 3), nn.LayerNorm(4), nn.BatchNorm1d(4), nn.Softmax(dim=1), nn.LeakyReLU(0.1), nn.GELU(), nn.AdaptiveAvgPool2d(1), nn.AvgPool2d(2), nn.Conv2d(1, 1, (3, 2), bias=False), nn.MSELoss())
+torch.manual_seed(0)~e = nn.Embedding(5, 3)~print(e(torch.tensor([1, 1, 4])), e.weight.shape)~e(torch.tensor([1, 1])).sum().backward()~print(e.weight.grad)
+torch.manual_seed(0)~x = torch.randn(4, 3, requires_grad=True)~l = nn.LayerNorm(3)~b = nn.BatchNorm1d(3)~print(l(x), b(x), b.running_mean, b.running_var)~(l(x) ** 3 + b(x) ** 3).sum().backward()~print(x.grad)~b.eval()~print(b(x))
+torch.manual_seed(0)~q = torch.randn(2, 4, 3, requires_grad=True)~s = q @ q.transpose(-2, -1) / 3 ** 0.5~m = torch.tril(torch.ones(4, 4))~s = s.masked_fill(m == 0, float("-inf"))~a = torch.softmax(s, dim=-1)~print(a[0], (a @ q).shape, torch.allclose(a @ q, F.scaled_dot_product_attention(q, q, q, is_causal=True), atol=1e-6))~(a @ q).sum().backward()~print(q.grad[1])
+torch.manual_seed(0)~d = nn.Dropout(0.5)~x = torch.ones(1000)~y = d(x)~print(sorted(set(y.tolist())), 400 < (y == 0).sum().item() < 600)~d.eval()~print(d(x).sum())
+X = torch.arange(10.0).view(5, 2)~y = torch.arange(5)~ds = TensorDataset(X, y)~print(len(ds), ds[1])~dl = DataLoader(ds, batch_size=2)~print(len(dl))~for a, b in dl:~    print(a, b)~print(sorted(b.item() for a, c in DataLoader(ds, batch_size=2, shuffle=True) for b in c), len(DataLoader(ds, 2, drop_last=True)))~p, q = random_split(ds, [4, 1])~print(len(p), len(q))
+class D(Dataset):~    def __init__(self, n):~        self.n = n~    def __len__(self):~        return self.n~    def __getitem__(self, i):~        return torch.tensor([i, i * 2.0]), i % 2~for x, y in DataLoader(D(3), batch_size=2):~    print(x, y)
+w = torch.tensor([1.0], requires_grad=True)~o = torch.optim.SGD([w], lr=1.0)~s = torch.optim.lr_scheduler.StepLR(o, step_size=2, gamma=0.5)~for i in range(5):~    o.step()~    s.step()~    print(s.get_last_lr(), o.param_groups[0]["lr"])
+torch.manual_seed(0)~a = nn.Linear(2, 2)~torch.save(a.state_dict(), "a.pt")~b = nn.Linear(2, 2)~print(torch.equal(a.weight, b.weight))~print(b.load_state_dict(torch.load("a.pt")), torch.equal(a.weight, b.weight))
+nn.Linear(2, 2).load_state_dict({"weight": torch.ones(2, 2)})
+@torch.no_grad()~def f(x):~    return x * 2~x = torch.ones(1, requires_grad=True)~print(f(x), x * 2, x.detach())
+x = torch.tensor([3.0, 4.0], requires_grad=True)~(x ** 2).sum().backward()~print(nn.utils.clip_grad_norm_([x], 1.0), x.grad)
+print(F.one_hot(torch.tensor([0, 2]), num_classes=3), torch.tensor([1, 1, 3]).bincount(), torch.tensor([3, 1, 1]).unique(), torch.tril(torch.ones(3, 3)), torch.triu(torch.ones(2, 2), diagonal=1), torch.outer(torch.tensor([1, 2]), torch.tensor([3, 4])), torch.einsum("ij,jk->ik", torch.eye(2), torch.ones(2, 2)))
+x = torch.tensor([[1.0, 2], [3, 4]])~a, b = x~print(a, b, [float(v) for v in a], 2 in x, x.mean(), f"{x.mean()}", f"{x.mean():.1f}", str(x.shape), x.shape == (2, 2), x.shape[0] * 2, tuple(x.shape))
+torch.manual_seed(5)~r = nn.RNNCell(2, 3) if hasattr(nn, "RNNCell") else None~h = torch.zeros(3)~W = torch.randn(3, 5, requires_grad=True)~for t in range(4):~    h = torch.tanh(W @ torch.cat([torch.ones(2) * t, h]))~h.sum().backward()~print(h, W.grad)
+x = torch.randn(3)~print(x.device, torch.cuda.is_available(), x.type(), x.long().dtype, torch.is_tensor(x), isinstance(x, torch.Tensor), type(x).__name__)
+m = nn.ModuleList([nn.Linear(1, 2), nn.Linear(2, 1)])~print(m, len(m), [type(c).__name__ for c in m])~s = nn.Sequential()~s.append(nn.Linear(1, 1))~print(s)
+nn.Sequential(nn.Linear(1, 1), nn.ReLU)
+x = torch.ones(2, 2)~y = x~y += 1~print(x)~z = x.clone()~z[0, 0] = 9~print(x[0, 0], z[0, 0])
+torch.manual_seed(2)~w = torch.empty(2, 3)~nn.init.xavier_uniform_(w)~print(w)~nn.init.zeros_(w)~print(w, torch.normal(0.0, 1.0, size=(2,)))'''.split('\n')]
+def main():
+  K="const K=require('../app/redes.js');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0)).map(c=>{try{const r=K.corre(c);return[r.sale,r.err&&r.err.tipo,r.err&&r.err.ing,r.err&&r.err.msg]}catch(e){return['','JS',e.stack.slice(0,500)]}})))"
+  o=subprocess.run(['node','-e',K],input=json.dumps(C),capture_output=True,text=True)
+  if o.returncode: raise SystemExit(o.stderr[-1500:])
+  mal=0
+  for p,(s,t,m,*es) in zip(C,json.loads(o.stdout)):
+    b=io.StringIO();er=me=None
+    try:
+      with contextlib.redirect_stdout(b): exec(p,{'__name__':'__main__'})
+    except Exception as e: er=type(e).__name__;me=str(e);tb=traceback.format_exc()[-500:]
+    if (b.getvalue(),er)!=(s,t) or er and me[:40]!=(m or '')[:40]:
+      mal+=1;print('DISTINTO',p.replace(I,'')[:400]);A,B=b.getvalue().split('\n'),s.split('\n');n=0
+      for i in range(max(len(A),len(B))):
+        x=A[i] if i<len(A) else None;y=B[i] if i<len(B) else None
+        if x!=y and n<6: n+=1;print('  ref  ',x,'\n  kueri',y)
+      print('  ',er,me and me[:200],'|',t,m and m[:300],es)
+      if er and not t: print(tb)
+  print('casos',len(C),'| distintos',mal)
+if __name__=='__main__': main()
