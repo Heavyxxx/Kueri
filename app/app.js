@@ -187,4 +187,4 @@ let fuera=0;document.addEventListener('visibilitychange',()=>{if(document.hidden
 let ins=null;const bi=$('instala');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ins=e;bi.hidden=false});addEventListener('appinstalled',()=>{bi.hidden=true});
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)bi.hidden=false;
 bi.onclick=async()=>{if(ins){ins.prompt();await ins.userChoice;ins=null;bi.hidden=true}else bi.textContent='En Safari: Compartir y luego Agregar a inicio'};
-if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}navigator.storage?.persist?.();}
+if('serviceWorker'in navigator){if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{$('nuevo').hidden=false});$('nuevo').onclick=()=>location.reload();navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}navigator.storage?.persist?.();}
