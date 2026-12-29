@@ -1,0 +1,83 @@
+# SQL
+¿Cuál es la diferencia entre WHERE y HAVING?|WHERE filtra filas antes de agrupar. HAVING filtra grupos después de agrupar, y por eso puede usar funciones como SUM o COUNT.|Da un ejemplo: ciudades con más de 5 ventas usa HAVING COUNT(*) > 5.
+¿Qué hace cada tipo de JOIN?|INNER conserva solo las filas con pareja. LEFT conserva todas las de la izquierda y pone NULL donde no hay. FULL conserva todas las de ambas. CROSS combina todas con todas.|Menciona para qué usas LEFT: encontrar clientes sin compras.
+¿En qué orden se ejecuta una consulta?|FROM y JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY y LIMIT. Por eso muchas bases no dejan usar en WHERE un alias creado en SELECT.|Con solo explicar esa consecuencia ya demuestras que lo entiendes.
+¿Cómo encuentras filas duplicadas?|Agrupas por las columnas que deberían ser únicas y filtras con HAVING COUNT(*) > 1. Para quedarte con una, usas ROW_NUMBER con PARTITION BY y conservas el número 1.|Pregunta qué cuenta como duplicado: a veces no es la fila idéntica.
+¿Qué es una función de ventana y cuándo la usas?|Calcula sobre un grupo de filas sin juntarlas. Sirve para acumulados, lugares y comparar con la fila anterior.|Compárala con GROUP BY, que sí reduce las filas.
+¿Cómo obtienes el segundo sueldo más alto?|Con DENSE_RANK ordenado de mayor a menor y filtrando el lugar 2. También con DISTINCT, ORDER BY, LIMIT 1 y OFFSET 1.|Aclara qué pasa con los empates antes de responder.
+¿Qué diferencia hay entre UNION y UNION ALL?|UNION quita los repetidos, lo que cuesta trabajo. UNION ALL deja todo y es más rápido.|Si sabes que no hay repetidos, usa UNION ALL.
+¿Cómo se comporta NULL?|Es un dato desconocido. No se compara con =, sino con IS NULL. Las funciones de agregación lo ignoran, salvo COUNT(*).|Un NOT IN con un NULL adentro no devuelve nada: buen ejemplo de trampa.
+Una consulta tarda demasiado, ¿qué revisas?|El plan de ejecución, si filtra pronto, si hay índices en las columnas que une o filtra, si pide columnas de más y si una unión multiplica filas.|Empieza por medir, no por adivinar.
+¿Qué es un índice y qué desventaja tiene?|Una estructura que acelera las búsquedas. Ocupa espacio y vuelve más lentas las inserciones y los cambios.|No se pone índice a todo.
+¿Qué es una CTE y por qué usarla?|Un resultado con nombre que se define con WITH. Hace legible una consulta larga y se puede recorrer paso a paso.|Cuenta que la usas para que otros entiendan tu trabajo.
+¿Qué es la normalización?|Organizar las tablas para no repetir datos y evitar contradicciones. En análisis a veces se hace lo contrario para leer más rápido.|Menciona las dos caras.
+# Python
+¿Qué diferencia hay entre lista, tupla, conjunto y diccionario?|La lista es ordenada y se modifica. La tupla no se modifica. El conjunto no tiene repetidos. El diccionario guarda pares de clave y valor.|Di cuándo usarías cada uno.
+¿Qué es una comprensión de lista?|Una forma corta de construir una lista: [x*2 for x in datos if x > 0].|Reconoce que si se complica, un ciclo normal es más claro.
+¿Por qué evitar ciclos en pandas?|Las operaciones sobre toda la columna corren en código optimizado y son mucho más rápidas y cortas.|Menciona que apply por fila también es lento.
+¿Cuál es la diferencia entre loc e iloc?|loc busca por etiqueta e incluye el final del rango. iloc busca por posición y no lo incluye.|Ese detalle del final es la causa de muchos errores.
+¿Cómo manejas valores faltantes en pandas?|Primero averiguo por qué faltan. Luego los quito, los relleno con algo razonable o los marco con una columna aparte.|Nunca empieces por «los borro».
+¿Qué hace merge y qué revisas después?|Une dos tablas por columnas en común. Reviso cuántas filas había antes y después, y uso validate para comprobar la relación.|Contar filas te hace ver con experiencia.
+¿Qué es un valor mutable y qué problema da?|El que cambia sin crear otro, como una lista. Si lo usas como valor por defecto en una función, se comparte entre llamadas.|La solución es usar None y crear la lista adentro.
+¿Cómo leerías un archivo que no cabe en memoria?|Por partes con chunksize, solo las columnas necesarias, con tipos más ligeros, o con una herramienta como DuckDB o Polars.|Ofrece más de una salida.
+¿Qué es un generador?|Una función que entrega valores uno por uno con yield, sin guardarlos todos en memoria.|Sirve para datos muy largos.
+¿Cómo pruebas tu código?|Con pruebas pequeñas y automáticas para cada función, con casos normales y casos raros como listas vacías.|Un ejemplo tuyo vale más que la teoría.
+# Estadística
+¿Qué es un valor p?|La probabilidad de ver un resultado así de extremo, o más, si en realidad no hubiera efecto. No es la probabilidad de que la hipótesis sea cierta.|La segunda frase es la que esperan escuchar.
+¿Cuándo usas mediana en lugar de media?|Cuando hay valores extremos o los datos están cargados de un lado, como sueldos o tiempos de espera.|Da el ejemplo de los sueldos.
+Explica un intervalo de confianza del 95 %.|Si repitiéramos el estudio muchas veces, cerca de 95 de cada 100 intervalos calculados así contendrían el valor real.|Evita decir que hay 95 % de probabilidad de que el valor esté en este.
+¿Qué diferencia hay entre correlación y causalidad?|La correlación dice que dos cosas cambian juntas. Para hablar de causa hace falta un experimento o un método que descarte otras explicaciones.|Agrega una variable confusora como ejemplo.
+¿Qué son los errores tipo I y tipo II?|Tipo I es ver un efecto que no existe. Tipo II es no ver uno que sí existe. Bajar uno suele subir el otro.|Di cuál es peor en el negocio de quien te entrevista.
+¿Cómo diseñas una prueba A/B?|Defino la medida y el efecto mínimo que importa, calculo cuánta gente hace falta, reparto al azar, espero hasta el final y reviso el tamaño del efecto.|Menciona que no se detiene antes por ver un buen resultado.
+¿Qué dice el teorema del límite central?|Que el promedio de muestras suficientemente grandes se reparte casi como una campana, aunque los datos originales no.|Por eso podemos calcular intervalos.
+¿Qué es la paradoja de Simpson?|Una tendencia que aparece en cada grupo y se invierte al juntarlos, porque los grupos tienen mezclas distintas.|Es buen momento para decir que siempre separas por grupos.
+Lanzas una moneda 10 veces y salen 8 caras. ¿Está cargada?|No es suficiente para asegurarlo. Con una moneda justa, 8 caras o más salen cerca de 5 % de las veces.|Muestra que cuantificas la duda.
+¿Qué haces con un valor atípico?|Investigo si es error o es real. Si es error, lo corrijo. Si es real, uso medidas resistentes o lo reporto aparte.|Borrar sin investigar es la respuesta equivocada.
+# Machine learning
+¿Qué es el sobreajuste y cómo lo evitas?|Cuando el modelo memoriza y falla con datos nuevos. Se evita con validación, modelos más simples, regularización y más datos.|Explica cómo lo detectas: gran diferencia entre entrenamiento y validación.
+¿Precisión o exhaustividad?|Precisión si una falsa alarma cuesta caro. Exhaustividad si dejar pasar un caso es grave.|Pide el contexto antes de elegir.
+¿Por qué la exactitud puede engañar?|Si 99 % de los casos son negativos, decir siempre «no» acierta 99 % y no sirve.|Propón otra medida: F1, precisión y exhaustividad.
+¿Qué es la fuga de datos?|Usar al entrenar información que no tendrías al predecir. El modelo se ve excelente en pruebas y falla en la realidad.|Cuenta un ejemplo concreto.
+¿Cómo funciona un bosque aleatorio?|Entrena muchos árboles con muestras y variables distintas, y combina sus respuestas. Los errores de cada uno se compensan.|Compáralo con el impulso por gradiente, que entrena en fila.
+¿Para qué sirve la validación cruzada?|Para estimar el desempeño con menos dependencia de una sola división de los datos.|Aclara que con fechas se valida hacia adelante, no al azar.
+¿Cómo explicas un modelo a alguien no técnico?|Con un ejemplo concreto, qué datos pesan más, qué tan seguido se equivoca y qué se decide con él.|Hazlo ahí mismo, en dos frases.
+¿Qué es la regularización?|Una penalización que evita coeficientes enormes. Lasso puede dejar algunos en cero y Ridge los encoge.|Relaciónala con el sobreajuste.
+Tu modelo empeoró en producción. ¿Qué revisas?|Si cambiaron los datos de entrada, si se rompió un paso, si cambió el comportamiento de la gente y si las etiquetas nuevas son correctas.|Primero datos, después modelo.
+¿Cómo tratas clases desbalanceadas?|Con medidas adecuadas, pesos por clase, ajuste del umbral o remuestreo, solo en los datos de entrenamiento.|La última aclaración importa mucho.
+¿Cuándo no usarías machine learning?|Si una regla simple alcanza, si no hay datos confiables o si nadie va a actuar con la predicción.|Demuestra criterio, y eso se valora.
+# Ingeniería
+¿Qué diferencia hay entre ETL y ELT?|En ETL se transforma antes de cargar. En ELT se carga lo crudo y se transforma dentro del almacén.|Comenta por qué la nube favoreció ELT.
+¿Qué es la idempotencia?|Que repetir un proceso deje el mismo resultado que correrlo una vez.|Explica cómo: borrar e insertar por fecha o usar una clave única.
+¿Qué diferencia hay entre OLTP y OLAP?|OLTP atiende muchas operaciones pequeñas, como una caja. OLAP responde análisis sobre muchos datos.|Relaciónalo con guardar por filas o por columnas.
+¿Qué es un esquema de estrella?|Una tabla de hechos con los eventos y, alrededor, dimensiones con el contexto.|Dibújalo con el negocio de la empresa.
+¿Lotes o flujo?|Lotes si puede esperar minutos u horas, porque es más simple. Flujo cuando la demora cuesta, como en un fraude.|Pregunta qué harían con el dato inmediato.
+¿Cómo garantizas la calidad de los datos?|Con pruebas en cada carga: claves únicas, valores válidos, número de filas esperado y totales contra otra fuente, con avisos.|Di qué pasa cuando una prueba falla.
+Un proceso falló en la madrugada. ¿Qué haces?|Aviso, reviso registros, contengo el efecto, corrijo, vuelvo a procesar y agrego una prueba para que no se repita.|Sin buscar culpables.
+¿Por qué particionar una tabla?|Para leer solo la parte necesaria, casi siempre por fecha. Reduce tiempo y costo.|Particionar de más también perjudica.
+¿Qué es Parquet y por qué se usa?|Un formato por columnas, comprimido y con tipos. Permite leer solo las columnas que hacen falta.|Compáralo con CSV.
+# Negocio y visualización
+Las ventas bajaron 10 % ayer. ¿Por dónde empiezas?|Compruebo que el dato esté completo. Luego comparo con el mismo día de otras semanas y separo por producto, zona y canal hasta ubicar la caída.|Primero descarta que sea un error de datos.
+¿Cómo eliges una gráfica?|Según la pregunta: barras para comparar, líneas para el tiempo, puntos para relaciones, histograma para ver cómo se reparten.|Y a veces basta un número grande.
+¿Qué hace bueno a un tablero?|Responde pocas preguntas claras, muestra contra qué se compara y deja claro qué hacer.|Quitar también es diseñar.
+¿Qué es un KPI?|Un indicador ligado a un objetivo importante. No todo número lo es.|Da uno para la empresa donde te entrevistas.
+¿Cómo le dices a un jefe que su idea no funcionó?|Con respeto y evidencia: qué esperábamos, qué pasó, qué aprendimos y qué sigue.|Ofrece siempre un siguiente paso.
+Te piden un reporte urgente y sin detalles. ¿Qué haces?|Pregunto qué decisión van a tomar y para cuándo. Entrego primero una versión sencilla y la mejoro.|Aclarar no es perder tiempo.
+¿Qué es una cohorte?|Un grupo que empezó en el mismo periodo. Permite ver si los clientes nuevos se quedan más que los anteriores.|Explica por qué el promedio general lo esconde.
+Dos áreas reportan ventas distintas. ¿Qué haces?|Comparo definiciones, fechas y filtros. Casi siempre miden cosas distintas. Luego acordamos una sola definición y la dejamos escrita.|La solución es un acuerdo, no una consulta.
+# IA generativa
+¿Qué es RAG y cuándo conviene?|Buscar documentos relevantes y dárselos al modelo para responder. Conviene cuando la información cambia o es privada.|Compáralo con el ajuste fino, que cambia el estilo o la tarea.
+¿Por qué alucina un modelo?|Porque genera texto probable, no consulta una base de hechos. Se reduce con buenas fuentes, permiso para decir «no sé» y revisión.|Se reduce, no se elimina.
+¿Cómo evalúas un asistente de IA?|Con un conjunto de preguntas reales, criterios claros, revisión humana de una parte y medición antes y después de cada cambio.|«Se ve bien» no es una evaluación.
+¿Qué riesgos tiene dar herramientas a un agente?|Que siga instrucciones escondidas en un texto o haga algo que no se puede deshacer. Se limita con permisos mínimos y confirmación humana.|Menciona la inyección de instrucciones.
+¿Cómo usas la IA en tu trabajo?|Para borradores, explicaciones y pruebas. Reviso el resultado, no comparto datos privados y no entrego lo que no entiendo.|Cuenta un caso real, incluso uno en que se equivocó.
+¿Qué es un embedding?|Una lista de números que representa el significado, de forma que cosas parecidas quedan cerca.|Sirve para buscar, agrupar y recomendar.
+# Sobre ti
+Cuéntame de ti.|Presente, pasado y futuro: qué haces hoy, qué te trajo aquí y por qué te interesa este puesto. Un minuto y medio, no toda tu vida.|Practícalo en voz alta.
+¿Por qué quieres trabajar con datos?|Cuenta un momento concreto en que resolviste algo con datos y qué sentiste. Lo específico se recuerda.|Evita «porque es el futuro».
+Háblame de un proyecto del que estés orgulloso.|Situación, qué te tocaba, qué hiciste y qué resultado hubo. Con un número si puedes.|Ten listos dos proyectos.
+Cuéntame de un error.|Uno real, qué hiciste al notarlo y qué cambiaste después para que no se repitiera.|«Soy muy perfeccionista» no cuenta.
+¿Qué haces si no sabes algo?|Lo digo, explico cómo lo averiguaría y qué intentaría primero.|Es mejor que inventar, y se nota.
+¿Cómo manejas un desacuerdo en el equipo?|Escucho su razón, comparo con evidencia, propongo una prueba pequeña y acepto la decisión final.|Da un ejemplo sin hablar mal de nadie.
+No cumples todos los requisitos. ¿Por qué tú?|Reconozco lo que falta, muestro lo que ya hago bien y algo que aprendí rápido por mi cuenta.|Aquí tu portafolio habla por ti.
+¿Cuánto quieres ganar?|Investigo antes el rango del puesto en mi ciudad y doy un rango, preguntando también por las prestaciones.|Aclara si hablas de bruto o neto.
+¿Tienes preguntas para nosotros?|Siempre. Cómo es un buen primer trimestre, con qué datos trabajan, quién revisa el trabajo y qué les cuesta más.|No preguntar nada da mala impresión.

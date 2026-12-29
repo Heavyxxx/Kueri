@@ -1,0 +1,110 @@
+=== cafeteria|Las ventas de una cafetería|SQL|0|Fácil|¿Qué productos y horarios sostienen el negocio?
+Datos|Usa los del Laboratorio o pide los de un negocio cercano, con permiso.
+- Escribe tres preguntas que le importen a quien atiende
+- Crea las tablas y revisa que no haya filas repetidas
+- Responde cada pregunta con una consulta comentada
+- Calcula ventas por hora, por producto y por cliente
+- Escribe una recomendación en tres renglones
+- Sube las consultas y una explicación a GitHub
+Para destacar|Agrega una función de ventana que muestre el acumulado del mes.
+=== gastos|En qué se va mi dinero|Excel|3|Fácil|¿Qué tres cambios te harían ahorrar más?
+Datos|Tus movimientos de dos o tres meses. Borra números de cuenta y nombres antes de publicar.
+- Junta los movimientos en una sola tabla ordenada
+- Asigna una categoría a cada gasto con una tabla de búsqueda
+- Resume con una tabla dinámica por mes y categoría
+- Marca los gastos fijos y los que puedes cambiar
+- Haz una hoja de inicio con tres números y una gráfica
+- Prueba qué pasa si reduces 10 % una categoría
+Para destacar|Publica una versión con datos inventados que cualquiera pueda usar.
+=== automata|Un reporte que se hace solo|Python|1|Medio|¿Cuánto tiempo a la semana te puede devolver un programa?
+Datos|Varios archivos CSV con el mismo formato, uno por semana.
+- Escribe a mano el reporte una vez, para saber qué quieres
+- Lee todos los archivos de una carpeta
+- Une y limpia los datos con funciones pequeñas
+- Revisa que el total coincida con la suma de los archivos
+- Guarda el resultado con la fecha en el nombre
+- Maneja el error de un archivo dañado sin detenerlo todo
+Para destacar|Agrega pruebas automáticas a dos de tus funciones.
+=== encuesta|Una encuesta bien hecha|Estadística|2|Medio|¿Qué opina de verdad tu escuela, colonia o trabajo?
+Datos|Tus propias respuestas. Que sean anónimas y con permiso.
+- Define la población y una pregunta principal
+- Escribe preguntas neutrales y pruébalas con tres personas
+- Decide cómo elegirás a quién preguntar
+- Calcula el resultado con su intervalo de confianza
+- Compara dos grupos y di si la diferencia es creíble
+- Escribe qué personas quedaron fuera y cómo afecta
+Para destacar|Repite la encuesta un mes después y compara.
+=== sucios|Rescata unos datos desordenados|Limpieza|5|Medio|¿Se puede confiar en estos datos abiertos?
+Datos|Un archivo de datos abiertos de tu ciudad o estado.
+- Guarda el original sin tocar
+- Revisa tipos, faltantes, repetidos y rangos
+- Anota cada problema antes de corregirlo
+- Corrige con código, nunca a mano
+- Compara los totales antes y después
+- Publica un diccionario con el significado de cada columna
+Para destacar|Mide qué porcentaje de filas tuvo algún problema.
+=== historia|Una historia en tres gráficas|Visualización|6|Fácil|¿Qué cambió en tu ciudad y casi nadie ha notado?
+Datos|INEGI, Banco de México o el portal de tu ciudad.
+- Escribe la idea central en una sola frase
+- Haz diez gráficas rápidas y quédate con tres
+- Pon un título que diga la conclusión
+- Quita lo que no ayude y anota lo importante
+- Revisa que se entienda sin depender del color
+- Pide a alguien que te explique qué entendió
+Para destacar|Agrega una gráfica engañosa y su versión honesta.
+=== versiones|Tu proyecto con historia|Git|4|Fácil|¿Podría otra persona continuar tu trabajo mañana?
+Datos|Cualquier proyecto que ya tengas.
+- Crea el repositorio con un README claro
+- Separa datos, código y resultados
+- Haz commits pequeños con mensajes útiles
+- Trabaja un cambio en una rama y únela
+- Agrega .gitignore y revisa que no haya claves
+- Clónalo en otra carpeta y comprueba que funciona
+Para destacar|Haz una mejora a la documentación de un proyecto abierto.
+=== precios|¿Cuánto vale una casa?|Machine learning|8|Difícil|¿Qué tan cerca puede estar un modelo del precio real?
+Datos|Un conjunto público de viviendas. Practica con uno conocido y luego busca uno propio.
+- Define qué error sería aceptable para usarlo
+- Separa los datos de prueba antes de explorar
+- Haz un modelo base con el promedio por zona
+- Entrena una regresión y un bosque aleatorio
+- Compara con validación cruzada
+- Estudia los diez errores más grandes
+- Explica qué variables pesan y qué no debería usarse
+Para destacar|Haz una página donde se escriban los datos y salga un rango.
+=== abandono|¿Quién está por irse?|Machine learning|8|Difícil|¿A qué clientes conviene llamar esta semana?
+Datos|Un conjunto público de cancelaciones de servicio.
+- Define qué significa irse y en cuánto tiempo
+- Revisa variable por variable si se conocería al predecir
+- Elige la medida según el costo de cada error
+- Compara contra una regla sencilla
+- Elige un umbral para una capacidad de 200 llamadas
+- Revisa si se equivoca más con algún grupo
+Para destacar|Propón el experimento que mediría si la llamada funciona.
+=== clima|Datos nuevos cada mañana|Ingeniería|10|Difícil|¿Puede un sistema traer, revisar y mostrar datos sin ti?
+Datos|Una API pública: clima, tipo de cambio o calidad del aire.
+- Guarda la respuesta cruda de cada día
+- Transforma a una tabla ordenada en DuckDB o PostgreSQL
+- Haz que se pueda repetir sin duplicar
+- Agrega tres pruebas de calidad
+- Prográmalo para que corra solo
+- Provoca una falla y mejora cómo reacciona
+- Dibuja las piezas y explica tus decisiones
+Para destacar|Manda un aviso cuando un dato no llegue.
+=== asistente|Pregúntale a tus apuntes|IA generativa|13|Difícil|¿Puede un asistente responder con tus documentos y sin inventar?
+Datos|Tus apuntes o documentos públicos. Nada privado.
+- Reúne 20 preguntas con su respuesta correcta
+- Divide los documentos en partes con sentido
+- Busca por significado y muestra qué encontró
+- Pide que responda solo con esas partes y las cite
+- Mide cuántas de las 20 responde bien
+- Prueba preguntas sin respuesta: debe decir que no sabe
+Para destacar|Cambia una sola cosa y muestra cuánto mejoró la medición.
+=== justo|¿Es justo este modelo?|Ética|14|Medio|¿A quién le falla más un modelo que parece bueno?
+Datos|El modelo de cualquiera de tus proyectos anteriores.
+- Escribe quién se beneficia y quién podría salir perjudicado
+- Mide los errores por grupo, no solo en total
+- Busca variables que delaten algo sensible
+- Prueba una corrección y anota qué se pierde
+- Escribe una ficha del modelo con sus límites
+- Define cómo reclamaría una persona afectada
+Para destacar|Preséntaselo a alguien que no sea técnico y anota sus dudas.
