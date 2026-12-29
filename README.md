@@ -17,7 +17,7 @@ Ya se puede jugar **SQL** completo (80 lecciones) y **Python** completo (95 lecc
 ## Candados
 
 Al empezar solo está abierto SQL. Los demás mundos se abren al terminar el nivel que piden (`pide` en `contenido/indice.json`) o al pasar una prueba.
-En **Cielo**, «Abrir todos los mundos» quita los candados después de un aviso y se puede volver a apagar. El avance cuenta igual y no se pierde.
+En **Cielo**, «Abrir todos los mundos» quita los candados después de un aviso y se puede volver a apagar. El avance cuenta igual y no se pierde, aunque un mundo empezado se vuelva a cerrar.
 Para revisar contenido sin jugarlo, abre la página con `?pruebas=1`: aparece «Saltar» y nada cambia tu avance.
 
 ## Agregar un nivel

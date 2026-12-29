@@ -132,9 +132,9 @@ const sellos=()=>{const p=G.rep.filter(x=>x.para<=dia()).length,k=Object.keys(G.
 let IDX=[],P=null,CO=null,V={ya:0,est:{}},N=[],AL=0,el=0,J0=null,J1=()=>{};const PQ={},EJ={};
 /* CANDADOS. Los mundos se abren en orden; en Cielo cualquiera puede abrirlos todos y volver a cerrarlos.
    Abrirlos solo quita la puerta de cada nivel: las lecciones siguen en orden y el avance cuenta igual.
-   Lo que ya empezaste se queda abierto. PRUEBAS (?pruebas=1) muestra «Saltar» y abre cada lección; no cambia el avance. */
+   Si un mundo empezado se vuelve a cerrar, su avance se guarda y sigue ahí al abrirlo. PRUEBAS (?pruebas=1) muestra «Saltar» y abre cada lección; no cambia el avance. */
 let LIBRE=false,PRUEBAS=/[?&]pruebas=1/.test(location.search);try{LIBRE=localStorage.getItem('kueri-abierto')=='1'}catch{}if(PRUEBAS)LIBRE=true;
-const LV=id=>G.n[id]||(G.n[id]={ya:0,est:{}}),ganado=z=>!z.pide||!!LV(z.pide).fin||!!G.salto[z.id],abierto=z=>LIBRE||ganado(z)||LV(z.id).ya>0;
+const LV=id=>G.n[id]||(G.n[id]={ya:0,est:{}}),ganado=z=>!z.pide||!!LV(z.pide).fin||!!G.salto[z.id],abierto=z=>LIBRE||ganado(z);
 const baja=async f=>{const x=await fetch('contenido/'+f);if(!x.ok)throw Error(f);return x.json()};
 const nodos=c=>{const l=c.lecciones,o=[];l.forEach((x,i)=>{const u=i==l.length-1;if(i&&i%5==0&&!u)o.push({n:'Repaso',k:'r',g:i/5-1});o.push({n:x.nombre,k:u?'j':'l',no:u?0:i+1,g:i})});o.forEach((n,i)=>{n.x=195+Math.sin(i*.95+.4)*-92;n.y=196+i*122});return o};
 const YA={},pide_=u=>YA[u]||(YA[u]=new Promise((si,no)=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=si;s.onerror=()=>{delete YA[u];no(Error(u))};document.head.appendChild(s)})),motores=c=>Promise.all([...MOTORES.est,...(c.motor=='git'?MOTORES.git:[]),...(/sql|py|mix/.test(c.motor)?MOTORES.sql:[]),...(/py|mix/.test(c.motor)?MOTORES.py:[]),...(c.red?MOTORES.red:[])].map(pide_));
@@ -298,7 +298,7 @@ const CAND='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ar_" d="M8 
 const cielo=()=>{if(!IDX.length)return;const W=M.map((_,i)=>IDX.filter(z=>z.mundo==i).reduce((a,z)=>a+hechas(z),0));let e=0;IDX.forEach(z=>{e+=Object.values(LV(z.id).est).reduce((a,b)=>a+b,0)});
 let H=0;GN.forEach((_,g)=>{let h=0,n=0;for(let i=g*5;i<g*5+5;i++){h+=W[i];n+=suma(i)}H+=h;$('g'+g).textContent=h+' de '+n+' lecciones';$('gb'+g).style.width=h?Math.max(2.5,h/n*100)+'%':0});
 $('c0').textContent=H;$('c1').textContent=G.dia>=dia(-1)?G.racha:0;$('c2').textContent=e;
-const x=document.querySelector('.aqui'),m0=$$('.mundo').find(b=>b.dataset.i==(G.m||0));m0.querySelector('.tx').append(x);x.textContent=H||G.m!=null?'Sigue aquí':'Empieza aquí';
+const x=document.querySelector('.aqui'),ab0=i=>IDX.some(z=>z.mundo==i&&!z.nivel&&abierto(z)),m0=$$('.mundo').find(b=>b.dataset.i==(ab0(G.m||0)?G.m||0:0));m0.querySelector('.tx').append(x);x.textContent=H||G.m!=null?'Sigue aquí':'Empieza aquí';
 $$('.mundo').forEach(b=>{const l=IDX.filter(y=>y.mundo==b.dataset.i),z=l.find(y=>!y.nivel),ab=z&&abierto(z),k=b.querySelector('.tx svg'),T=b.querySelector('.tx');if(k)k.style.display='none';b.classList.toggle('cerrado_',!ab);if(!b.querySelector('.cand')){const c=document.createElement('span');c.className='cand';c.innerHTML=CAND;b.querySelector('.pl').append(c)}let g=T.querySelector('.seg');if(!g){g=document.createElement('i');g.className='seg';T.querySelector('b').after(g)}g.innerHTML=[0,1,2].map(n=>{const y=l.find(q=>q.nivel==n);return`<u style="--v:${y?LV(y.id).fin?100:Math.round(hechas(y)/M[y.mundo].l[n]*100):0}%"></u>`}).join('');g.hidden=!W[b.dataset.i];b.setAttribute('aria-label',M[b.dataset.i].n+(ab?', abierto':', bloqueado')+(W[b.dataset.i]?`, ${W[b.dataset.i]} de ${suma(b.dataset.i)} lecciones`:''))});
 esferas().forEach(o=>{const p=planeta(o.i)?1:W[o.i]/suma(o.i);o.c.setAttribute('fill',`url(#or${p?'v':'p'}${o.i})`);o.h.setAttribute('opacity',p==1?.2:0);o.v.setAttribute('stroke-dasharray',`${p*o.L} ${o.L}`);o.v.style.display=p?'':'none'});
 const k=M.filter((_,i)=>planeta(i)).length;document.querySelector('.orb').setAttribute('aria-label',`Tus 15 mundos, ${k} ${k==1?'terminado':'terminados'}`);pinta();sellos();letrero()};
