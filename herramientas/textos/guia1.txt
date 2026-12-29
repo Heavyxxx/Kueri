@@ -1,0 +1,535 @@
+=== analisis|Análisis de datos|Convertir datos en respuestas claras que ayudan a decidir.|6
+== Qué es el análisis de datos
+El análisis de datos es el trabajo de examinar información para responder preguntas concretas. Alguien quiere saber por qué bajaron las ventas, qué clientes regresan o cuál sucursal conviene abrir, y el analista busca la respuesta en los datos en lugar de adivinarla.
+La palabra importante es **respuesta**. Una tabla con diez mil renglones no le sirve a nadie por sí sola. El valor aparece cuando alguien la limpia, la resume, encuentra lo que importa y lo explica de una forma que otra persona puede usar.
+### Una definición corta
+Analizar datos es recorrer cuatro verbos: **preguntar**, **preparar**, **examinar** y **comunicar**. Si falta el primero, trabajas sin rumbo. Si falta el último, tu trabajo se queda en un archivo que nadie abre.
+### Un ejemplo de todos los días
+Una cafetería nota que gana menos que hace tres meses. La dueña cree que es por el precio del café. El analista revisa las ventas y ve otra cosa: el número de clientes es el mismo, el precio también, pero cada persona compra menos pan. Al mirar por hora descubre que el pan se acaba a las once. No era el precio: faltaba producto.
+> Un buen análisis muchas veces cambia la pregunta. La dueña preguntaba por el precio y la respuesta estaba en el inventario.
+### Qué no es
+- No es hacer gráficas bonitas. La gráfica es el medio, no el fin.
+- No es solo saber usar un programa. Excel, SQL o Power BI son herramientas; el criterio es lo que vale.
+- No es predecir el futuro con modelos complejos. Eso se acerca más a la [[ciencia de datos=>Ciencia de datos]], aunque las dos áreas se tocan.
+== Los cuatro tipos de análisis
+Casi toda pregunta de datos cae en uno de cuatro tipos. Van de lo más sencillo a lo más difícil, y cada uno se apoya en el anterior.
+@pasos
+Descriptivo: ¿qué pasó? | Resume el pasado. «Vendimos 420 mil pesos en marzo, 8 % menos que en febrero». Es la base de todo tablero y donde empieza cualquier proyecto.
+De diagnóstico: ¿por qué pasó? | Busca causas. Separas por ciudad, producto, día o tipo de cliente hasta encontrar de dónde viene el cambio.
+Predictivo: ¿qué puede pasar? | Usa patrones del pasado para estimar el futuro. «Si todo sigue igual, abril cerrará cerca de 400 mil».
+Prescriptivo: ¿qué conviene hacer? | Compara opciones y recomienda una acción. «Mover dos personas al turno de la mañana cuesta menos que bajar precios».
+### Dónde pasa su tiempo un analista
+La mayor parte del trabajo diario es descriptivo y de diagnóstico. No es menos valioso: una empresa que no sabe con certeza qué pasó ayer no puede predecir nada útil.
+### El mismo dato, cuatro preguntas
+| Tipo | Pregunta en un hospital | Resultado |
+| Descriptivo | ¿Cuánto espera la gente en urgencias? | Tiempo mediano por día y turno |
+| Diagnóstico | ¿Por qué los lunes se espera más? | Llegan más pacientes y hay el mismo personal |
+| Predictivo | ¿Cuántos llegarán el próximo lunes? | Un pronóstico con su margen |
+| Prescriptivo | ¿Cuántos médicos poner? | Una propuesta de turnos |
+> Cuidado con saltar del segundo al cuarto tipo. Que dos cosas ocurran juntas no prueba que una cause la otra. Lee [[Correlación no es causalidad]].
+== Una historia corta
+Contar y ordenar información es muy antiguo: los censos y los registros de cosechas ya eran datos. Lo que hoy llamamos análisis tomó forma poco a poco.
+@dia
+1786 | William Playfair publica gráficas de líneas y de barras para mostrar el comercio de Inglaterra. Antes casi todo eran tablas.
+1854 | John Snow dibuja en un mapa los casos de cólera en Londres. Se concentran alrededor de una bomba de agua y eso apoya la idea de que el agua transmite la enfermedad.
+1858 | Florence Nightingale usa diagramas para convencer al gobierno británico de que muchos soldados morían por enfermedades que se podían prevenir.
+1970 | Edgar F. Codd propone el modelo relacional, la base de las tablas y de SQL.
+1977 | John Tukey publica *Exploratory Data Analysis* y defiende algo que hoy parece obvio: mirar los datos antes de sacar conclusiones.
+1979 | Aparece VisiCalc, la primera hoja de cálculo popular en computadoras personales. Excel llega en 1985.
+Años 90 | Las empresas empiezan a juntar sus datos en almacenes y nace la inteligencia de negocios moderna.
+Años 2010 | Los tableros interactivos y las bases en la nube llevan el análisis a casi cualquier equipo.
+2022 en adelante | Los asistentes de IA empiezan a escribir consultas y resúmenes. Revisar y preguntar bien se vuelve todavía más importante.
+### Lo que enseña esta historia
+Nightingale y Snow no tenían computadoras. Tenían una buena pregunta, datos cuidadosos y una forma clara de mostrarlos. Eso no ha cambiado.
+== El proceso, paso a paso
+Los proyectos reales van y vienen, pero casi siempre pasan por estas ocho etapas.
+@pasos
+1. Entender la pregunta | Antes de abrir un archivo, aclara qué decisión depende de la respuesta. «Quiero ver las ventas» no es una pregunta. «¿Cierro los domingos?» sí lo es.
+2. Definir cómo se va a medir | ¿Qué es un cliente activo? ¿Venta con o sin impuestos? Muchos pleitos entre áreas son dos definiciones distintas de la misma palabra.
+3. Conseguir los datos | Pueden estar en una base, en hojas de cálculo, en un sistema viejo o en la cabeza de alguien. Anota de dónde salió cada cosa.
+4. Limpiar | Fechas en formatos distintos, nombres repetidos, precios en cero. Suele ser la parte más larga y la que decide si el resultado es confiable.
+5. Explorar | Cuenta, resume y grafica sin prisa. Busca lo raro: ahí suele estar el error o el descubrimiento.
+6. Analizar | Compara grupos, calcula diferencias y prueba explicaciones. Intenta demostrar que estás equivocado antes de que lo haga alguien más.
+7. Comunicar | Empieza por la conclusión, muestra la evidencia necesaria y di qué recomiendas.
+8. Dar seguimiento | ¿Se tomó la decisión? ¿Funcionó? Aquí se aprende y nace la siguiente pregunta.
+### Preguntas que conviene hacer al inicio
+- ¿Qué vas a hacer distinto según la respuesta?
+- ¿Para cuándo la necesitas y qué tan exacta debe ser?
+- ¿Quién más la va a leer?
+- ¿Qué crees tú que está pasando?
+> Si nadie va a hacer nada distinto con el resultado, quizá ese análisis no hace falta.
+== Las herramientas
+No necesitas todas. Con una hoja de cálculo, SQL y una herramienta de gráficas ya puedes hacer trabajo profesional.
+| Herramienta | Para qué sirve | Cuándo conviene |
+| Excel o Google Sheets | Cálculos rápidos, tablas dinámicas y archivos para compartir | Pocos datos y respuestas de una vez |
+| SQL | Sacar y resumir datos de bases grandes | Casi siempre; es la habilidad más pedida |
+| Power BI, Tableau, Looker Studio | Tableros que se actualizan solos | Cuando la pregunta se repite cada semana |
+| Python o R | Limpiar datos difíciles, automatizar y hacer estadística | Cuando repites el mismo trabajo o Excel ya no aguanta |
+| Git | Guardar la historia de tu trabajo | En cuanto escribas código que quieras conservar |
+### En qué orden aprenderlas
+@pasos
+Hoja de cálculo | Te da intuición sobre filas, columnas, fórmulas y [[tablas dinámicas=>Tabla dinámica]].
+SQL | Te abre la puerta a los datos reales de una empresa.
+Una herramienta de tableros | Convierte tu análisis en algo que otros usan sin ti.
+Estadística básica | Evita que confundas la suerte con un patrón.
+Python | Multiplica lo que ya sabes hacer.
+### El mismo cálculo en tres lugares
+Ventas por ciudad en una hoja de cálculo:
+```
+=SUMAR.SI.CONJUNTO(C:C, A:A, "Puebla")
+```
+En SQL:
+```
+SELECT ciudad, SUM(total) AS ventas
+FROM ventas
+GROUP BY ciudad
+ORDER BY ventas DESC;
+```
+En Python con pandas:
+```
+ventas.groupby('ciudad')['total'].sum()
+```
+La idea es idéntica: juntar por ciudad y sumar. Cuando entiendes la idea, cambiar de herramienta es fácil.
+== Las técnicas que más se usan
+### Comparar
+Un número solo no dice nada. «Vendimos 420 mil» cobra sentido junto a la meta, al mes pasado o al mismo mes del año anterior.
+### Separar en grupos
+El promedio esconde. Si divides por tipo de cliente, ciudad o antigüedad, muchas veces ves historias opuestas. Lee sobre la [[Paradoja de Simpson]].
+### Seguir cohortes
+Agrupa a las personas por cuándo empezaron y mira cuántas siguen después. Es la forma más honesta de saber si un producto mejora. Lee [[Cohorte]] y [[Retención]].
+### Revisar el embudo
+Cuenta cuántas personas quedan en cada paso: visitan, agregan al carrito, pagan. El paso donde se pierden más es donde conviene trabajar primero.
+### Buscar lo que concentra
+Es común que pocos productos o clientes representen casi todo. El [[Principio de Pareto]] ayuda a decidir a qué dedicarle tiempo.
+### Resumir sin mentir
+| Medida | Úsala cuando | Cuidado |
+| Media | Los datos son parejos | Un valor extremo la jala |
+| Mediana | Hay valores muy grandes, como sueldos | No sirve para calcular totales |
+| Percentil 90 | Te importa el peor caso común, como tiempos de espera | Pide suficientes datos |
+| Porcentaje | Comparas grupos de distinto tamaño | Di siempre de cuántos |
+### Separar la señal del ruido
+Las ventas de un martes nunca son iguales a las del siguiente. Antes de explicar un cambio, pregúntate si es más grande que la variación normal. Para eso sirven la [[Desviación estándar]], el [[Intervalo de confianza]] y la [[Prueba A/B]].
+== Un proyecto completo
+Este caso es inventado, pero sigue el camino de uno real. Una tienda en línea pregunta: «¿por qué vendemos menos?».
+### 1. Aclarar la pregunta
+Al platicar con la gerente aparece la decisión de fondo: tiene presupuesto para una sola cosa, anuncios o mejorar la página. El análisis debe ayudarle a elegir.
+### 2. Partir la venta en piezas
+Venta es igual a visitas, por tasa de conversión, por ticket promedio. Se revisa cada pieza:
+| | Enero | Marzo | Cambio |
+| Visitas | 50,000 | 51,000 | +2 % |
+| Conversión | 3.0 % | 2.2 % | −27 % |
+| Ticket promedio | $640 | $645 | +1 % |
+Llega la misma gente y gasta lo mismo cuando compra. Lo que cambió es cuántos terminan comprando.
+### 3. Buscar dónde
+Al separar la conversión por dispositivo, en computadora sigue igual y en celular cayó de 2.8 % a 1.6 %. El cambio empezó el 14 de febrero.
+### 4. Explicar
+Ese día se actualizó la página de pago. En pantallas chicas el botón de pagar quedaba escondido por el teclado.
+### 5. Comunicar
+> La venta bajó porque, desde el 14 de febrero, el botón de pagar no se ve bien en celulares. Recomiendo corregirlo antes de invertir en anuncios: traer más visitas a una página que falla sería tirar el dinero.
+### 6. Dar seguimiento
+Se corrige y se mide de nuevo durante dos semanas. Si la conversión en celular vuelve a su nivel, la explicación era correcta.
+### Qué hizo bien este análisis
+- Separó el problema en partes antes de opinar.
+- Encontró una fecha y la comparó con lo que pasó ese día.
+- Terminó en una recomendación, no en una lista de gráficas.
+- Dejó una forma de comprobar si se equivocó.
+== Un día de trabajo
+Cambia mucho según la empresa, pero un día puede verse así.
+@dia
+9:00 | Revisas que los tableros se hayan actualizado y que ningún número se vea raro.
+9:30 | Reunión corta con el equipo: qué hiciste, qué sigue y qué te detiene.
+10:00 | Una consulta SQL para mercadotecnia: cuántos clientes nuevos llegaron con la promoción.
+11:30 | Descubres que dos sistemas cuentan distinto a los clientes. Investigas cuál es el correcto.
+13:00 | Comida.
+14:00 | Trabajo de fondo sobre retención de clientes, sin interrupciones.
+16:00 | Presentas un hallazgo a la gerente. Hace dos preguntas que no esperabas y las anotas.
+17:00 | Documentas las consultas de hoy para no empezar de cero la próxima vez.
+### Con quién trabajas
+- **Las áreas que preguntan:** ventas, finanzas, operaciones, mercadotecnia.
+- **Ingeniería de datos,** que prepara las tablas que usas.
+- **Ciencia de datos,** cuando la pregunta pide un modelo.
+- **Dirección,** que decide con lo que entregas.
+== Comunicar para que pase algo
+El mejor análisis pierde su valor si nadie lo entiende. Comunicar no es un adorno del final: es la mitad del trabajo.
+### La conclusión va primero
+Una persona ocupada debería entender lo esencial en diez segundos. Usa este orden:
+@pasos
+Qué encontraste | En una frase, con el número más importante.
+Por qué importa | Cuánto dinero, tiempo o personas están en juego.
+Qué recomiendas | Una acción concreta.
+Cómo lo sabes | La evidencia mínima. El detalle va al final o en un anexo.
+### Títulos que dicen algo
+| Título que no ayuda | Título que sí |
+| Ventas por mes | Las ventas cayeron 12 % desde febrero |
+| Conversión por dispositivo | El problema está solo en celulares |
+| Encuesta de satisfacción | La espera molesta más que el precio |
+### Elegir la gráfica
+- Comparar categorías: barras.
+- Cambio en el tiempo: líneas.
+- Relación entre dos números: puntos.
+- Cómo se reparten los datos: histograma o caja.
+- Un solo número: escríbelo grande y ya.
+### Decir lo que no sabes
+Di cuántos datos usaste, qué falta y qué tan seguro estás. Reconocer un límite da más confianza que esconderlo.
+== Errores que todos cometemos
+### Empezar por los datos y no por la pregunta
+Abrir el archivo y graficar todo se siente productivo. Suele terminar en veinte gráficas y ninguna conclusión.
+### Confiar en el archivo
+Antes de analizar, revisa cuántas filas hay, qué fechas cubre, si hay repetidos y si el total coincide con otra fuente.
+### Olvidar a los que no están
+Si encuestas solo a tus clientes actuales, no sabes por qué se fueron los demás. Es el [[Sesgo de supervivencia]].
+### Dar porcentajes sin el tamaño
+«Creció 100 %» puede ser pasar de uno a dos.
+### Buscar lo que ya creías
+Todos preferimos los datos que nos dan la razón. Pídele a alguien que intente tumbar tu conclusión.
+### Unir tablas sin contar filas
+Un JOIN mal hecho duplica ventas en silencio. Cuenta las filas antes y después, siempre.
+### Entregar y desaparecer
+Pregunta un mes después qué pasó. Es la forma más rápida de mejorar.
+> Regla útil: si un resultado es sorprendente, lo más probable es que haya un error. Compruébalo dos veces antes de anunciarlo.
+== Dónde se trabaja
+Cualquier lugar que registre lo que hace necesita análisis.
+@duo
+Comercio | Qué comprar, a qué precio, cuánto inventario tener y qué promociones funcionan.
+Bancos y finanzas | Riesgo, morosidad, fraude y rentabilidad por cliente.
+Salud | Tiempos de espera, uso de camas y resultados de tratamientos.
+Gobierno | Presupuesto, programas sociales, movilidad y seguridad.
+Educación | Abandono escolar, avance y uso de recursos.
+Deportes | Rendimiento, lesiones y estrategia.
+Logística | Rutas, tiempos de entrega y costos.
+Organizaciones sociales | Medir si un programa de verdad ayuda.
+### Especialidades
+- **Analista de negocio o BI:** tableros e indicadores.
+- **Analista de producto:** cómo usan las personas una aplicación.
+- **Analista de mercadotecnia:** campañas, canales y clientes.
+- **Analista financiero:** costos, presupuestos y pronósticos.
+- **Analista de operaciones:** procesos, tiempos y calidad.
+- **Ingeniero de analítica:** modela las tablas que usan los demás.
+== Trabajo, sueldos y crecimiento
+### El camino habitual
+@pasos
+Analista junior | Reportes, consultas y limpieza, con ayuda de alguien con más experiencia.
+Analista | Llevas proyectos completos y tratas directo con quien pregunta.
+Analista senior | Decides qué vale la pena analizar y revisas el trabajo de otros.
+Líder de analítica | Diriges al equipo y la estrategia de datos de un área.
+Desde aquí también puedes moverte a ciencia de datos, ingeniería de datos, producto o la dirección de un área.
+### Cuánto se gana en México
+Hay que decirlo con honestidad: las fuentes públicas no coinciden, porque cada una mide cosas distintas. A finales de 2026:
+| Fuente | Qué reporta para analista de datos |
+| Talentosy, vacantes activas | Mediana de $49,250 al mes; $34,500 en puestos junior |
+| Coderhouse | De $20,000 a $25,000 junior; más de $50,000 senior |
+| TripleTen | Alrededor de $55,000 con 2 a 5 años de experiencia |
+> Mira esto como analista: Coderhouse y TripleTen venden cursos y Talentosy es una bolsa de trabajo. Cada una tiene su propia muestra y sus propios intereses. Lo más confiable es revisar veinte vacantes reales de tu ciudad que publiquen sueldo.
+Lo que más mueve la cifra es el inglés, el tamaño de la empresa, la ciudad y poder demostrar proyectos.
+### Qué piden las vacantes
+SQL y hoja de cálculo casi siempre. Una herramienta de tableros, muy seguido. Python, cada vez más. Y algo que no siempre escriben: saber explicar.
+== El análisis en tiempos de IA
+Los asistentes de IA ya escriben consultas, proponen gráficas y resumen tablas. Eso cambia el trabajo, pero no elimina lo esencial.
+@duo
+Lo que hace bien | Escribir un primer borrador de SQL o Python, explicar un error, dar formato y proponer ideas.
+Lo que sigue siendo tuyo | Saber qué preguntar, qué significa cada columna, si el resultado tiene sentido y qué conviene hacer.
+### Cómo usarla sin riesgos
+- Pide una cosa a la vez y describe tus tablas con claridad.
+- Comprueba con un caso pequeño cuyo resultado ya conoces.
+- No pegues datos personales ni secretos de la empresa en un servicio que no esté autorizado.
+- Si no entiendes la consulta que te dio, todavía no la uses.
+> Una IA puede darte una consulta que corre sin errores y responde otra pregunta. Darte cuenta es exactamente el trabajo del analista.
+== Cómo empezar
+### Tu camino en Kueri
+En la pestaña **Ruta**, elige «Analista de datos». Empieza con SQL y Excel, sigue con Estadística, Limpieza y Visualización, y termina con Datos y negocio y Ética.
+### Proyectos que sí impresionan
+@pasos
+Tus propios datos | Gastos, canciones, entrenamientos. Conoces el contexto, y se nota.
+Datos abiertos | INEGI, Banco de México, tu ciudad. Elige una pregunta que le importe a alguien.
+Un negocio cercano | La tienda de un familiar tiene preguntas reales. Pide permiso y cuida los datos.
+### Qué debe tener cada proyecto
+- Una pregunta clara en la primera línea.
+- De dónde salieron los datos y qué les corregiste.
+- Dos o tres gráficas, no quince.
+- Una conclusión con recomendación.
+- Qué harías con más tiempo.
+### Preguntas típicas de entrevista
+- ¿Cuál es la diferencia entre WHERE y HAVING?
+- ¿Qué haces si faltan datos en una columna importante?
+- Las ventas bajaron 10 % ayer, ¿por dónde empiezas?
+- Cuéntame de un análisis que cambió una decisión.
+- ¿Cuándo usarías la mediana en lugar de la media?
+### Preguntas frecuentes
+**¿Necesito una carrera universitaria?** Muchas vacantes la piden, no siempre de un área específica. Un portafolio sólido abre puertas, aunque algunas empresas sean estrictas.
+**¿Necesito muchas matemáticas?** Porcentajes, promedios, dispersión y probabilidad básica. Lo demás se aprende conforme hace falta.
+**¿Cuánto tarda?** Depende de tus horas y de lo que ya sabes. Lo que mejor predice el avance no es el talento, es la constancia.
+**¿Sirve si no quiero ser analista?** Sí. Saber hacer preguntas a los datos mejora casi cualquier trabajo.
+=== ciencia|Ciencia de datos|Estadística, código y curiosidad para predecir, explicar y crear.|8
+== Qué es la ciencia de datos
+La ciencia de datos combina **estadística**, **programación** y **conocimiento de un tema** para aprender de los datos. No se queda en describir lo que pasó: intenta predecir, estimar qué efecto tiene una acción o construir algo que decida solo.
+Cuando una app te recomienda una canción, un banco detiene un cargo extraño o un mapa calcula a qué hora llegas, hay ciencia de datos trabajando detrás.
+### Por qué se llama ciencia
+Porque sigue el método científico: observas, propones una explicación, la pones a prueba y aceptas el resultado aunque no te guste. Un modelo es una hipótesis escrita en código.
+### Los tres pilares
+@duo
+Estadística y matemáticas | Para medir la incertidumbre y saber si un patrón es real o casualidad.
+Programación | Para trabajar con muchos datos, repetir el proceso y construir algo que funcione solo.
+Conocimiento del tema | Para hacer la pregunta correcta y notar cuándo un resultado no tiene sentido.
+Nadie domina los tres por igual. Los buenos equipos se complementan.
+### En qué se diferencia de sus vecinas
+| Área | Pregunta típica | Entrega |
+| [[Análisis de datos]] | ¿Por qué bajaron las ventas? | Una respuesta y una recomendación |
+| Ciencia de datos | ¿Qué clientes se irán el próximo mes? | Un modelo o un experimento |
+| [[Ingeniería de datos]] | ¿Cómo llegan los datos cada mañana? | Un sistema confiable |
+| Estadística | ¿Qué tan seguros estamos? | Un método con garantías |
+| [[Inteligencia artificial]] | ¿Puede una máquina hacer esta tarea? | Un sistema que la realiza |
+> Los títulos varían mucho entre empresas. Un «científico de datos» puede pasar el día haciendo tableros y un «analista» puede entrenar modelos. Lee las tareas, no el nombre del puesto.
+== De dónde viene
+@dia
+1763 | Se publica, ya muerto su autor, el ensayo de Thomas Bayes sobre cómo actualizar probabilidades con evidencia.
+1805 | Adrien-Marie Legendre publica el método de mínimos cuadrados, base de la regresión.
+1962 | John Tukey escribe «The Future of Data Analysis» y propone el análisis de datos como una ciencia que parte de la observación.
+1974 | Peter Naur usa la expresión «data science» en un libro sobre métodos de cómputo.
+1997 | Deep Blue, de IBM, le gana a Garry Kasparov, campeón mundial de ajedrez.
+2001 | William Cleveland propone ampliar la estadística hacia un campo llamado ciencia de datos. Ese año, Leo Breiman describe dos culturas: la que busca explicar y la que busca predecir.
+2006 | Netflix ofrece un millón de dólares a quien mejore 10 % sus recomendaciones. El premio se entrega en 2009.
+2008 | DJ Patil y Jeff Hammerbacher popularizan el título «científico de datos» en LinkedIn y Facebook.
+2012 | Una red neuronal, AlexNet, gana por mucho una competencia de reconocimiento de imágenes y arranca el auge del deep learning.
+2017 | Se publica la arquitectura Transformer, base de los modelos de lenguaje actuales.
+2022 | ChatGPT lleva la IA generativa al público general.
+### Por qué explotó justo ahora
+Coincidieron tres cosas: muchísimos datos digitales, computadoras potentes a bajo costo y programas gratuitos como Python, pandas y scikit-learn.
+== Para qué sirve
+### Problemas típicos
+| Problema | Técnica | Ejemplo |
+| Predecir un número | [[Regresión]] | Precio de una casa |
+| Predecir una categoría | [[Clasificación]] | ¿Es fraude? |
+| Encontrar grupos | [[Agrupamiento]] | Tipos de clientes |
+| Pronosticar en el tiempo | [[Pronóstico]] | Demanda de la próxima semana |
+| Recomendar | [[Sistema de recomendación]] | Qué ver después |
+| Encontrar lo raro | [[Detección de anomalías]] | Una máquina por fallar |
+| Medir un efecto | [[Prueba A/B]] | ¿Funciona el nuevo diseño? |
+| Trabajar con texto o fotos | [[Deep learning]] | Clasificar radiografías |
+### Por industria
+@duo
+Salud | Apoyar diagnósticos por imagen, anticipar reingresos y encontrar nuevos medicamentos.
+Bancos | Riesgo de crédito, fraude y lavado de dinero.
+Comercio | Recomendaciones, precios e inventario.
+Transporte | Rutas, tiempos de llegada y mantenimiento.
+Campo | Rendimiento de cosechas, plagas y riego.
+Energía | Demanda eléctrica y producción solar y eólica.
+Ciencia | Genética, clima, astronomía y física.
+Entretenimiento | Recomendaciones, videojuegos y deportes.
+### Cuándo no hace falta
+- Si una regla sencilla resuelve el problema.
+- Si no hay datos suficientes o de buena calidad.
+- Si nadie va a usar la predicción.
+- Si un error causa daño grave y no hay quien lo revise.
+> La mejor solución suele ser la más simple que cumple. Una buena regla de tres renglones le gana a un modelo que nadie entiende ni mantiene.
+== El proceso completo
+La guía más conocida se llama [[CRISP-DM]] y tiene seis fases. No es una línea recta: se regresa muchas veces.
+@pasos
+1. Entender el negocio | ¿Qué decisión va a cambiar? ¿Cuánto cuesta equivocarse? ¿Cómo sabremos que funcionó?
+2. Entender los datos | Qué hay, desde cuándo, quién lo registra y qué falta. Aquí mueren los proyectos imposibles, y es mejor pronto que tarde.
+3. Preparar los datos | Limpiar, unir tablas y crear [[características=>Característica]]. Suele llevarse la mayor parte del tiempo.
+4. Modelar | Probar desde lo más simple. Primero un [[Modelo base]], luego algo mejor.
+5. Evaluar | Medir con datos que el modelo no ha visto y con una medida que le importe al negocio.
+6. Desplegar | Ponerlo a trabajar, vigilarlo y volver a entrenarlo cuando el mundo cambie.
+### La pregunta más importante
+¿Qué información tendría yo **en el momento de predecir**? Si usas un dato que solo se conoce después, el modelo se verá perfecto en la prueba y fallará en la vida real. Se llama [[Fuga de datos]] y es el error más caro.
+### Traducir un problema
+| Lo que pide el negocio | Lo que hace falta definir |
+| «Queremos evitar que se vayan los clientes» | ¿Irse es no comprar en 30 o en 90 días? |
+| «Predigan la demanda» | ¿Por tienda, por día, con cuánta anticipación? |
+| «Detecten fraude» | ¿Cuántas falsas alarmas aguanta el equipo? |
+== Cómo aprende una máquina
+Un programa normal sigue reglas que alguien escribió. En [[Machine learning]] le das ejemplos con su respuesta y el programa busca las reglas.
+### Un caso mínimo
+Quieres predecir el precio de una casa por sus metros. Dibujas los puntos y trazas la recta que pasa más cerca de todos. Esa recta es un modelo. Entrenar es encontrar la mejor recta.
+```
+precio = 12,000 × metros + 300,000
+```
+Con más variables ya no se puede dibujar, pero la idea no cambia: ajustar números hasta que el error sea chico.
+### Tres formas de aprender
+@pasos
+Supervisado | Los ejemplos traen la respuesta. Es el más usado en empresas.
+No supervisado | No hay respuesta; el modelo busca grupos o estructura.
+Por refuerzo | Aprende con premios y castigos, como en juegos o robots.
+### Entrenar y examinar
+Estudiar con las respuestas del examen no prueba que sepas. Por eso los datos se separan:
+- **Entrenamiento:** con estos aprende.
+- **Validación:** con estos comparas opciones.
+- **Prueba:** se usa una sola vez, al final.
+### El equilibrio de siempre
+Un modelo demasiado simple no capta el patrón: [[Subajuste]]. Uno demasiado flexible memoriza hasta el ruido: [[Sobreajuste]]. Todo el oficio de modelar está en encontrar el punto medio.
+> Si tu modelo acierta 99 % a la primera, no festejes. Busca la fuga.
+== Los modelos que conviene conocer
+| Modelo | Idea | Fuerte en | Débil en |
+| Regresión lineal | Una recta o plano | Explicar | Relaciones curvas |
+| Regresión logística | Probabilidad de sí o no | Rápida y clara | Fronteras complejas |
+| Árbol de decisión | Preguntas de sí o no | Fácil de contar | Memoriza |
+| Bosque aleatorio | Muchos árboles votan | Bueno sin mucho ajuste | Menos explicable |
+| Impulso por gradiente | Árboles que corrigen a otros | Datos en tablas | Pide más cuidado |
+| K vecinos | Mira los casos parecidos | Sencillo | Lento con muchos datos |
+| K-medias | Grupos alrededor de centros | Segmentar | Hay que elegir cuántos |
+| Red neuronal | Capas que transforman | Imágenes, texto y audio | Pide muchos datos |
+### Una regla práctica
+Para datos en tablas, empieza con regresión y sigue con árboles en conjunto. Para imágenes, audio o texto, parte de una red ya entrenada. Entrenar una red desde cero rara vez es el primer paso.
+### Así se ve en código
+```
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+
+X_ent, X_pru, y_ent, y_pru = train_test_split(X, y, test_size=0.2, random_state=0)
+modelo = RandomForestClassifier(random_state=0).fit(X_ent, y_ent)
+print(modelo.score(X_pru, y_pru))
+```
+Entrenar son dos renglones. Lo difícil es todo lo que va antes y después.
+== Saber si un modelo es bueno
+### La trampa de la exactitud
+Si uno de cada mil cargos es fraude, un modelo que siempre dice «no es fraude» acierta 99.9 %. Y no sirve para nada.
+### Las medidas correctas
+| Medida | Pregunta que responde | Cuándo importa |
+| [[Precisión]] | De lo que marqué, ¿cuánto era cierto? | Una falsa alarma cuesta caro |
+| [[Exhaustividad]] | De lo que había, ¿cuánto encontré? | Dejar pasar uno es grave |
+| [[Puntuación F1]] | ¿Cómo voy en las dos? | Quieres equilibrio |
+| [[Curva ROC y AUC]] | ¿Separa bien las clases? | Comparar modelos |
+| [[Error absoluto medio]] | ¿Por cuánto me equivoco? | Predecir números |
+### Elegir según el costo
+En una prueba médica inicial prefieres no dejar pasar enfermos, aunque haya falsas alarmas. En un filtro de spam prefieres dejar pasar basura antes que perder un correo importante. No hay una medida mejor: hay consecuencias distintas.
+### Más allá del número
+- ¿Funciona igual de bien para todos los grupos de personas?
+- ¿Es mejor que la regla sencilla que ya usaban?
+- ¿Alguien entiende por qué decide así?
+- ¿Qué pasa cuando se equivoca?
+== Experimentos y causas
+Predecir y explicar son cosas distintas. Un modelo puede saber **quién** dejará de comprar sin saber **qué hacer** para evitarlo.
+### El experimento ideal
+Repartes al azar: la mitad ve la versión nueva y la mitad la actual. Como el azar equilibra todo lo demás, la diferencia se debe al cambio. Es la [[Prueba A/B]].
+@pasos
+Escribe qué esperas y qué medirás | Antes de ver los datos.
+Calcula cuántas personas necesitas | Con pocas, no verás el efecto aunque exista.
+Reparte al azar | Y revisa que los grupos se parezcan.
+Espera al final | Detenerte cuando te conviene infla los falsos positivos.
+Mira el tamaño del efecto | Que sea significativo no quiere decir que sea importante.
+### Cuando no puedes experimentar
+A veces sería caro, imposible o poco ético. Existen métodos de [[Inferencia causal]] que comparan antes y después, o grupos parecidos. Todos piden supuestos: hay que decirlos en voz alta.
+> «Los clientes que usan cupones compran más» no significa que regalar cupones aumente la compra. Quizá los buenos clientes son quienes buscan cupones.
+== Las herramientas
+| Tarea | Herramientas |
+| Programar | Python; R en investigación |
+| Datos en tablas | SQL, pandas, Polars |
+| Cálculo | NumPy, SciPy |
+| Gráficas | matplotlib, seaborn, Plotly |
+| Modelos clásicos | scikit-learn, XGBoost, LightGBM |
+| Redes neuronales | PyTorch, TensorFlow |
+| Modelos de lenguaje | Hugging Face y las API de cada proveedor |
+| Cuadernos | Jupyter, Google Colab, VS Code |
+| Orden | Git, entornos virtuales, MLflow |
+| Poner en producción | FastAPI, Docker, servicios de nube |
+### Lo mínimo para empezar
+Python, pandas, SQL, scikit-learn y una biblioteca de gráficas. Con eso resuelves la gran mayoría de los problemas de una empresa.
+### Las matemáticas que sí se usan
+- **Estadística:** todos los días.
+- **Probabilidad:** para razonar con incertidumbre.
+- **Álgebra lineal:** para entender qué hacen los modelos.
+- **Cálculo:** la idea de derivada y de gradiente.
+No hace falta demostrar teoremas. Hace falta entender qué pasa cuando algo sale mal.
+== Un proyecto completo
+Caso inventado: un gimnasio quiere saber qué socios están por cancelar.
+### 1. Definir
+Cancelar será «no renovar en los 30 días siguientes al vencimiento». Se predice el día 1 de cada mes. El equipo puede llamar a 200 personas al mes: ese es el límite real.
+### 2. Reunir
+Visitas, pagos, clases reservadas y edad de la membresía. Se descarta «motivo de cancelación», porque solo existe después de cancelar.
+### 3. Explorar
+Quienes cancelan bajan sus visitas unas seis semanas antes. Se crea la variable «visitas de este mes entre las del anterior».
+### 4. Modelo base
+Regla: llamar a quien no fue en dos semanas. De 200 llamadas, 58 eran personas que sí iban a cancelar.
+### 5. Mejorar
+Un modelo de árboles, validado con meses posteriores y no al azar, encuentra 91 de 200.
+### 6. Comprobar que ayuda
+Se llama a la mitad de los señalados, elegidos al azar, y a la otra mitad no. Solo así se sabe si la llamada retiene a alguien.
+### 7. Poner a trabajar
+Cada día 1 el equipo recibe la lista con la razón principal de cada persona. Se vigila que el modelo no empeore con el tiempo.
+> Fíjate en el paso 6. Encontrar a quien se va no es lo mismo que evitarlo. Muchos proyectos se detienen antes y nunca saben si sirvieron.
+== Un día de trabajo
+@dia
+9:00 | Revisas el experimento que corrió anoche. No mejoró, pero ya sabes por qué.
+10:00 | Reunión con el área de crédito para acordar qué cuenta como «mal pagador».
+11:00 | Preparas datos. Encuentras que un sistema cambió de formato en junio.
+13:00 | Comida y un artículo que te pasó un compañero.
+14:00 | Entrenas dos modelos y comparas dónde se equivoca cada uno.
+16:00 | Revisas el código de alguien más y te sugieren cambios al tuyo.
+17:00 | Escribes qué probaste hoy y qué sigue mañana.
+### Lo que nadie te cuenta
+La mayoría de las ideas no funcionan. Un buen científico de datos no es quien siempre acierta, sino quien descarta rápido lo que no sirve y lo deja escrito.
+### Especialidades
+- **Producto y experimentación:** pruebas y decisiones.
+- **Machine learning aplicado:** modelos que corren en producción.
+- **Lenguaje natural:** texto, voz y chatbots.
+- **Visión:** fotos y video.
+- **Pronósticos y optimización:** demanda, precios y rutas.
+- **Investigación:** métodos nuevos, con frecuencia con posgrado.
+== Errores, mitos y ética
+### Mitos
+| Mito | Realidad |
+| Todo es entrenar modelos | La mayor parte es entender y preparar datos |
+| Más datos siempre es mejor | Más datos malos solo dan errores con más seguridad |
+| El modelo es objetivo | Aprende los prejuicios que hay en los datos |
+| Hay que saberlo todo | Nadie lo sabe todo; se trabaja en equipo |
+| La IA lo hará sola | Alguien debe decidir qué vale la pena y responder por ello |
+### Errores comunes
+- Probar muchos modelos sin tener uno base.
+- Mirar los datos de prueba más de una vez.
+- Olvidar que el mundo cambia después de entrenar.
+- Entregar un cuaderno que solo corre en tu computadora.
+### La responsabilidad
+Un modelo puede negar un crédito, un empleo o una atención médica. Pregúntate siempre:
+- ¿A quién puede perjudicar y cómo lo sabríamos?
+- ¿Alguna variable delata algo que no deberíamos usar? Lee [[Variable sustituta]].
+- ¿Puede la persona saber por qué y reclamar?
+- ¿Quién responde si sale mal?
+== Trabajo, sueldos y crecimiento
+### El panorama
+La Oficina de Estadísticas Laborales de Estados Unidos proyecta que el empleo de científicos de datos crecerá alrededor de 35 % entre 2025 y 2035, mucho más que el promedio de los trabajos. El sueldo mediano que reporta para 2025 es de 120,230 dólares al año. Son cifras de aquel país, no de México, pero muestran hacia dónde va la demanda.
+### En México
+Las cifras públicas se contradicen, y mucho. En 2026:
+| Fuente | Sueldo mensual de científico de datos |
+| Indeed, 99 sueldos publicados | Promedio de $19,476 |
+| TripleTen | Alrededor de $50,000 al iniciar |
+| Hireline | Promedio de $138,350 |
+> ¿Por qué tanta diferencia? Muestras pequeñas, puestos muy distintos con el mismo nombre y sitios que se especializan en vacantes de tecnología. Es una lección de estadística: antes de creer un promedio, pregunta de quiénes y de cuántos.
+### El camino
+@pasos
+Junior | Tareas definidas, mucho aprendizaje y revisión cercana.
+Intermedio | Llevas un problema de principio a fin.
+Senior | Eliges qué problemas valen la pena y guías a otros.
+Líder técnico o de equipo | Uno profundiza en la técnica y el otro dirige personas.
+Entrar directo como científico de datos es difícil porque hay mucha competencia en los puestos iniciales. Es muy común llegar desde análisis de datos, ingeniería o investigación.
+== La ciencia de datos con IA generativa
+Los modelos de lenguaje cambiaron el oficio. Hoy muchas tareas de texto que antes pedían entrenar un modelo se resuelven con una buena instrucción.
+### Qué cambió
+- Escribir código rutinario es mucho más rápido.
+- Clasificar o resumir texto puede hacerse sin datos etiquetados.
+- Aparecieron trabajos nuevos, como [[Ingeniero de IA]].
+### Qué sigue igual
+- Los datos en tablas se predicen mejor, casi siempre, con modelos clásicos.
+- Hay que evaluar. «Se ve bien» no es una medida.
+- Definir el problema sigue siendo lo más difícil.
+### Cómo encajan las piezas
+Conviene aprender [[RAG]], [[Agente de IA]] y [[Evaluación de modelos de lenguaje]] después de tener buenas bases de estadística y machine learning. Sin ellas es fácil construir algo que parece funcionar y no saber cuándo falla.
+== Cómo empezar
+### Tu camino en Kueri
+En **Ruta**, elige «Científico de datos». SQL, Python y Estadística primero; luego Limpieza, Matemáticas y Visualización; después Machine learning, Deep learning e IA generativa, y cierra con Ética.
+### Proyectos para tu portafolio
+@pasos
+Uno de análisis | Demuestra que sabes hacer preguntas y explicar.
+Uno de predicción | Con un modelo base, validación correcta y los errores explicados.
+Uno que alguien pueda usar | Una página sencilla o una API. Vale más que diez cuadernos.
+Evita repetir los ejemplos que todos usan, como Titanic o las flores iris, salvo para practicar.
+### Preguntas típicas de entrevista
+- Explica el sobreajuste a alguien que no es técnico.
+- ¿Qué harías si solo 1 % de los casos son positivos?
+- ¿Cómo sabrías que un modelo dejó de funcionar?
+- ¿Qué es un valor p? ¿Y qué no es?
+- Tu modelo es excelente en la prueba y malo en producción. ¿Qué revisas?
+### Preguntas frecuentes
+**¿Necesito maestría o doctorado?** Para investigación suele ayudar mucho. Para puestos aplicados pesa más lo que puedes demostrar.
+**¿Python o R?** Python, por la cantidad de trabajo y herramientas. R es excelente en estadística e investigación.
+**¿Necesito una computadora potente?** No para empezar. Hay cuadernos gratuitos en la nube para lo pesado.
+**¿Soy malo en matemáticas, puedo?** Puedes. Se aprende con ejemplos y práctica, y aquí vamos paso a paso.

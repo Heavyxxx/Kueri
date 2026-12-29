@@ -14,7 +14,7 @@ with P() as p:
   ids=[z['id'] for z in json.load(open(R+'/contenido/indice.json'))['niveles']]
   assert all(k in ids for k in G['n']),ids[:6]
   g.goto(U);g.evaluate("g=>localStorage.setItem('kueri-avance',JSON.stringify(g))",G);g.goto('about:blank');g.goto(U);g.wait_for_timeout(5200)
-  E=lambda:g.evaluate("[document.getElementById('tel').dataset.p,[...document.querySelectorAll('.vista')].findIndex(v=>!v.hidden),...['lugar','camino','clase','aviso'].filter(i=>document.getElementById(i).classList.contains('ver')),history.state&&history.state.k].join(' ')")
+  E=lambda:g.evaluate("[document.getElementById('tel').dataset.p,[...document.querySelectorAll('.vista')].findIndex(v=>!v.hidden),...['lugar','camino','clase','libro','ter','aviso'].filter(i=>document.getElementById(i).classList.contains('ver')),history.state&&history.state.k].join(' ')")
   def f(): g.screenshot(path=f'/tmp/r{n[0]}.png');n[0]+=1
   def ve(q,x):
     global mal
@@ -46,10 +46,18 @@ with P() as p:
   toca('nav button',2);g.locator('.pt').nth(0).click();g.wait_for_timeout(900);f();at();at();ve('práctica y regreso doble','mundos 0 1')
   toca('nav button',1);toca('#tren button',1,1000);toca('#va');at();ve('ruta, mundo, camino y regreso','mundos 1 2')
   toca('#tren button',0,1000);toca('#sale');ve('cerrar con la X empareja','mundos 1 2')
+  for i in range(3):
+    toca('.segs button',i,500);f()
+  toca('.rc .abreg',0,900);ve('guía','mundos 1 libro 3');f();toca('.lee',0,600);ve('capítulo','mundos 1 libro 4');f()
+  toca('.te',0,500);ve('definición','mundos 1 libro ter 5');f();at();ve('cierra definición','mundos 1 libro 4');at();ve('al índice','mundos 1 libro 3')
+  for i in (3,4): toca('.ind button',i,500);f();g.evaluate("document.getElementById('bz').scrollTop=700");g.wait_for_timeout(200);f();at()
+  at();ve('de la guía a ruta','mundos 1 2')
+  toca('nav button',2);g.locator('[data-pr=glo]').click();g.wait_for_timeout(900);ve('glosario','mundos 2 libro 3');f()
+  g.fill('#bq','overfitting');g.wait_for_timeout(300);f();toca('.irm',0,1000);ve('del glosario al mundo','mundos 2 lugar 3');at();ve('y regreso','mundos 2 2')
   g.reload();g.wait_for_timeout(1500);ve('recarga','app 0 0')
   print('errores',er,'| fallas',mal)
   if len(sys.argv)>3:
-    h=int(296*A/W);C=(n[0]+1)//2;M=Image.new('RGB',(C*300,2*(h+8)),'#888')
+    h=int(296*A/W);C=(n[0]+2)//3;M=Image.new('RGB',(C*300,3*(h+8)),'#888')
     for k in range(n[0]): M.paste(Image.open(f'/tmp/r{k}.png').convert('RGB').resize((296,h)),(k%C*300,k//C*(h+8)))
     M.save(sys.argv[3])
 sys.exit(bool(mal or er))

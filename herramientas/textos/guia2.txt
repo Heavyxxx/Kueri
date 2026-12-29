@@ -1,0 +1,358 @@
+=== ingenieria|Ingeniería de datos|Los sistemas que hacen que los datos lleguen bien, a tiempo y siempre.|10
+== Qué es la ingeniería de datos
+La ingeniería de datos construye los sistemas que **reúnen, mueven, transforman y guardan** información para que otros puedan usarla. Si el analista y el científico de datos cocinan, el ingeniero hizo la cocina, el agua corriente y el camino por donde llegan los ingredientes.
+Es un trabajo que se nota cuando falla. Si el tablero de la mañana tiene los números correctos, nadie piensa en todo lo que pasó durante la noche.
+### El problema que resuelve
+Una empresa mediana tiene ventas en un sistema, pagos en otro, clientes en un tercero y hojas de cálculo por todos lados. Cada uno usa nombres y formatos distintos. Alguien debe juntar todo eso, todos los días, sin errores y sin que una persona lo haga a mano.
+### Las cuatro promesas
+@duo
+Que lleguen | Los datos se traen de su origen de forma automática.
+Que estén bien | Se revisan, se corrigen y se avisa si algo no cuadra.
+Que estén a tiempo | A la hora acordada, aunque el volumen crezca.
+Que estén seguros | Solo los ve quien debe verlos.
+> Un modelo brillante con datos equivocados da respuestas equivocadas. Por eso muchas empresas descubren que necesitan ingeniería de datos antes que ciencia de datos.
+### Qué no es
+- No es administrar servidores todo el día, aunque ayuda entenderlos.
+- No es solo mover archivos: incluye diseñar cómo se organizan y comprobar su calidad.
+- No es lo mismo que ser [[administrador de bases de datos=>Administrador de bases de datos]], que cuida una base ya existente.
+== De dónde viene
+@dia
+1970 | Edgar F. Codd publica el modelo relacional en IBM. En esa década nace SQL.
+1992 | Bill Inmon publica un libro que define el almacén de datos moderno.
+1996 | Ralph Kimball populariza el modelo dimensional: hechos y dimensiones.
+2004 | Google publica MapReduce, una forma de repartir cálculos entre miles de computadoras.
+2006 | Nace Hadoop, que lleva esa idea al código abierto.
+2010 | Spark se abre al público y procesa datos en memoria, mucho más rápido.
+2011 | LinkedIn libera Kafka para mover eventos en tiempo real.
+2012 | Amazon anuncia Redshift: un almacén de datos en la nube que se renta por hora.
+2015 | Airbnb libera Airflow y programar flujos en Python se vuelve común.
+2016 | Aparece dbt y las transformaciones en SQL empiezan a tratarse como código, con pruebas y versiones.
+2020 en adelante | Se extiende el lakehouse, que mezcla lago y almacén, y se habla de contratos de datos.
+### La gran tendencia
+Antes comprabas servidores para el día de más trabajo y pasaban el resto del año casi vacíos. Hoy se renta capacidad por minutos. El reto dejó de ser conseguir máquinas y pasó a ser ordenar, cuidar y no gastar de más.
+== El viaje de un dato
+Sigamos una compra desde que alguien toca «pagar» hasta el tablero de la directora.
+@pasos
+1. Nace | La aplicación guarda la compra en su base de datos, pensada para atender muchas operaciones pequeñas.
+2. Se recoge | Un proceso copia lo nuevo sin estorbar a la aplicación. Se llama [[ingesta=>Ingesta]].
+3. Se guarda crudo | Tal como llegó, sin tocarlo. Si algo sale mal, siempre se puede volver a empezar.
+4. Se limpia | Fechas iguales, sin repetidos, tipos correctos.
+5. Se modela | Se organiza en tablas de hechos y dimensiones fáciles de consultar.
+6. Se prueba | ¿Hay claves repetidas? ¿El total coincide con el banco?
+7. Se entrega | Al tablero, al modelo o a otro sistema.
+8. Se vigila | Si algo se retrasa o se ve raro, llega un aviso.
+### Las capas del medallón
+| Capa | Qué guarda | Quién la usa |
+| Bronce | Los datos crudos, como llegaron | Ingeniería |
+| Plata | Limpios, unidos y sin repetidos | Ingeniería y ciencia de datos |
+| Oro | Listos para el negocio, con definiciones claras | Todos |
+Los nombres cambian entre empresas. La idea no: nunca destruyas el original y separa cada nivel de limpieza.
+== Lotes o tiempo real
+@duo
+Por lotes | Se procesa un bloque cada hora o cada noche. Es más simple, barato y fácil de corregir.
+En flujo | Cada evento se procesa al llegar. Es necesario cuando una espera de minutos ya es tarde.
+### Cómo elegir
+| Situación | Conviene |
+| Reporte de ventas de ayer | Lotes |
+| Nómina o cierre contable | Lotes |
+| Detener un cargo fraudulento | Flujo |
+| Ubicación de un repartidor | Flujo |
+| Tablero que alguien ve cada mañana | Lotes |
+Cuando alguien pide tiempo real, pregunta qué haría distinto si el dato tuviera una hora de retraso. Muchas veces la respuesta es «nada», y se ahorra mucha complejidad.
+### ETL y ELT
+En **ETL** transformas antes de guardar. En **ELT** guardas primero y transformas adentro del almacén. La nube hizo barato guardar todo, y por eso ELT se volvió muy común.
+### La palabra que salva noches: idempotencia
+Un proceso idempotente se puede repetir y deja el mismo resultado. Si la carga de ayer falló a la mitad, la vuelves a correr sin duplicar ventas. Lee [[Idempotencia]].
+```
+DELETE FROM ventas_diarias WHERE fecha = '2026-12-28';
+INSERT INTO ventas_diarias
+SELECT fecha, tienda, SUM(total)
+FROM ventas
+WHERE fecha = '2026-12-28'
+GROUP BY fecha, tienda;
+```
+Primero borra el día y luego lo inserta. Correrlo tres veces da lo mismo que una. En la práctica, las dos órdenes van dentro de una [[Transacción]].
+== Dónde se guardan los datos
+| Lugar | Para qué | Ejemplos |
+| Base transaccional | Que funcione una aplicación | PostgreSQL, MySQL |
+| Almacén de datos | Analizar datos ordenados | BigQuery, Snowflake, Redshift |
+| Lago de datos | Guardar de todo a bajo costo | Archivos en S3 |
+| Lakehouse | Archivos baratos con tablas confiables | Delta Lake, Iceberg |
+| Base de documentos | Datos con forma variable | MongoDB |
+| Memoria rápida | Respuestas al instante | Redis |
+| Base vectorial | Buscar por significado | pgvector |
+### Por filas o por columnas
+Una caja registradora necesita leer **una venta completa**: conviene guardar por filas. Un análisis necesita **una columna de millones de ventas**: conviene guardar por columnas. Es la razón de que existan dos tipos de bases y de que [[Parquet]] sea tan popular.
+### Diseñar para que se entienda
+El [[Esquema de estrella]] pone los hechos al centro (cada venta) y alrededor las dimensiones (cliente, producto, tienda, fecha). Cualquier persona puede adivinar cómo consultarlo.
+```
+SELECT p.categoria, SUM(v.importe) AS ventas
+FROM hechos_venta v
+JOIN dim_producto p ON p.producto_id = v.producto_id
+JOIN dim_fecha f ON f.fecha_id = v.fecha_id
+WHERE f.anio = 2026
+GROUP BY p.categoria;
+```
+### La primera pregunta de diseño
+¿Qué representa **una fila**? Si no lo puedes decir en una frase, la tabla dará problemas. Lee [[Granularidad]].
+== Las herramientas
+Hay cientos y cambian cada año. Aprende los conceptos con una de cada tipo.
+| Tarea | Herramientas |
+| Lenguajes | SQL y Python; a veces Scala o Java |
+| Traer datos | Airbyte, Fivetran, programas propios |
+| Transformar | dbt, Spark, SQL |
+| Programar tareas | Airflow, Dagster, Prefect |
+| Eventos | Kafka, Pub/Sub, Kinesis |
+| Guardar | PostgreSQL, BigQuery, Snowflake, S3 |
+| Probar datos | dbt, Great Expectations |
+| Empaquetar | Docker, Kubernetes |
+| Crear infraestructura | Terraform |
+| Nube | AWS, Google Cloud, Azure |
+| En tu computadora | DuckDB, para aprender y para mucho más |
+### En qué orden aprender
+@pasos
+SQL a fondo | Uniones, agrupaciones y ventanas. Es la base de todo.
+Python | Leer archivos, llamar API, manejar errores.
+Terminal y Git | Es donde vas a vivir.
+Modelado de datos | Hechos, dimensiones y granularidad.
+Un orquestador | Que tus procesos corran solos y avisen si fallan.
+Una nube | Solo una. Las otras se parecen.
+Spark y flujo | Cuando de verdad tengas volumen.
+> Muchísimas empresas funcionan muy bien con PostgreSQL, Python y tareas programadas. No necesitas Spark para mil filas, ni para un millón.
+== Calidad: la mitad del oficio
+Un sistema que falla con un error visible es molesto. Uno que entrega números equivocados en silencio es peligroso.
+### Las seis dimensiones
+@duo
+Completos | No faltan días, tiendas ni columnas.
+Únicos | Cada cosa aparece una sola vez.
+Válidos | Cumplen el formato y los límites.
+Consistentes | Dicen lo mismo en todos los sistemas.
+Exactos | Coinciden con la realidad.
+Oportunos | Llegan cuando se necesitan.
+### Pruebas que siempre valen la pena
+- La clave primaria no se repite ni está vacía.
+- Todas las ventas tienen un cliente que existe.
+- El número de filas de hoy se parece al de un día normal.
+- El total coincide con otra fuente.
+- La fecha más reciente es la de ayer.
+```
+SELECT venta_id, COUNT(*)
+FROM ventas
+GROUP BY venta_id
+HAVING COUNT(*) > 1;
+```
+Si esta consulta devuelve algo, hay ventas repetidas y el proceso debe detenerse.
+### Cuando algo falla
+@pasos
+Avisa | Antes de que lo descubra la directora.
+Detén el daño | Que los datos malos no sigan avanzando.
+Corrige | Gracias a los datos crudos, puedes volver a procesar.
+Aprende | Escribe qué pasó y agrega la prueba que lo habría detectado.
+Se busca la causa en el sistema, no un culpable.
+== Seguridad, permisos y costos
+### Cuidar los datos de las personas
+- Guarda solo lo necesario y por el tiempo necesario.
+- Da a cada quien el permiso mínimo. Lee [[Privilegio mínimo]].
+- Cifra la información al guardarla y al moverla.
+- Nunca escribas contraseñas en el código ni las subas a GitHub.
+- Sepárala: pocas personas necesitan ver nombres y teléfonos.
+### Gobierno sin burocracia
+Que cada tabla tenga descripción y responsable. Que se sepa de dónde viene cada número. Que haya una sola definición de «cliente activo».
+### La cuenta de la nube
+La nube cobra por usar, y es fácil gastar sin darte cuenta.
+| Hábito | Efecto |
+| Particionar por fecha | Se lee un día y no diez años |
+| Pedir solo las columnas necesarias | Menos lectura, menos costo |
+| Apagar lo que no se usa | Una máquina olvidada cobra todo el mes |
+| Poner alertas de gasto | Te enteras el día 3 y no al recibir la factura |
+| Mover lo viejo a almacenamiento frío | Mucho más barato |
+== Un proyecto completo
+Caso inventado: una cadena de 40 farmacias quiere ver ventas e inventario cada mañana a las 7.
+### 1. Preguntar
+¿Quién lo verá, qué decidirá y qué pasa si llega a las 9? Resulta que a las 7:30 se piden productos al proveedor. La hora importa de verdad.
+### 2. Conocer las fuentes
+Cada farmacia tiene una base local. Tres tiendas pierden internet seguido. Los precios están en una hoja de cálculo.
+### 3. Diseñar
+@pasos
+Ingesta a las 2 a. m. | Se copian solo las ventas nuevas. Si una tienda no responde, se reintenta cada 20 minutos.
+Capa cruda | Archivos por tienda y fecha, sin tocar.
+Limpieza | Mismos nombres de producto, sin repetidos.
+Modelo | Una tabla de hechos con una fila por producto vendido, y dimensiones de tienda, producto y fecha.
+Pruebas | Claves únicas y total por tienda contra el corte de caja.
+Entrega a las 6 a. m. | Una hora de margen.
+### 4. Prever las fallas
+Si una tienda no llega, el tablero dice claramente «falta la sucursal 12» en lugar de mostrar un total menor sin explicación.
+### 5. Medir el resultado
+Durante un mes se cuenta cuántos días estuvo listo a tiempo y cuántas correcciones hicieron falta.
+> El detalle que distingue a un buen ingeniero está en el paso 4. Todo falla alguna vez. Lo que se diseña es **cómo** falla.
+== Un día de trabajo
+@dia
+9:00 | Revisas los procesos de la noche. Uno falló: el proveedor agregó una columna sin avisar.
+9:45 | Lo corriges, vuelves a correr y agregas una prueba para la próxima.
+10:30 | Reunión con analistas: necesitan devoluciones por motivo. Acuerdan qué es una devolución.
+11:30 | Diseñas la tabla nueva y pides opinión a un compañero.
+14:00 | Escribes la transformación y sus pruebas.
+16:00 | Revisas por qué una consulta tarda 20 minutos. Faltaba filtrar por fecha; ahora tarda 15 segundos.
+17:00 | Documentas y subes tus cambios para revisión.
+### Las guardias
+En algunos equipos hay turnos para atender fallas fuera de horario. Pregúntalo en la entrevista: cada cuánto, qué tan seguido suena y cómo se compensa.
+### Habilidades que no salen en la lista
+- Pensar en lo que puede fallar.
+- Escribir claro: tu documentación la leerán personas con prisa.
+- Decir que no a lo complicado cuando lo sencillo alcanza.
+- Entender para qué quieren los datos.
+== Roles cercanos
+| Rol | Se concentra en |
+| Ingeniero de datos | Mover, guardar y cuidar datos |
+| [[Ingeniero de analítica]] | Modelar tablas claras para el negocio |
+| [[Arquitecto de datos]] | El diseño general de toda la empresa |
+| [[Administrador de bases de datos]] | Que las bases sean rápidas y seguras |
+| Ingeniero de plataforma | Las herramientas que usan los demás ingenieros |
+| [[Ingeniero de machine learning]] | Llevar modelos a producción |
+### Especialidades
+- **Tiempo real:** eventos y baja latencia.
+- **Plataforma y nube:** infraestructura y costos.
+- **Calidad y gobierno:** pruebas, catálogo y permisos.
+- **Datos para IA:** documentos, embeddings y búsqueda.
+### Errores comunes
+- Elegir la herramienta de moda antes de entender el problema.
+- No guardar los datos crudos.
+- Procesos que solo funcionan si nadie los toca.
+- Construir durante meses sin preguntar a quien los usará.
+- No escribir nada porque «el código se explica solo».
+== Trabajo, sueldos y crecimiento
+### Por qué hay demanda
+Todo proyecto de análisis, machine learning o IA depende de que los datos existan y sean confiables. Es menos visible que entrenar modelos, y por eso hay menos gente que empieza por aquí.
+### Sueldos en México
+Son pocas las fuentes abiertas y conviene tomarlas con reserva. TripleTen, que vende cursos, publica en 2026 un rango de **$50,000 a $110,000 al mes**, por encima del que da para análisis de datos, de $35,000 a $90,000. Que ingeniería pague un poco más que análisis es una idea que se repite en varios sitios; la cifra exacta depende mucho del inglés, la nube y la experiencia.
+> Compáralo con vacantes reales que publiquen sueldo en tu ciudad, y revisa si es bruto o neto.
+### El camino
+@pasos
+Junior | Mantienes procesos que ya existen y haces cambios pequeños.
+Intermedio | Diseñas y construyes flujos completos.
+Senior | Decides la arquitectura y ayudas a otros a no complicarse.
+Staff, arquitecto o líder | Guías la dirección técnica o al equipo.
+Muchas personas llegan desde desarrollo de software, análisis de datos o administración de bases.
+== Ingeniería de datos e IA
+La IA generativa le dio más importancia a este oficio, no menos.
+### Lo nuevo que hay que mover
+- Documentos, audios e imágenes, no solo tablas.
+- Texto dividido en fragmentos y convertido en [[embeddings=>Embedding]].
+- Registros de lo que preguntan las personas y lo que contesta el modelo.
+### Lo que ayuda
+Los asistentes escriben transformaciones, pruebas y documentación con rapidez. Revisa siempre las uniones, los filtros de fecha y qué pasa si el proceso corre dos veces: ahí se esconden los errores.
+### Lo que no cambia
+Si los datos están desordenados, un asistente de IA dará respuestas desordenadas con mucha seguridad. Ordenar sigue siendo trabajo de ingeniería.
+== Cómo empezar
+### Tu camino en Kueri
+En **Ruta**, elige «Ingeniero de datos»: SQL, Python, Git y terminal, Limpieza, Ingeniería, Nube y Ética.
+### Un proyecto que enseña casi todo
+@pasos
+Elige una fuente que cambie | El clima, el tipo de cambio o el transporte de tu ciudad.
+Tráela cada día | Un programa en Python que se ejecute solo.
+Guarda lo crudo | Un archivo por fecha.
+Transforma y prueba | Con SQL sobre DuckDB o PostgreSQL.
+Muéstralo | Una gráfica sencilla que se actualice.
+Rómpelo | Quítale internet o cambia una columna y mejora cómo reacciona.
+Documenta con un dibujo de las piezas y las decisiones que tomaste. Eso es lo que más se platica en una entrevista.
+### Preguntas típicas de entrevista
+- ¿Qué diferencia hay entre OLTP y OLAP?
+- ¿Cómo evitas duplicados si un proceso se repite?
+- Diseña las tablas de una app de transporte.
+- Una consulta tarda demasiado. ¿Qué revisas primero?
+- ¿Cuándo usarías flujo en lugar de lotes?
+- Cuéntame de una falla y qué cambiaste después.
+### Preguntas frecuentes
+**¿Necesito saber programar bien?** Sí, más que en análisis. Código ordenado, con pruebas y manejo de errores.
+**¿Y matemáticas?** Menos que en ciencia de datos. Más lógica y diseño que fórmulas.
+**¿Qué nube aprendo?** La que más pidan en las vacantes que te interesan. Los conceptos se trasladan.
+**¿Puedo empezar aquí sin ser analista antes?** Puedes, en especial si ya programas. Si no, SQL y algo de análisis te darán contexto.
+=== compara|Las tres, cara a cara|Qué comparten, en qué se distinguen y cuál va más contigo.|7
+== La diferencia en una historia
+Una app de comida a domicilio quiere que los pedidos lleguen antes. Así entra cada quien:
+@pasos
+Ingeniería de datos | Hace que cada pedido, ubicación y tiempo llegue completo y ordenado a un solo lugar.
+Análisis de datos | Descubre que los retrasos se concentran los viernes en tres zonas, y que la espera ocurre en el restaurante y no en el camino.
+Ciencia de datos | Crea un modelo que estima cuánto tardará cada restaurante, para mandar al repartidor en el momento justo.
+Los tres trabajan sobre los mismos datos. Uno los hace **posibles**, otro los hace **claros** y otro los hace **predictivos**.
+### Dependen entre sí
+Sin ingeniería, los otros dos pasan el día arreglando archivos. Sin análisis, nadie sabe qué problema vale la pena. Sin ciencia de datos, hay decisiones que no se pueden automatizar.
+== Comparación completa
+| | Análisis | Ciencia | Ingeniería |
+| Pregunta | ¿Qué pasó y por qué? | ¿Qué pasará? ¿Qué efecto tiene? | ¿Cómo llega el dato, siempre bien? |
+| Entrega | Respuestas y tableros | Modelos y experimentos | Sistemas y tablas confiables |
+| Herramienta central | SQL y tableros | Python y estadística | SQL, Python y nube |
+| Matemáticas | Básicas | Altas | Medias a bajas |
+| Programación | Media | Alta | Muy alta |
+| Trato con el negocio | Muy alto | Medio a alto | Medio |
+| Resultado visible | En días | En semanas o meses | En semanas; luego trabaja solo |
+| Frustración típica | Preguntas mal definidas | Modelos que no mejoran | Fallas a deshoras |
+| Satisfacción típica | «Cambiaron la decisión» | «Funcionó con datos nuevos» | «Lleva meses sin fallar» |
+### Cuánto se usa cada cosa
+Es una guía aproximada para orientarte, no una medición.
+@barras Análisis
+SQL y hojas de cálculo | 85
+Comunicación | 85
+Estadística | 50
+Programación | 40
+Infraestructura | 10
+@barras Ciencia
+SQL y hojas de cálculo | 60
+Comunicación | 65
+Estadística | 90
+Programación | 75
+Infraestructura | 30
+@barras Ingeniería
+SQL y hojas de cálculo | 85
+Comunicación | 50
+Estadística | 20
+Programación | 90
+Infraestructura | 85
+== ¿Cuál va más contigo?
+No hay una mejor. Fíjate en qué te hace perder la noción del tiempo.
+@duo
+Análisis | Te gusta resolver misterios, hablar con la gente y explicar algo hasta que se entiende.
+Ciencia | Te gustan las matemáticas, probar ideas y no te molesta que nueve de diez fallen.
+Ingeniería | Te gusta construir, ordenar y que las cosas funcionen solas y sin sorpresas.
+### Preguntas para decidir
+- Si te dan una tabla, ¿quieres contar qué dice, predecir qué sigue o hacer que se actualice sola?
+- ¿Prefieres una presentación, un experimento o un sistema?
+- ¿Te cansa más una junta larga o un error difícil de encontrar?
+- ¿Cuánto te gustan las matemáticas de verdad?
+### Si todavía no sabes
+Empieza por análisis. SQL, estadística y visualización sirven en los tres caminos, y desde ahí es natural moverte. En Kueri, SQL aparece primero en las tres rutas justo por eso.
+> Elegir hoy no te encierra. Mucha gente cambia de un área a otra cuando descubre qué disfruta.
+== Lo que comparten las tres
+### Las mismas bases
+- **SQL.** Si aprendes una sola cosa, que sea esta.
+- **Limpieza de datos.** A todos les toca.
+- **Git.** Para trabajar en equipo sin perder nada.
+- **Ética.** Detrás de cada fila puede haber una persona.
+- **Comunicación.** Escribir y explicar claro.
+### La misma actitud
+@duo
+Curiosidad | Preguntar «¿y por qué?» una vez más.
+Duda sana | Desconfiar primero de tu propio resultado.
+Paciencia | La mayor parte del tiempo algo no funciona, y está bien.
+Orden | Tu yo de dentro de seis meses te lo va a agradecer.
+### Cómo se organizan los equipos
+En una empresa pequeña, una sola persona hace las tres cosas. Conforme crece, se separan los papeles. Empezar en un lugar chico te deja probar de todo; en uno grande aprendes a fondo una parte y ves cómo trabajan los expertos.
+== Un plan para aprender
+Sirve para cualquiera de las tres rutas. Avanza a tu ritmo.
+@pasos
+Primera etapa: las bases | SQL básico e intermedio, hojas de cálculo y estadística básica. Al terminar ya puedes responder preguntas reales.
+Segunda etapa: herramientas | Python, limpieza, visualización y Git. Haz tu primer proyecto completo.
+Tercera etapa: tu ruta | Negocio si vas a análisis; matemáticas y machine learning si vas a ciencia; ingeniería y nube si vas a ingeniería.
+Cuarta etapa: demostrarlo | Dos o tres proyectos bien explicados, tu perfil en línea y práctica de entrevistas.
+### Hábitos que funcionan
+- Poco y diario le gana a mucho un domingo.
+- Recordar sin mirar enseña más que volver a leer. Por eso existe el **Repaso**.
+- Explícaselo a alguien. Si te atoras, ahí está lo que falta aprender.
+- Termina proyectos chicos antes de soñar con uno enorme.
+- Usa la IA para entender, no para saltarte el intento.
+### Señales de que ya puedes buscar trabajo
+- Resuelves una pregunta nueva sin seguir un tutorial.
+- Puedes explicar por qué tomaste cada decisión.
+- Tienes proyectos que enseñarías con gusto.
+- Cumples buena parte de lo que pide una vacante. Casi nadie cumple todo.
+> No esperes a sentirte listo. Esa sensación casi nunca llega sola: aparece después de intentarlo varias veces.

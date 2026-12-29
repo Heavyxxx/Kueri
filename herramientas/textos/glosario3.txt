@@ -1,0 +1,161 @@
+# 12
+Deep learning|aprendizaje profundo|Machine learning con redes neuronales de muchas capas.|
+Red neuronal|neural network|Modelo de capas de neuronas que transforman números hasta llegar a una respuesta.|
+Neurona artificial|neuron, perceptrón|Suma sus entradas multiplicadas por pesos, agrega un sesgo y aplica una función.|
+Pesos y sesgos|weights, biases|Números que la red ajusta al aprender.|
+Capa oculta|hidden layer|Capa entre la entrada y la salida.|
+Función de activación|activation function|Le da a la red la capacidad de aprender curvas y no solo rectas.|
+ReLU||Activación que deja pasar los positivos y convierte en cero los negativos.|
+Sigmoide|sigmoid|Convierte cualquier número en uno entre 0 y 1.|
+Softmax||Convierte varios números en probabilidades que suman 1.|
+Función de pérdida|loss function|Mide qué tan mal está prediciendo el modelo.|
+Entropía cruzada|cross-entropy|Pérdida usual en clasificación; castiga mucho estar seguro y equivocado.|
+Descenso de gradiente|gradient descent|Ajustar los pesos poco a poco en la dirección que baja la pérdida.|
+Descenso estocástico|SGD|Descenso de gradiente que usa pocos ejemplos en cada paso.|
+Adam||Optimizador que adapta el tamaño del paso para cada peso.|
+Tasa de aprendizaje|learning rate|Tamaño del paso al ajustar los pesos. Muy grande no converge; muy chica tarda demasiado.|
+Retropropagación|backpropagation|Calcula cuánto contribuyó cada peso al error, de la salida hacia la entrada.|
+Época|epoch|Una vuelta completa a todos los datos de entrenamiento.|
+Lote|batch, mini-batch|Grupo de ejemplos que se procesa antes de ajustar los pesos.|
+Dropout||Apagar neuronas al azar durante el entrenamiento para evitar el sobreajuste.|
+Normalización por lotes|batch normalization|Estabiliza los valores entre capas y suele acelerar el entrenamiento.|
+Detención temprana|early stopping|Parar cuando el modelo deja de mejorar en validación.|
+Gradiente que se desvanece|vanishing gradient|El ajuste se vuelve casi cero en las primeras capas y la red deja de aprender.|
+Conexión residual|residual connection|Atajo que suma la entrada de una capa a su salida. Permite redes muy profundas.|
+Red convolucional|CNN|Red que busca patrones pequeños en toda la imagen.|
+Convolución|convolution, filtro|Pasar una ventanita de pesos por la imagen para detectar bordes o texturas.|
+Submuestreo|pooling|Reducir el tamaño conservando lo más importante.|
+Aumento de datos|data augmentation|Crear variantes de los ejemplos para que la red aprenda más.|Girar o recortar fotos.
+Aprendizaje por transferencia|transfer learning|Partir de un modelo ya entrenado y adaptarlo a tu tarea.|
+Red recurrente|RNN, LSTM|Red con memoria para secuencias. La LSTM recuerda por más tiempo.|
+Autocodificador|autoencoder|Red que comprime y reconstruye. Sirve para detectar anomalías o reducir dimensiones.|
+Red generativa adversaria|GAN|Dos redes compiten: una crea imágenes y otra intenta descubrir que son falsas.|
+Visión por computadora|computer vision|Que las máquinas interpreten imágenes y video.|
+Detección de objetos|object detection|Decir qué hay en una imagen y en qué lugar.|
+Segmentación de imágenes|image segmentation|Clasificar cada pixel.|Separar un tumor del tejido sano.
+PyTorch||Biblioteca de Python muy usada para crear y entrenar redes.|
+TensorFlow y Keras||Biblioteca de Google para redes neuronales y su interfaz sencilla.|
+GPU||Procesador que hace miles de cálculos a la vez; acelera el entrenamiento.|
+Diferenciación automática|autograd|La biblioteca calcula las derivadas por ti.|
+Inicialización de pesos|weight initialization|Valores con los que empiezan los pesos; elegirlos mal frena el aprendizaje.|
+Punto de control|checkpoint|Copia guardada del modelo durante el entrenamiento.|
+Inferencia de un modelo|inference|Usar un modelo ya entrenado para predecir.|
+Cuantización|quantization|Guardar los pesos con menos precisión para que el modelo ocupe menos y responda más rápido.|
+Destilación|distillation|Entrenar un modelo chico para que imite a uno grande.|
+# 13
+Inteligencia artificial|IA, AI|Sistemas que hacen tareas que asociamos con la inteligencia, como reconocer, decidir o redactar.|
+IA generativa|generative AI|Modelos que crean texto, imágenes, audio o código.|
+Modelo de lenguaje grande|LLM|Red entrenada con enormes cantidades de texto que genera lenguaje eligiendo un token tras otro.|
+Modelo fundacional|foundation model|Modelo grande y general que se adapta a muchas tareas.|
+Token||Pedazo de texto que procesa un modelo: una palabra, parte de ella o un signo.|
+Tokenización|tokenization|Partir un texto en tokens.|
+Embedding|vector de significado|Lista de números que representa el significado de un texto o imagen. Cosas parecidas quedan cerca.|
+Transformer||Arquitectura basada en atención que usan los modelos de lenguaje actuales.|
+Atención|attention|Mecanismo que decide a qué partes del texto hacerle más caso para entender cada token.|
+Ventana de contexto|context window|Cuánto texto puede tomar en cuenta el modelo a la vez.|
+Prompt|instrucción|Lo que le escribes al modelo para pedirle algo.|
+Ingeniería de prompts|prompt engineering|Escribir instrucciones claras, con contexto, ejemplos y formato esperado.|
+Con ejemplos y sin ejemplos|few-shot, zero-shot|Pedir una tarea dando algunos ejemplos o sin dar ninguno.|
+Cadena de razonamiento|chain of thought|Pedir o dejar que el modelo resuelva por pasos antes de responder.|
+Instrucción de sistema|system prompt|Reglas iniciales que definen cómo debe comportarse el asistente.|
+Temperatura|temperature|Controla qué tan variada es la respuesta. Baja es más predecible; alta, más creativa.|
+Alucinación|hallucination|Cuando el modelo inventa algo falso y lo dice con seguridad.|
+RAG|generación aumentada por recuperación|Buscar documentos relevantes y dárselos al modelo para que responda con ellos.|
+Fragmentación de documentos|chunking|Dividir documentos largos en partes que se puedan buscar.|
+Base de datos vectorial|vector database|Guarda embeddings y encuentra los más parecidos.|
+Búsqueda semántica|semantic search|Buscar por significado y no por palabras exactas.|
+Reordenamiento|reranking|Volver a ordenar los resultados de una búsqueda con un modelo más preciso.|
+Ajuste fino|fine-tuning|Seguir entrenando un modelo con ejemplos propios para especializarlo.|
+LoRA||Forma barata de ajuste fino que solo entrena unas matrices pequeñas añadidas.|
+Preentrenamiento|pretraining|Primera etapa, donde el modelo aprende de enormes cantidades de datos generales.|
+RLHF|refuerzo con retroalimentación humana|Ajustar el modelo con preferencias de personas para que sea más útil y seguro.|
+Agente de IA|AI agent|Modelo que usa herramientas y da varios pasos para cumplir un objetivo.|
+Llamada a herramientas|tool use, function calling|El modelo pide que un programa ejecute una función y usa la respuesta.|
+MCP|Model Context Protocol|Estándar abierto para conectar modelos con datos y herramientas.|
+Multimodal||Modelo que trabaja con texto, imagen, audio o video a la vez.|
+Modelo de difusión|diffusion model|Crea imágenes empezando con ruido y limpiándolo paso a paso.|
+Inyección de instrucciones|prompt injection|Ataque que esconde órdenes en un texto para que el modelo las obedezca.|
+Barreras de seguridad|guardrails|Revisiones que limitan lo que entra y sale de un modelo.|
+Evaluación de modelos de lenguaje|evals|Pruebas con casos conocidos para medir si las respuestas son buenas.|
+Modelo como juez|LLM-as-a-judge|Usar un modelo para calificar las respuestas de otro. Hay que compararlo con el criterio de personas.|
+Pesos abiertos|open weights|Modelo cuyos pesos se pueden descargar y correr por tu cuenta.|
+Procesamiento de lenguaje natural|NLP, PLN|Área que trabaja con texto y habla.|
+Análisis de sentimiento|sentiment analysis|Detectar si un texto es positivo, negativo o neutro.|
+Bolsa de palabras y TF-IDF|bag of words|Representar textos por las palabras que contienen, dando más peso a las distintivas.|
+Reconocimiento de entidades|NER|Encontrar nombres de personas, lugares, fechas y empresas en un texto.|
+Humano en el circuito|human in the loop|Una persona revisa o aprueba antes de que algo importante ocurra.|
+Vibe coding|programar conversando|Crear software describiendo lo que quieres a una IA. Aun así hay que revisar y probar lo que entrega.|
+# 14
+Ética de datos|data ethics|Preguntarse no solo si se puede hacer algo con los datos, sino si se debe.|
+Dato personal|personal data|Información que identifica o puede identificar a una persona.|Nombre, CURP, correo o ubicación.
+Dato personal sensible|sensitive data|El que puede causar discriminación o daño grave.|Salud, religión u orientación sexual.
+Consentimiento informado|informed consent|Aceptar sabiendo claramente para qué se usarán tus datos.|
+Aviso de privacidad|privacy notice|Documento que explica qué datos se piden, para qué y qué derechos tienes.|
+Derechos ARCO|ARCO|En México, derecho de acceso, rectificación, cancelación y oposición sobre tus datos personales.|
+RGPD|GDPR|Reglamento de la Unión Europea que protege los datos personales.|
+Minimización de datos|data minimization|Pedir y guardar solo lo indispensable.|
+Limitación de la finalidad|purpose limitation|Usar los datos solo para lo que se dijo.|
+Anonimización|anonymization|Quitar toda posibilidad razonable de identificar a alguien.|
+Seudonimización|pseudonymization|Cambiar la identidad por una clave que alguien todavía puede revertir.|
+Reidentificación|re-identification|Descubrir quién es alguien cruzando datos que parecían anónimos.|Código postal, fecha de nacimiento y sexo.
+K-anonimato|k-anonymity|Cada persona se confunde con al menos otras k−1 con los mismos rasgos.|
+Privacidad diferencial|differential privacy|Agregar ruido medido para que no se note si una persona está o no en los datos.|
+Aprendizaje federado|federated learning|Entrenar un modelo sin sacar los datos de cada dispositivo.|
+Cifrado|encryption|Convertir datos en algo ilegible sin la clave.|
+Hash||Huella de longitud fija de un dato, que no se puede revertir de forma directa.|
+Control de acceso|access control|Definir quién puede ver o cambiar cada dato.|
+Brecha de seguridad|data breach|Acceso o filtración de datos sin permiso.|
+Sesgo algorítmico|algorithmic bias|Un sistema perjudica de forma sistemática a ciertos grupos.|
+Sesgo histórico|historical bias|Los datos reflejan injusticias del pasado y el modelo las repite.|
+Sesgo de medición|measurement bias|Lo que se mide no representa bien lo que importa.|Usar arrestos como si fueran delitos.
+Variable sustituta|proxy variable|Variable que delata a otra que quitaste.|El código postal puede revelar el nivel económico.
+Equidad algorítmica|fairness|Que los resultados sean justos entre grupos. Hay varias definiciones y no siempre se cumplen juntas.|
+Paridad demográfica|demographic parity|Todos los grupos reciben el resultado positivo en la misma proporción.|
+Igualdad de oportunidades|equal opportunity|Entre quienes sí lo merecen, todos los grupos tienen la misma probabilidad de ser elegidos.|
+Impacto dispar|disparate impact|Una regla que parece neutral afecta mucho más a un grupo.|
+Explicabilidad|explainability, XAI|Poder decir por qué un sistema decidió algo.|
+Caja negra|black box|Sistema cuyo funcionamiento interno no se entiende.|
+Transparencia|transparency|Informar que se usa un sistema automático y cómo influye.|
+Rendición de cuentas|accountability|Que siempre haya una persona responsable de la decisión.|
+Tarjeta de modelo|model card|Ficha que explica para qué sirve un modelo, con qué se entrenó y dónde falla.|
+Ficha del conjunto de datos|datasheet|Documento sobre el origen, contenido y límites de unos datos.|
+Auditoría de algoritmos|algorithm audit|Revisión para detectar errores, sesgos o daños.|
+Gobierno de datos|data governance|Reglas, responsables y procesos para manejar bien los datos de una organización.|
+Custodio de datos|data steward|Persona que cuida la calidad y el uso correcto de ciertos datos.|
+Retención de datos|data retention|Cuánto tiempo se guardan los datos antes de borrarlos.|
+Datos sintéticos|synthetic data|Datos creados por un modelo que imitan a los reales. Ayudan a la privacidad, pero no la garantizan.|
+Datos abiertos|open data|Datos publicados para que cualquiera los use.|Los del INEGI.
+Ultrafalso|deepfake|Imagen, audio o video creado con IA que hace parecer que alguien dijo o hizo algo.|
+Patrón oscuro|dark pattern|Diseño que te empuja a aceptar algo que no querías.|Esconder el botón de rechazar.
+Huella de carbono de la IA|carbon footprint|Emisiones por la energía que se usa al entrenar y usar modelos.|
+# 15
+Ciencia de datos|data science|Disciplina que combina estadística, programación y conocimiento de un tema para aprender de los datos y predecir.|
+Análisis de datos|data analysis|Examinar datos para responder preguntas y apoyar decisiones.|
+Analista de datos|data analyst|Responde preguntas de una organización con datos y las comunica con claridad.|
+Científico de datos|data scientist|Diseña experimentos y modelos para predecir, explicar y optimizar.|
+Ingeniero de datos|data engineer|Construye y mantiene los sistemas que entregan datos confiables.|
+Ingeniero de analítica|analytics engineer|Está entre el analista y el ingeniero: transforma datos crudos en tablas claras y probadas.|
+Ingeniero de machine learning|ML engineer|Lleva modelos a producción y cuida que funcionen a escala.|
+Ingeniero de IA|AI engineer|Construye productos sobre modelos ya existentes, como los de lenguaje.|
+Analista de BI|BI analyst|Se especializa en tableros e indicadores.|
+Arquitecto de datos|data architect|Diseña cómo se guardan y conectan los datos de toda la organización.|
+Administrador de bases de datos|DBA|Cuida el rendimiento, los respaldos y la seguridad de las bases.|
+CRISP-DM||Guía de seis fases para proyectos de datos: negocio, comprensión, preparación, modelado, evaluación y despliegue.|
+Conocimiento del dominio|domain knowledge|Entender el tema del que vienen los datos.|Saber de medicina para analizar hospitales.
+Producto de datos|data product|Algo que la gente usa y funciona gracias a los datos.|Un recomendador o un tablero.
+Prueba de concepto|PoC|Versión pequeña para saber si una idea es viable.|
+Producto mínimo viable|MVP|Lo más sencillo que ya resuelve algo a un usuario real.|
+Producción|production|Donde el sistema trabaja para usuarios de verdad.|
+Despliegue|deployment|Poner algo en producción.|
+Deuda técnica|technical debt|Costo futuro de haber elegido la solución rápida.|
+Documentación|documentation|Explicación escrita para que otros, y tú en el futuro, entiendan el trabajo.|
+Conjunto de datos|dataset|Colección de datos sobre un tema, lista para analizarse.|
+Observación|observation, caso|Cada unidad que se mide; normalmente, una fila.|
+Algoritmo|algorithm|Serie de pasos definidos para resolver un problema.|
+Automatización|automation|Que una tarea se haga sola, siempre igual.|
+Portafolio|portfolio|Colección de proyectos que demuestra lo que sabes hacer.|
+Kaggle||Sitio con competencias, datos y cuadernos para practicar.|
+Diccionario de datos|data dictionary|Lista de columnas con su significado, tipo y valores posibles.|
+Código abierto|open source|Programa cuyo código cualquiera puede ver, usar y mejorar según su licencia.|
+Método ágil|agile, scrum|Trabajar en ciclos cortos, mostrando avances y ajustando.|
+Caso de uso|use case|Situación concreta donde algo sirve.|

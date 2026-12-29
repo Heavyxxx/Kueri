@@ -1,0 +1,272 @@
+# 0
+Base de datos|database|Colección organizada de datos que se guarda, consulta y actualiza con un programa especializado.|La base de una tienda guarda clientes, productos y ventas.
+Base de datos relacional|relational database|Guarda la información en tablas conectadas entre sí por columnas en común.|PostgreSQL, MySQL y SQL Server son relacionales.
+SQL|Structured Query Language|Lenguaje para pedir, combinar y modificar datos en bases relacionales.|`SELECT nombre FROM clientes;`
+SGBD|DBMS|Sistema gestor de bases de datos: el programa que guarda los datos, atiende las consultas y cuida que nadie los arruine.|PostgreSQL es un SGBD libre.
+Tabla|table|Conjunto de filas y columnas sobre un mismo tema.|La tabla ventas tiene una fila por cada venta.
+Fila|row, registro|Un caso completo dentro de una tabla: un cliente, una venta, un día.|
+Columna|column, campo|Una característica que se guarda de cada fila, siempre con el mismo tipo de dato.|precio, fecha y ciudad son columnas.
+Consulta|query|Instrucción que le pide algo a la base de datos.|`SELECT * FROM ventas WHERE total > 100;`
+SELECT||Cláusula que elige qué columnas o cálculos quieres ver.|`SELECT nombre, precio FROM productos;`
+FROM||Indica de qué tabla salen los datos.|
+WHERE||Filtra filas antes de agruparlas.|`WHERE ciudad = 'Puebla'`
+ORDER BY||Ordena el resultado por una o más columnas.|`ORDER BY total DESC` pone primero los totales más altos.
+LIMIT|TOP, FETCH FIRST|Recorta el resultado a cierto número de filas.|En SQL Server se escribe `TOP 10`.
+DISTINCT||Quita las filas repetidas del resultado.|`SELECT DISTINCT ciudad FROM clientes;`
+Alias|AS|Nombre temporal para una columna o tabla dentro de una consulta.|`SUM(total) AS ingresos`
+Función de agregación|aggregate function|Resume muchas filas en un solo valor.|COUNT, SUM, AVG, MIN y MAX.
+COUNT||Cuenta filas. `COUNT(*)` cuenta todas; `COUNT(columna)` ignora los vacíos.|
+GROUP BY||Junta las filas que comparten un valor para calcular algo por grupo.|`SELECT ciudad, SUM(total) FROM ventas GROUP BY ciudad;`
+HAVING||Filtra grupos después de agrupar.|`HAVING COUNT(*) > 5`
+JOIN||Une filas de dos tablas usando una condición, casi siempre una columna en común.|`FROM ventas v JOIN clientes c ON v.cliente_id = c.id`
+INNER JOIN||Conserva solo las filas que encuentran pareja en las dos tablas.|
+LEFT JOIN|LEFT OUTER JOIN|Conserva todas las filas de la tabla izquierda; donde no hay pareja pone NULL.|Sirve para hallar clientes que nunca han comprado.
+FULL JOIN|FULL OUTER JOIN|Conserva todas las filas de ambas tablas, tengan pareja o no.|
+CROSS JOIN|producto cartesiano|Combina cada fila de una tabla con todas las de la otra.|3 tallas por 4 colores dan 12 combinaciones.
+Autounión|self join|Unión de una tabla consigo misma.|Relacionar a cada empleado con su jefe, que también es empleado.
+Clave primaria|primary key|Columna, o grupo de columnas, que identifica a cada fila sin repetirse ni quedar vacía.|El número de pedido.
+Clave foránea|foreign key|Columna que apunta a la clave primaria de otra tabla.|cliente_id dentro de ventas.
+Clave compuesta|composite key|Clave formada por dos o más columnas juntas.|pedido y producto identifican cada renglón de un pedido.
+Clave sustituta|surrogate key|Identificador inventado, sin significado en el negocio, que solo sirve para distinguir filas.|Un número consecutivo.
+NULL|valor nulo|Marca de que falta un dato. No es cero ni texto vacío, y no se compara con `=`.|`WHERE telefono IS NULL`
+COALESCE||Devuelve el primer valor que no sea NULL.|`COALESCE(apodo, nombre)`
+CASE||Devuelve un valor u otro según condiciones, como un «si pasa esto, entonces».|`CASE WHEN total > 500 THEN 'alto' ELSE 'normal' END`
+Subconsulta|subquery|Consulta escrita dentro de otra.|`WHERE precio > (SELECT AVG(precio) FROM productos)`
+Subconsulta correlacionada|correlated subquery|Subconsulta que usa datos de la fila que revisa la consulta de afuera.|Productos más caros que el promedio de su propia categoría.
+CTE|WITH, expresión de tabla común|Resultado con nombre que se define al inicio y se usa como tabla en la misma consulta.|`WITH top AS (SELECT ...) SELECT * FROM top;`
+CTE recursiva|recursive CTE|CTE que se llama a sí misma para recorrer jerarquías o series.|Obtener toda la cadena de jefes de un empleado.
+Función de ventana|window function|Calcula sobre un grupo de filas relacionadas sin perder el detalle de cada una.|`SUM(total) OVER (ORDER BY fecha)` da el acumulado.
+PARTITION BY||Divide las filas en grupos dentro de una función de ventana.|Un ranking que empieza de nuevo en cada ciudad.
+ROW_NUMBER||Numera filas de forma consecutiva, sin empates.|Muy usada para quedarse con el registro más reciente.
+RANK y DENSE_RANK||Asignan lugares con empates. RANK deja huecos después del empate; DENSE_RANK no.|Dos en primer lugar: RANK sigue con 3 y DENSE_RANK con 2.
+LAG y LEAD||Traen el valor de una fila anterior o siguiente.|Comparar las ventas de este mes con las del anterior.
+UNION|UNION ALL|Apila los resultados de dos consultas. UNION quita repetidos; UNION ALL los conserva y suele ser más rápido.|
+INSERT, UPDATE, DELETE||Instrucciones para agregar, modificar y borrar filas.|Un `DELETE` sin `WHERE` borra todas.
+DDL y DML||DDL define la estructura, como CREATE o ALTER. DML trabaja con los datos, como INSERT o UPDATE.|
+Vista|view|Consulta guardada con nombre que se usa como si fuera tabla.|
+Vista materializada|materialized view|Vista que guarda su resultado para responder rápido; hay que refrescarla cuando cambian los datos.|
+Índice de base de datos|index|Estructura que acelera las búsquedas, como el índice de un libro. A cambio ocupa espacio y vuelve más lentas las escrituras.|
+Plan de ejecución|EXPLAIN|Pasos que la base decide seguir para responder una consulta. Se revisa para entender por qué es lenta.|`EXPLAIN SELECT ...`
+Transacción|transaction|Grupo de operaciones que se aplican todas o ninguna.|En una transferencia, restar y sumar deben ocurrir juntos.
+ACID||Garantías de una transacción: atomicidad, consistencia, aislamiento y durabilidad.|
+COMMIT y ROLLBACK||COMMIT confirma los cambios de una transacción; ROLLBACK los deshace.|
+Normalización de tablas|normalization|Diseñar las tablas para que cada dato se guarde en un solo lugar.|La ciudad del cliente vive en clientes y no se repite en cada venta.
+Desnormalizar|denormalize|Repetir datos a propósito para leer más rápido.|Común en almacenes de datos.
+Diagrama entidad-relación|ERD|Dibujo de las tablas de una base y cómo se conectan.|
+Cardinalidad|cardinality|Cuántas filas de una tabla se relacionan con cuántas de otra. También, cuántos valores distintos tiene una columna.|Un cliente tiene muchas ventas: uno a muchos.
+Restricción|constraint|Regla que la base hace cumplir.|`NOT NULL`, `UNIQUE`, `CHECK (precio > 0)`
+Procedimiento almacenado|stored procedure|Código guardado dentro de la base que se ejecuta cuando lo llamas.|
+Disparador|trigger|Código que corre solo cuando ocurre un cambio en una tabla.|Guardar quién modificó un precio.
+Inyección SQL|SQL injection|Ataque que mete código en una consulta mal armada. Se evita con parámetros, nunca pegando texto del usuario.|
+LIKE||Busca texto por patrón: `%` es cualquier cosa y `_` un solo carácter.|`WHERE nombre LIKE 'Mar%'`
+NoSQL||Familia de bases que no usan el modelo de tablas: documentos, clave-valor, columnas anchas o grafos.|MongoDB guarda documentos.
+Base de grafos|graph database|Guarda nodos y conexiones; útil cuando importan las relaciones.|Quién conoce a quién en una red.
+# 1
+Python||Lenguaje de programación de lectura sencilla y el más usado en ciencia de datos.|
+Variable en programación|variable|Nombre que apunta a un valor para usarlo después.|`total = 250`
+Tipo de dato|data type|Clase de valor: entero, decimal, texto, booleano, fecha. Define qué operaciones se pueden hacer.|`type(3.5)` devuelve float.
+Cadena de texto|string, str|Secuencia de caracteres entre comillas.|`'hola'`
+Booleano|bool|Valor que solo puede ser verdadero o falso.|`True` o `False`
+Lista|list|Colección ordenada que se puede modificar.|`[3, 7, 9]`
+Tupla|tuple|Colección ordenada que no se modifica después de crearla.|`(19.4, -99.1)`
+Diccionario|dict|Colección de pares clave y valor.|`{'nombre': 'Ana', 'edad': 30}`
+Conjunto|set|Colección sin orden y sin repetidos.|`set([1, 1, 2])` queda `{1, 2}`
+Índice de posición|index|Número que indica el lugar de un elemento. En Python empieza en 0.|`lista[0]` es el primero.
+Rebanada|slice|Parte de una lista o texto.|`lista[1:3]` toma las posiciones 1 y 2.
+Función|function|Bloque de código con nombre que recibe datos y devuelve un resultado.|`def doble(x): return x * 2`
+Parámetro y argumento|parameter, argument|El parámetro es el nombre en la definición de una función; el argumento es el valor que le pasas.|
+Función lambda|lambda|Función corta sin nombre, escrita en una línea.|`lambda x: x + 1`
+Método|method|Función que pertenece a un objeto y se llama con punto.|`texto.upper()`
+Clase y objeto|class, object|La clase es el molde y el objeto es cada cosa creada con él.|
+Herencia|inheritance|Una clase toma lo que ya sabe hacer otra y le agrega o cambia algo.|
+Ciclo for|for loop|Repite un bloque para cada elemento de una colección.|`for x in ventas: print(x)`
+Ciclo while|while loop|Repite un bloque mientras una condición sea verdadera.|
+Condicional|if, elif, else|Ejecuta un bloque u otro según se cumpla una condición.|
+Comprensión de lista|list comprehension|Forma compacta de crear una lista a partir de otra.|`[x*2 for x in datos if x > 0]`
+Generador|generator|Función que entrega valores uno por uno con `yield`, sin guardar todo en memoria.|
+Decorador|decorator|Función que envuelve a otra para agregarle comportamiento.|`@cache` guarda resultados ya calculados.
+Excepción|exception|Error que ocurre al ejecutar y que se puede atrapar.|`try: ... except ValueError: ...`
+Error de sintaxis|SyntaxError|Código mal escrito que Python no puede ni empezar a ejecutar.|Olvidar los dos puntos después de `if`.
+Depurar|debug|Buscar y corregir la causa de un error.|
+Traza de error|traceback|Lista de llamadas que llevaron a un error. La última línea dice qué pasó.|
+Módulo y paquete|module, package|Un módulo es un archivo con código reutilizable; un paquete es un conjunto de módulos.|`import math`
+Biblioteca|library, librería|Código ya hecho que instalas para no empezar de cero.|pandas y NumPy.
+pip||Herramienta que instala paquetes de Python.|`pip install pandas`
+Entorno virtual|virtual environment|Espacio aislado con sus propias versiones de paquetes para cada proyecto.|`python -m venv entorno`
+Jupyter Notebook|cuaderno|Documento que mezcla código, resultados, gráficas y texto.|
+Script||Archivo de código que se ejecuta de principio a fin.|`python limpiar.py`
+NumPy||Biblioteca para calcular rápido con arreglos de números.|`np.mean(precios)`
+Arreglo|array, ndarray|Colección de números del mismo tipo con una o varias dimensiones.|
+Vectorización|vectorization|Aplicar una operación a todo un arreglo sin escribir un ciclo. Es más corto y mucho más rápido.|`precios * 1.16`
+Difusión de NumPy|broadcasting|Reglas que permiten operar arreglos de distinta forma, estirando el más chico.|Sumar un número a toda una matriz.
+pandas||Biblioteca para trabajar con tablas en Python.|`pd.read_csv('ventas.csv')`
+DataFrame||Tabla de pandas, con filas, columnas y un índice.|
+Series||Una sola columna de pandas con su índice.|`df['precio']`
+loc e iloc||loc elige por etiqueta; iloc, por posición.|`df.loc[df.edad > 30, 'nombre']`
+groupby||Agrupa filas para calcular algo por grupo; es el GROUP BY de pandas.|`df.groupby('ciudad')['total'].sum()`
+merge||Une dos DataFrames por columnas en común; es el JOIN de pandas.|`ventas.merge(clientes, on='cliente_id')`
+Encadenar métodos|method chaining|Escribir varios pasos seguidos, cada uno sobre el resultado del anterior.|`df.dropna().sort_values('fecha')`
+Polars||Biblioteca de tablas muy rápida que aprovecha todos los núcleos de la computadora.|
+Expresión regular|regex|Patrón para buscar o extraer texto.|`\d{4}` encuentra cuatro dígitos seguidos.
+JSON||Formato de texto con pares clave y valor, muy usado para intercambiar datos en internet.|`{"id": 7, "activo": true}`
+CSV||Archivo de texto con una tabla: cada renglón es una fila y las columnas se separan con comas.|
+API||Puerta por la que un programa le pide datos o acciones a otro siguiendo reglas claras.|Pedir el clima de una ciudad desde Python.
+Web scraping|raspado web|Extraer datos de páginas web con un programa. Conviene revisar antes los términos del sitio.|
+Complejidad de un algoritmo|notación O grande|Describe cómo crece el tiempo o la memoria cuando crecen los datos.|O(n) crece parejo; O(n²) se dispara.
+Prueba unitaria|unit test|Código que revisa que una función dé el resultado esperado.|`assert doble(3) == 6`
+R||Lenguaje pensado para estadística y gráficas, muy usado en investigación.|
+# 2
+Estadística|statistics|Disciplina que recolecta, resume e interpreta datos cuando hay variación e incertidumbre.|
+Estadística descriptiva|descriptive statistics|Resume lo que ya tienes: promedios, tablas y gráficas.|
+Estadística inferencial|inferential statistics|Usa una muestra para decir algo de un grupo más grande, con su margen de duda.|
+Población|population|Todo el grupo que te interesa estudiar.|Todos los votantes de un país.
+Muestra|sample|Parte de la población que sí mides.|1,200 personas encuestadas.
+Muestreo aleatorio|random sampling|Elegir al azar para que todos tengan una probabilidad conocida de salir.|
+Muestreo estratificado|stratified sampling|Dividir en grupos y elegir dentro de cada uno, para que todos queden representados.|Encuestar por estado.
+Sesgo de selección|selection bias|Error que aparece cuando la muestra no se parece a la población.|Preguntar sobre internet solo por internet.
+Sesgo de supervivencia|survivorship bias|Mirar solo los casos que sobrevivieron y olvidar los que ya no están.|Estudiar empresas exitosas sin ver las que cerraron.
+Media|mean, promedio|Suma de los valores entre cuántos son. Un valor extremo la jala.|La media de 2, 4 y 9 es 5.
+Mediana|median|Valor de en medio al ordenar los datos. Resiste a los extremos.|La mediana de 2, 4 y 9 es 4.
+Moda|mode|Valor que más se repite.|
+Rango|range|Máximo menos mínimo.|
+Varianza|variance|Promedio de las distancias a la media elevadas al cuadrado. Mide dispersión.|
+Desviación estándar|standard deviation|Raíz de la varianza: qué tan lejos suelen estar los datos de la media, en sus mismas unidades.|
+Percentil|percentile|Valor que deja por debajo cierto porcentaje de los datos.|En el percentil 90 superas a 90 de cada 100.
+Cuartil|quartile|Cortes que dividen los datos ordenados en cuatro partes iguales.|
+Rango intercuartílico|IQR|Distancia entre el primer y el tercer cuartil: la mitad central de los datos.|
+Valor atípico|outlier|Dato muy alejado de los demás. Puede ser un error o algo importante.|
+Asimetría|skewness|Indica si los datos tienen una cola más larga de un lado.|Los ingresos suelen tener cola a la derecha.
+Curtosis|kurtosis|Describe qué tan pesadas son las colas, es decir, qué tan comunes son los extremos.|
+Distribución|distribution|Cómo se reparten los valores posibles y qué tan frecuentes son.|
+Distribución normal|campana de Gauss|Distribución simétrica en forma de campana. Cerca de 68 % cae a una desviación estándar de la media.|
+Distribución binomial|binomial|Cuántos éxitos salen en un número fijo de intentos independientes.|Caras en 10 volados.
+Distribución de Poisson|Poisson|Cuántas veces ocurre algo en un periodo cuando pasa a un ritmo medio constante.|Llamadas por hora.
+Distribución uniforme|uniform|Todos los valores tienen la misma probabilidad.|Un dado justo.
+Puntuación z|z-score|A cuántas desviaciones estándar está un dato de la media.|z = 2 es poco común.
+Probabilidad|probability|Número entre 0 y 1 que mide qué tan posible es algo.|
+Probabilidad condicional|conditional probability|Probabilidad de algo sabiendo que ya ocurrió otra cosa.|Que llueva dado que está nublado.
+Eventos independientes|independence|Saber que uno ocurrió no cambia la probabilidad del otro.|Dos volados.
+Teorema de Bayes|Bayes' theorem|Regla para actualizar una probabilidad cuando llega evidencia nueva.|
+Falacia de la tasa base|base rate fallacy|Olvidar qué tan común es algo al interpretar una prueba.|Si la enfermedad es rara, muchos positivos son falsos.
+Valor esperado|expected value|Promedio a la larga si repitieras el azar muchas veces.|El de un dado es 3.5.
+Ley de los grandes números|law of large numbers|Con más repeticiones, el promedio observado se acerca al valor esperado.|
+Teorema del límite central|central limit theorem|El promedio de muchas muestras se reparte casi como una campana, aunque los datos originales no lo hagan.|
+Error estándar|standard error|Cuánto varía un estimador, como la media, de una muestra a otra. Baja al crecer la muestra.|
+Intervalo de confianza|confidence interval|Rango calculado con un método que atina al valor real en cierto porcentaje de las muestras.|Entre 42 % y 48 %, con 95 % de confianza.
+Margen de error|margin of error|Cuánto se le suma y resta a la estimación para formar el intervalo.|±3 puntos.
+Prueba de hipótesis|hypothesis test|Procedimiento para decidir si los datos contradicen una suposición inicial.|
+Hipótesis nula|null hypothesis|Suposición de que no hay efecto ni diferencia. Es la que se pone a prueba.|
+Valor p|p-value|Probabilidad de ver datos así de extremos o más si la hipótesis nula fuera cierta. No es la probabilidad de que sea cierta.|
+Nivel de significancia|alpha|Límite que fijas antes para rechazar la hipótesis nula. Es común usar 0.05.|
+Error tipo I|falso positivo|Creer que hay un efecto cuando no lo hay.|
+Error tipo II|falso negativo|No detectar un efecto que sí existe.|
+Potencia estadística|power|Probabilidad de detectar un efecto que de verdad existe.|
+Tamaño del efecto|effect size|Qué tan grande es la diferencia, no solo si existe.|
+Prueba t|t-test|Compara medias cuando no conoces la dispersión real de la población.|
+Chi cuadrada|chi-square|Prueba si dos variables de categorías están relacionadas.|Género y preferencia de producto.
+ANOVA|análisis de varianza|Compara las medias de tres o más grupos a la vez.|
+Prueba A/B|A/B test|Experimento que reparte al azar dos versiones y compara resultados.|¿Qué botón consigue más compras?
+Comparaciones múltiples|multiple comparisons|Si haces muchas pruebas, alguna saldrá significativa por pura suerte. Hay que corregir el límite.|
+Hackeo de p|p-hacking|Probar y probar análisis hasta que algo salga significativo.|
+Correlación|correlation|Mide qué tanto se mueven juntas dos variables, de −1 a 1.|
+Correlación de Spearman|Spearman|Correlación calculada con los lugares y no con los valores. Capta relaciones que siempre suben o bajan aunque no sean rectas.|
+Correlación no es causalidad||Que dos cosas se muevan juntas no prueba que una cause la otra.|Los helados y los ahogados suben por el calor.
+Variable confusora|confounder|Tercera variable que afecta a las dos que comparas y crea una relación engañosa.|El calor, en el ejemplo de los helados.
+Paradoja de Simpson|Simpson's paradox|Una tendencia que aparece en cada grupo se invierte al juntarlos.|
+Regresión a la media|regression to the mean|Después de un resultado extremo, lo normal es que el siguiente sea más común.|
+Bootstrap|remuestreo|Volver a sacar muestras de tus propios datos, con reemplazo, para medir la incertidumbre.|
+Estadística bayesiana|Bayesian statistics|Enfoque que parte de una creencia inicial y la actualiza con datos.|
+Inferencia causal|causal inference|Métodos para estimar qué efecto produce una acción, incluso cuando no hay experimento.|
+Serie de tiempo|time series|Datos ordenados en el tiempo.|Ventas diarias.
+Estacionalidad|seasonality|Patrón que se repite cada cierto periodo.|Más ventas cada diciembre.
+Variable cuantitativa y cualitativa|quantitative, categorical|La primera se mide con números; la segunda describe categorías.|Peso y color.
+# 3
+Hoja de cálculo|spreadsheet|Cuadrícula de celdas donde se guardan datos y fórmulas.|Excel, Google Sheets y LibreOffice Calc.
+Celda|cell|Cada cuadro de la hoja, nombrado con su columna y fila.|B7
+Rango de celdas|range|Grupo de celdas seguidas.|`A1:C10`
+Fórmula|formula|Cálculo que empieza con `=` y se actualiza al cambiar los datos.|`=B2*C2`
+Referencia relativa|relative reference|Referencia que se ajusta al copiar la fórmula.|`A1` se vuelve `A2` una fila abajo.
+Referencia absoluta|absolute reference|Referencia fija con signos de pesos, que no cambia al copiar.|`$B$1`
+SUMAR.SI.CONJUNTO|SUMIFS|Suma solo las celdas que cumplen una o más condiciones.|`=SUMAR.SI.CONJUNTO(C:C, A:A, "Puebla")`
+CONTAR.SI|COUNTIF|Cuenta las celdas que cumplen una condición.|`=CONTAR.SI(B:B, ">100")`
+SI|IF|Devuelve un valor u otro según una condición.|`=SI(A1>=6, "Pasa", "Repite")`
+SI.ERROR|IFERROR|Muestra lo que tú quieras cuando una fórmula falla.|`=SI.ERROR(A1/B1, 0)`
+BUSCARV|VLOOKUP|Busca un valor en la primera columna de una tabla y trae otro de la misma fila.|
+BUSCARX|XLOOKUP|Búsqueda moderna que mira en cualquier dirección y permite decir qué mostrar si no encuentra.|
+INDICE y COINCIDIR|INDEX, MATCH|Pareja de funciones: COINCIDIR halla la posición e INDICE trae el valor.|
+Tabla dinámica|pivot table|Resume miles de filas arrastrando campos, sin escribir fórmulas.|Ventas por mes y ciudad.
+Segmentador|slicer|Botones para filtrar una tabla dinámica con un toque.|
+Formato condicional|conditional formatting|Cambia el color de las celdas según su valor.|Marcar en rojo los pagos vencidos.
+Validación de datos|data validation|Limita qué se puede escribir en una celda.|Una lista desplegable de estados.
+Filtro|filter|Muestra solo las filas que cumplen algo y esconde las demás sin borrarlas.|
+Matriz desbordada|spill|Fórmula que llena varias celdas con un solo resultado.|`=UNICOS(A2:A50)`
+FILTRAR|FILTER|Función que devuelve las filas que cumplen una condición.|
+Power Query||Herramienta de Excel y Power BI que limpia y combina datos con pasos que se repiten solos.|
+Macro||Serie de acciones grabadas o programadas que se repite con un clic.|
+VBA|Visual Basic for Applications|Lenguaje con el que se programan macros en Office.|
+Análisis de hipótesis|what-if|Probar qué pasa con el resultado si cambian los supuestos.|¿Y si el precio sube 5 %?
+Buscar objetivo|goal seek|Halla qué valor de entrada produce el resultado que quieres.|Cuánto vender para no perder.
+Referencia circular|circular reference|Fórmula que depende de sí misma, directa o indirectamente.|
+#N/D|#N/A|Error de Excel que indica que no se encontró lo buscado.|
+Gráfico combinado|combo chart|Une dos tipos de gráfica, como columnas y línea.|
+# 4
+Terminal|línea de comandos, consola|Ventana donde controlas la computadora escribiendo instrucciones.|
+Comando|command|Instrucción que se escribe en la terminal.|`ls` muestra los archivos.
+Ruta de archivo|path|Dirección de un archivo o carpeta.|`/home/ana/ventas.csv`
+Ruta absoluta y relativa|absolute, relative path|La absoluta empieza en la raíz del disco; la relativa, en la carpeta donde estás.|`../datos` sube una carpeta.
+Tubería|pipe|Pasa la salida de un comando como entrada del siguiente con el signo de barra vertical.|
+grep||Busca texto dentro de archivos.|`grep error registro.log`
+Permisos|chmod|Quién puede leer, escribir o ejecutar un archivo.|
+Variable de entorno|environment variable|Valor que vive fuera del código y que los programas pueden leer.|Ahí se guardan claves en vez de escribirlas en el código.
+Cron||Programa que ejecuta tareas a cierta hora o cada cierto tiempo.|`0 6 * * *` es todos los días a las 6.
+SSH||Forma segura de entrar a otra computadora desde la terminal.|
+Control de versiones|version control|Guarda la historia de los cambios de un proyecto y permite volver atrás.|
+Git||El sistema de control de versiones más usado. Funciona en tu propia computadora.|
+GitHub||Sitio donde se guardan repositorios de Git y se trabaja en equipo.|GitLab y Bitbucket son parecidos.
+Repositorio|repository, repo|Carpeta de un proyecto con toda su historia de cambios.|
+Commit|confirmación|Fotografía del proyecto en un momento, con un mensaje que explica qué cambió.|`git commit -m "Corrige fechas"`
+Área de preparación|staging area|Lugar donde eliges qué cambios entrarán al siguiente commit.|`git add ventas.py`
+Rama|branch|Línea de trabajo separada para probar sin afectar lo principal.|`git switch -c nueva-grafica`
+Fusión|merge de Git|Une los cambios de una rama con otra.|
+Conflicto de fusión|merge conflict|Pasa cuando dos ramas cambian las mismas líneas y Git te pide decidir.|
+Rebase||Vuelve a colocar tus commits encima de otra rama para tener una historia recta.|
+Clonar|clone|Copiar un repositorio completo a tu computadora.|
+Pull y push||Pull trae los cambios del repositorio remoto; push manda los tuyos.|
+Pull request|solicitud de cambios|Propuesta de cambios que otros revisan antes de unirla.|
+Fork|bifurcación|Copia de un repositorio ajeno en tu propia cuenta.|
+.gitignore||Lista de archivos que Git no debe guardar.|Datos pesados y archivos con claves.
+Etiqueta de versión|tag|Nombre fijo para un commit importante.|v1.0
+README||Archivo que explica qué hace un proyecto y cómo usarlo.|
+Markdown||Forma sencilla de dar formato a texto con signos.|`**negritas**`
+Integración continua|CI|Cada cambio se prueba solo al subirlo.|GitHub Actions.
+Entrega continua|CD|Lo que pasa las pruebas queda listo, o se publica, de forma automática.|
+Revisión de código|code review|Otra persona lee tus cambios antes de aceptarlos.|
+# 5
+Limpieza de datos|data cleaning|Encontrar y corregir errores, faltantes, repetidos y formatos distintos.|
+Calidad de datos|data quality|Qué tan completos, correctos, consistentes, únicos y actuales son los datos.|
+Datos ordenados|tidy data|Tabla donde cada variable es una columna, cada observación una fila y cada valor una celda.|
+Dato faltante|missing value|Valor que no se registró o se perdió.|
+MCAR, MAR y MNAR||Razones por las que falta un dato: por puro azar, por algo que sí mediste, o por el propio valor que falta.|Quien gana mucho prefiere no decir su ingreso: MNAR.
+Imputación|imputation|Rellenar faltantes con un valor razonable y dejarlo anotado.|Usar la mediana de su grupo.
+Duplicado|duplicate|Registro repetido, idéntico o casi.|
+Deduplicación|deduplication|Detectar y quitar repetidos.|`df.drop_duplicates()`
+Coincidencia aproximada|fuzzy matching|Emparejar textos parecidos aunque no sean iguales.|«Cd. de México» y «Ciudad de Mexico».
+Distancia de edición|Levenshtein|Cuántas letras hay que cambiar para convertir un texto en otro.|casa y cama: 1.
+Codificación de caracteres|encoding, UTF-8|Forma de guardar letras como números. Si se lee con la equivocada, los acentos se rompen.|«AÃ±o» en lugar de «Año».
+Formato de fecha ISO|ISO 8601|Fecha escrita como año, mes y día. Se ordena sola y no se confunde.|2026-12-29
+Zona horaria|time zone, UTC|Diferencia de hora entre lugares. Conviene guardar todo en UTC y convertir al mostrar.|
+Formato ancho y largo|wide, long|Ancho: una columna por periodo o categoría. Largo: una fila por cada medición.|
+Pivotar|pivot, melt|Cambiar una tabla de formato largo a ancho o al revés.|`df.melt(id_vars='ciudad')`
+Recorte de extremos|winsorizing|Sustituir los valores extremos por un límite, sin borrar la fila.|Bajar todo lo que pase del percentil 99.
+Estandarizar textos|text normalization|Dejar mayúsculas, espacios y acentos con el mismo criterio.|«  PUEBLA » se vuelve «Puebla».
+Regla de validación|validation rule|Condición que un dato debe cumplir para aceptarse.|La edad está entre 0 y 120.
+Análisis exploratorio|EDA|Primer recorrido por los datos con resúmenes y gráficas para entenderlos y hallar problemas.|
+Perfilado de datos|data profiling|Revisión automática de cada columna: tipos, faltantes, valores únicos y rangos.|
+Datos crudos|raw data|Datos como llegaron, sin tocar. Se guardan siempre aparte.|
+Datos estructurados|structured data|Datos con forma fija de filas y columnas.|
+Datos semiestructurados|semi-structured|Tienen etiquetas pero no una tabla fija.|JSON y XML.
+Datos no estructurados|unstructured|Sin forma definida: texto libre, fotos, audio y video.|
+Fuga de datos|data leakage|Información del futuro o de la respuesta que se cuela en los datos con que se entrena un modelo.|Predecir si pagará usando la fecha del pago.
+Reproducibilidad|reproducibility|Que otra persona obtenga lo mismo con tus datos y tu código.|
+Basura entra, basura sale|garbage in, garbage out|Si los datos son malos, el resultado será malo aunque el método sea excelente.|
+Metadatos|metadata|Datos sobre los datos: qué son, de dónde vienen y cuándo se crearon.|

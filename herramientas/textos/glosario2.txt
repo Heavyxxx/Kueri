@@ -1,0 +1,278 @@
+# 6
+Visualización de datos|data visualization|Representar datos con formas, posición y color para entenderlos de un vistazo.|
+Gráfica de barras|bar chart|Compara cantidades entre categorías con el largo de cada barra. Su eje debe empezar en cero.|
+Gráfica de líneas|line chart|Muestra cómo cambia algo en el tiempo.|
+Histograma|histogram|Agrupa una variable numérica en intervalos y muestra cuántos datos caen en cada uno.|
+Diagrama de caja|box plot|Resume una distribución con mediana, cuartiles y valores atípicos.|
+Diagrama de violín|violin plot|Muestra la forma completa de la distribución de cada grupo.|
+Gráfica de densidad|density plot, KDE|Versión suavizada de un histograma.|
+Diagrama de dispersión|scatter plot|Un punto por caso para ver la relación entre dos números.|
+Gráfica de burbujas|bubble chart|Dispersión donde el tamaño del punto muestra una tercera variable.|
+Mapa de calor|heatmap|Tabla donde el color representa el valor.|Ventas por día y hora.
+Gráfica de pastel|pie chart|Partes de un todo como rebanadas. Funciona con pocas categorías; las barras suelen leerse mejor.|
+Gráfica de área|area chart|Línea con el espacio de abajo relleno, útil para mostrar volumen.|
+Barras apiladas|stacked bar|Barras divididas en partes que suman el total.|
+Mapa coroplético|choropleth|Mapa que colorea cada región según un valor. Conviene usar tasas y no totales.|
+Mapa de árbol|treemap|Rectángulos dentro de rectángulos, con área según el valor.|
+Diagrama de Sankey|Sankey|Flujos entre etapas, con grosor según la cantidad.|
+Diagrama de embudo|funnel chart|Cuántos quedan en cada paso de un proceso.|
+Gráfica de cascada|waterfall chart|Cómo se llega de un valor inicial a uno final con aumentos y bajas.|
+Pequeños múltiplos|small multiples, facetas|Varias gráficas iguales, una por grupo, con la misma escala.|
+Sparkline|minigráfica|Línea diminuta que va dentro de un texto o una tabla.|
+Tablero|dashboard|Pantalla que reúne indicadores y gráficas para vigilar algo.|
+Business Intelligence|BI, inteligencia de negocios|Prácticas y herramientas para convertir los datos de una empresa en reportes y tableros.|
+Power BI||Herramienta de Microsoft para crear tableros.|
+Tableau||Herramienta de visualización que se maneja arrastrando campos.|
+Looker Studio||Herramienta gratuita de Google para tableros en la web.|
+DAX||Lenguaje de fórmulas de Power BI para crear medidas.|`Total = SUM(Ventas[importe])`
+matplotlib||Biblioteca base de Python para hacer gráficas.|
+seaborn||Biblioteca de Python para gráficas estadísticas con buen aspecto desde el inicio.|
+Plotly||Biblioteca para gráficas interactivas en la web.|
+Eje truncado|truncated axis|Eje que no empieza en cero. En barras exagera las diferencias.|
+Escala logarítmica|log scale|Cada paso multiplica en vez de sumar. Sirve cuando los valores van de muy chicos a enormes.|1, 10, 100, 1000
+Doble eje|dual axis|Dos escalas verticales en una gráfica. Es fácil que sugiera relaciones falsas.|
+Paleta secuencial|sequential palette|De claro a oscuro, para valores de menos a más.|
+Paleta divergente|diverging palette|Dos colores que se alejan de un punto central.|Pérdidas y ganancias.
+Paleta categórica|categorical palette|Colores distintos para grupos sin orden.|
+Daltonismo|color blindness|Dificultad para distinguir ciertos colores. Por eso no se debe depender solo de rojo y verde.|
+Tinta de datos|data-ink ratio|Idea de Edward Tufte: dedicar la tinta a los datos y quitar adornos que no informan.|
+Atributos preatentivos|preattentive attributes|Lo que el ojo nota sin esfuerzo: color, tamaño, posición y orientación.|
+Cuarteto de Anscombe|Anscombe's quartet|Cuatro conjuntos con casi los mismos promedios y correlación, pero gráficas muy distintas. Enseña a graficar siempre.|
+Narrativa con datos|data storytelling|Contar un hallazgo con contexto, una idea central y qué hacer al respecto.|
+Anotación|annotation|Nota sobre la gráfica que explica un punto importante.|«Aquí inició la promoción».
+# 7
+Escalar|scalar|Un solo número.|
+Vector||Lista ordenada de números. Puede representar un punto, una dirección o las características de un caso.|(edad, ingreso, compras)
+Matriz|matrix|Tabla rectangular de números.|Una foto en blanco y negro.
+Tensor||Arreglo de números con cualquier cantidad de dimensiones.|Una foto a color tiene alto, ancho y canales.
+Producto punto|dot product|Multiplicar elemento por elemento y sumar. Mide qué tan alineados están dos vectores.|(1, 2)·(3, 4) = 11
+Multiplicación de matrices|matrix multiplication|Producto punto de cada fila de la primera con cada columna de la segunda.|
+Matriz transpuesta|transpose|La misma matriz con filas y columnas intercambiadas.|
+Matriz identidad|identity|Unos en la diagonal y ceros en lo demás. Multiplicar por ella no cambia nada.|
+Matriz inversa|inverse|La que, multiplicada por la original, da la identidad. No todas tienen.|
+Determinante|determinant|Número que dice cuánto estira o encoge el espacio una matriz. Si es cero, no tiene inversa.|
+Rango de una matriz|rank|Cuántas columnas aportan información propia.|
+Combinación lineal|linear combination|Suma de vectores multiplicados por números.|
+Sistema de ecuaciones lineales|linear system|Varias ecuaciones que deben cumplirse a la vez.|
+Valores y vectores propios|eigenvalues, eigenvectors|Direcciones que una matriz no gira, solo estira, y cuánto las estira.|Base del análisis de componentes principales.
+Descomposición SVD|SVD|Separa cualquier matriz en tres más simples. Sirve para comprimir y recomendar.|
+Norma|norm|Tamaño o longitud de un vector.|La norma de (3, 4) es 5.
+Distancia euclidiana|Euclidean distance|La distancia en línea recta entre dos puntos.|
+Distancia Manhattan|Manhattan distance|Suma de diferencias en cada eje, como caminar por cuadras.|
+Similitud coseno|cosine similarity|Compara la dirección de dos vectores sin importar su tamaño.|Muy usada para comparar textos.
+Función matemática|function|Regla que a cada entrada le da una salida.|f(x) = 2x + 1
+Pendiente|slope|Cuánto sube una recta por cada paso a la derecha.|
+Derivada|derivative|Qué tan rápido cambia una función en un punto.|La velocidad es la derivada de la posición.
+Derivada parcial|partial derivative|Derivada respecto a una sola variable, dejando las demás fijas.|
+Gradiente|gradient|Vector con todas las derivadas parciales. Apunta hacia donde la función sube más rápido.|
+Regla de la cadena|chain rule|Cómo derivar una función dentro de otra. Hace posible entrenar redes neuronales.|
+Integral||Suma continua; se puede ver como el área bajo una curva.|
+Optimización|optimization|Buscar los valores que hacen mínima o máxima una función.|
+Mínimo local y global|local, global minimum|El local es el punto más bajo de su zona; el global, el más bajo de todos.|
+Función convexa|convex function|Tiene forma de tazón: cualquier mínimo local es el global.|
+Logaritmo|logarithm|Dice a qué potencia elevar una base para llegar a un número.|log₁₀(1000) = 3
+Función exponencial|exponential|Crecimiento en que cada paso multiplica.|Interés compuesto.
+Número e|Euler|Constante cercana a 2.71828, base del crecimiento continuo.|
+Combinatoria|combinatorics|Contar de cuántas formas se puede elegir u ordenar algo.|
+Factorial||Producto de todos los enteros hasta un número.|4! = 24
+Permutación y combinación|permutation, combination|En la permutación importa el orden; en la combinación no.|
+Entropía|entropy|Mide cuánta incertidumbre hay en una distribución.|Una moneda justa tiene más que una cargada.
+Divergencia KL|Kullback-Leibler|Mide cuánto se aleja una distribución de otra.|
+Cadena de Markov|Markov chain|Proceso donde el siguiente estado solo depende del actual.|
+Método Monte Carlo|Monte Carlo|Repetir simulaciones al azar para aproximar un resultado difícil de calcular.|
+Grafo|graph|Conjunto de nodos unidos por conexiones.|Una red de metro.
+# 8
+Machine learning|aprendizaje automático, ML|Programas que aprenden patrones de los datos en lugar de seguir reglas escritas a mano.|
+Modelo|model|Representación simplificada de la realidad que hace predicciones o explica relaciones.|
+Aprendizaje supervisado|supervised learning|Se entrena con ejemplos que ya traen la respuesta correcta.|Correos marcados como spam o no.
+Aprendizaje no supervisado|unsupervised learning|Busca estructura en datos sin respuestas.|Agrupar clientes parecidos.
+Aprendizaje por refuerzo|reinforcement learning|Un agente aprende probando acciones y recibiendo premios o castigos.|
+Aprendizaje semisupervisado|semi-supervised|Combina pocos ejemplos con respuesta y muchos sin ella.|
+Regresión|regression|Predecir un número.|El precio de una casa.
+Clasificación|classification|Predecir una categoría.|¿Este cargo es fraude?
+Agrupamiento|clustering|Formar grupos de casos parecidos sin saber de antemano cuáles son.|
+Característica|feature, variable de entrada|Dato que usa el modelo para predecir.|Metros cuadrados y colonia.
+Etiqueta|label, target, objetivo|La respuesta que se quiere predecir.|
+Ingeniería de características|feature engineering|Crear o transformar columnas para que el modelo aprenda mejor.|Sacar el día de la semana de una fecha.
+Codificación one-hot|one-hot encoding|Convertir una categoría en varias columnas de 0 y 1.|
+Escalado|scaling|Llevar las variables a rangos parecidos.|
+Estandarización|standardization|Restar la media y dividir entre la desviación estándar.|
+Conjunto de entrenamiento|training set|Datos con los que aprende el modelo.|
+Conjunto de validación|validation set|Datos para comparar modelos y ajustar opciones.|
+Conjunto de prueba|test set|Datos que el modelo no vio nunca y que se usan una vez, al final.|
+Validación cruzada|cross-validation|Dividir los datos en partes y turnarlas para entrenar y evaluar.|Con 5 partes se entrena 5 veces.
+Sobreajuste|overfitting|El modelo memoriza los ejemplos y falla con datos nuevos.|
+Subajuste|underfitting|El modelo es tan simple que no capta el patrón.|
+Sesgo y varianza|bias-variance tradeoff|Equilibrio entre un modelo demasiado simple y uno demasiado sensible a los datos con que se entrenó.|
+Regularización|regularization|Penalizar la complejidad para evitar el sobreajuste.|
+Ridge y Lasso|L2, L1|Regresiones con penalización. Ridge encoge los coeficientes; Lasso puede dejar algunos en cero.|
+Hiperparámetro|hyperparameter|Opción que eliges antes de entrenar.|La profundidad máxima de un árbol.
+Búsqueda en cuadrícula|grid search|Probar combinaciones de hiperparámetros y quedarse con la mejor.|
+Regresión lineal|linear regression|Predice un número con una suma ponderada de las variables.|
+Regresión logística|logistic regression|Clasifica estimando una probabilidad entre 0 y 1.|
+Mínimos cuadrados|least squares|Encontrar la recta que hace menor la suma de errores al cuadrado.|
+Coeficiente|coefficient, peso|Cuánto cambia la predicción cuando una variable sube una unidad y las demás no cambian.|
+R cuadrada|R²|Parte de la variación que el modelo explica. Un valor de 1 es ajuste perfecto.|
+Error absoluto medio|MAE|Promedio de cuánto se equivoca, sin importar el signo.|
+Raíz del error cuadrático medio|RMSE|Error promedio que castiga más las equivocaciones grandes.|
+Error porcentual medio|MAPE|Error expresado como porcentaje. Falla cuando hay valores reales cercanos a cero.|
+Árbol de decisión|decision tree|Modelo que hace preguntas de sí o no hasta llegar a una respuesta.|
+Bosque aleatorio|random forest|Muchos árboles distintos que votan.|
+Impulso por gradiente|gradient boosting|Árboles en fila donde cada uno corrige los errores del anterior.|XGBoost y LightGBM.
+Ensamble|ensemble|Combinar varios modelos para obtener uno mejor.|
+Bagging||Entrenar modelos con muestras distintas y promediarlos para reducir la variación.|
+K vecinos más cercanos|KNN|Predice según los casos más parecidos.|
+K-medias|k-means|Agrupa los datos en k grupos alrededor de centros.|
+DBSCAN||Agrupa por densidad y deja fuera los puntos aislados.|
+Agrupamiento jerárquico|hierarchical clustering|Va uniendo casos parecidos y forma un árbol de grupos.|
+Método del codo|elbow method|Elegir cuántos grupos usar donde la mejora empieza a ser pequeña.|
+Coeficiente de silueta|silhouette score|Mide qué tan bien separado está cada caso de los otros grupos, de −1 a 1.|
+Análisis de componentes principales|PCA|Reduce muchas variables a unas pocas que conservan la mayor variación.|
+Reducción de dimensionalidad|dimensionality reduction|Describir los datos con menos columnas y perder lo menos posible.|t-SNE y UMAP sirven para dibujar.
+Maldición de la dimensionalidad|curse of dimensionality|Con demasiadas variables, los casos quedan lejos unos de otros y cuesta aprender.|
+Máquina de vectores de soporte|SVM|Busca la frontera que deja más espacio entre dos clases.|
+Naive Bayes||Clasificador que aplica Bayes suponiendo que las variables son independientes entre sí.|Filtro de spam sencillo.
+Matriz de confusión|confusion matrix|Tabla de aciertos y errores por clase.|
+Exactitud|accuracy|Porcentaje de aciertos. Engaña cuando una clase es rara.|
+Precisión|precision|De lo que marcó como positivo, cuánto lo era.|
+Exhaustividad|recall, sensibilidad|De todos los positivos reales, cuántos encontró.|
+Puntuación F1|F1 score|Media armónica de precisión y exhaustividad.|
+Curva ROC y AUC|ROC, AUC|Muestran qué tan bien separa un modelo las dos clases con todos los umbrales. 0.5 equivale al azar.|
+Umbral de decisión|threshold|Probabilidad a partir de la cual se decide «sí».|
+Clases desbalanceadas|class imbalance|Una clase es mucho más rara que la otra.|1 fraude en cada 1,000 cargos.
+SMOTE||Técnica que crea ejemplos artificiales de la clase rara, solo en los datos de entrenamiento.|
+Modelo base|baseline|Solución sencilla contra la que se compara todo lo demás.|Predecir siempre el promedio.
+Importancia de variables|feature importance|Qué tanto usa el modelo cada variable.|
+Valores SHAP|SHAP|Reparten una predicción entre las variables para explicar cuánto aportó cada una.|
+Detección de anomalías|anomaly detection|Encontrar casos raros.|Fraudes o fallas de una máquina.
+Sistema de recomendación|recommender system|Sugiere cosas según tus gustos y los de personas parecidas.|
+Filtrado colaborativo|collaborative filtering|Recomienda usando los gustos de muchas personas.|
+Pronóstico|forecasting|Predecir los valores futuros de una serie de tiempo.|
+ARIMA||Modelo clásico para pronosticar series de tiempo a partir de su propio pasado.|
+scikit-learn||Biblioteca de Python con los modelos clásicos y las herramientas para evaluarlos.|
+Pipeline de modelo|pipeline|Encadenar preparación y modelo para que siempre se apliquen igual y sin fuga de datos.|
+MLOps||Prácticas para poner modelos en producción y mantenerlos sanos.|
+Deriva de datos|data drift|Los datos nuevos dejan de parecerse a los del entrenamiento.|
+Deriva de concepto|concept drift|Cambia la relación entre las variables y la respuesta.|Los fraudes de hoy no son como los de antes.
+# 9
+Indicador clave|KPI|Medida ligada a un objetivo importante de la organización.|
+Métrica|metric|Cualquier cosa que se mide de forma constante.|
+Métrica vanidosa|vanity metric|Número que luce bien pero no ayuda a decidir.|Descargas totales sin saber quién usa la app.
+Métrica norte|north star metric|La medida que mejor resume el valor que reciben los clientes.|
+OKR||Forma de fijar metas: un objetivo y resultados clave que se pueden medir.|
+Línea base|baseline de negocio|Valor de partida contra el que se mide un cambio.|
+Segmentación|segmentation|Dividir clientes en grupos con necesidades o conductas parecidas.|
+Cohorte|cohort|Grupo que comparte un inicio en el tiempo.|Quienes se registraron en enero.
+Análisis RFM|RFM|Clasifica clientes por lo reciente, frecuente y alto de sus compras.|
+Tasa de conversión|conversion rate|Porcentaje de personas que hace lo que buscas.|30 compras de 1,000 visitas: 3 %.
+Tasa de abandono|churn rate|Porcentaje de clientes que se van en un periodo.|
+Retención|retention|Porcentaje de clientes que siguen después de cierto tiempo.|
+Embudo de conversión|conversion funnel|Pasos desde que alguien te conoce hasta que compra, y cuántos se quedan en cada uno.|
+Valor de vida del cliente|LTV, CLV|Ganancia que se espera de un cliente mientras lo sea.|
+Costo de adquisición|CAC|Cuánto cuesta conseguir un cliente nuevo.|
+Ticket promedio|average order value|Venta total entre número de compras.|
+Retorno de inversión|ROI|Ganancia neta entre lo invertido.|Invertir 100 y recuperar 130 da 30 %.
+Margen|margin|Parte de la venta que queda después de los costos.|
+Punto de equilibrio|break-even|Ventas necesarias para no ganar ni perder.|
+Ingresos recurrentes mensuales|MRR|Lo que entra cada mes por suscripciones.|
+NPS|Net Promoter Score|Porcentaje de personas que te recomendarían menos el de quienes hablarían mal.|
+Crecimiento interanual|YoY|Comparación contra el mismo periodo del año anterior, para no confundirse con la temporada.|
+Principio de Pareto|80/20|Pocas causas suelen producir la mayoría de los efectos.|Pocos productos hacen casi toda la venta.
+Elasticidad|elasticity|Cuánto cambia la demanda cuando cambia el precio.|
+Análisis de canasta|market basket analysis|Descubrir qué productos se compran juntos.|
+Interesado|stakeholder|Persona a la que le importa o le afecta el resultado del análisis.|
+Requerimiento|requirement|Lo que de verdad se necesita. Aclararlo antes ahorra semanas.|
+Pregunta de negocio|business question|Duda concreta cuya respuesta cambia una decisión.|¿Conviene abrir los domingos?
+Hallazgo|insight|Algo que descubres en los datos y que mueve a actuar.|
+Análisis descriptivo|descriptive analytics|Responde qué pasó.|
+Análisis de diagnóstico|diagnostic analytics|Responde por qué pasó.|
+Análisis predictivo|predictive analytics|Responde qué es probable que pase.|
+Análisis prescriptivo|prescriptive analytics|Responde qué conviene hacer.|
+Causa raíz|root cause, 5 porqués|Origen real de un problema, no solo su síntoma.|
+Atribución|attribution|Repartir el mérito de una venta entre los anuncios o canales que participaron.|
+Autoservicio de datos|self-service analytics|Que cada área responda sus preguntas sin pedir un reporte.|
+Cultura de datos|data-driven culture|Costumbre de decidir con evidencia y no solo con intuición.|
+Resumen ejecutivo|executive summary|Lo esencial al principio: hallazgo, impacto y recomendación.|
+# 10
+Ingeniería de datos|data engineering|Construir los sistemas que reúnen, mueven, guardan y entregan datos confiables.|
+Tubería de datos|data pipeline|Serie de pasos automáticos que lleva datos de un origen a un destino.|
+ETL|extraer, transformar, cargar|Extraer los datos, transformarlos y después cargarlos en su destino.|
+ELT||Cargar primero los datos crudos y transformarlos dentro del almacén.|
+Ingesta|ingestion|Traer datos desde sus fuentes.|
+Procesamiento por lotes|batch|Procesar un bloque de datos cada cierto tiempo.|Cada noche a las 2.
+Procesamiento en flujo|streaming|Procesar cada dato conforme llega.|Detectar un fraude al momento.
+Almacén de datos|data warehouse|Base pensada para analizar grandes volúmenes ya organizados.|BigQuery, Snowflake y Redshift.
+Lago de datos|data lake|Depósito barato de archivos de cualquier tipo, sin estructura obligatoria.|
+Lakehouse||Combina lo barato y flexible del lago con las tablas confiables del almacén.|
+Pantano de datos|data swamp|Lago sin orden ni documentación donde ya nadie encuentra nada.|
+Data mart||Parte del almacén dedicada a un área.|El de ventas.
+Arquitectura medallón|bronce, plata y oro|Organizar los datos en capas: crudos, limpios y listos para el negocio.|
+OLTP y OLAP||OLTP atiende muchas operaciones pequeñas, como una caja; OLAP responde análisis grandes.|
+Modelo dimensional|Kimball|Diseño de tablas de hechos rodeadas de dimensiones, fácil de consultar.|
+Tabla de hechos|fact table|Guarda los eventos medibles.|Cada venta con su importe.
+Tabla de dimensiones|dimension table|Guarda el contexto: quién, qué, cuándo y dónde.|
+Esquema de estrella|star schema|Una tabla de hechos al centro y dimensiones alrededor.|
+Esquema de copo de nieve|snowflake schema|Estrella con las dimensiones divididas en más tablas.|
+Dimensión de cambio lento|SCD|Forma de guardar la historia cuando cambia un atributo.|El cliente se mudó de ciudad.
+Granularidad|grain|Qué representa exactamente cada fila.|Una venta, un producto de la venta o un día.
+Orquestador|orchestrator|Programa que ejecuta tareas en orden, reintenta y avisa si algo falla.|Apache Airflow y Dagster.
+DAG|grafo dirigido acíclico|Mapa de tareas y dependencias que nunca regresa al inicio.|
+Idempotencia|idempotency|Ejecutar algo dos veces deja el mismo resultado que una.|Volver a correr la carga no duplica ventas.
+Carga incremental|incremental load|Traer solo lo nuevo o lo que cambió.|
+Captura de cambios|CDC|Detectar y copiar cada alta, cambio o baja de una base de origen.|
+Backfill|carga histórica|Procesar fechas pasadas que faltaban o salieron mal.|
+Marca de agua|watermark|Punto hasta el que ya se procesaron los datos.|
+dbt||Herramienta para transformar datos con SQL, con pruebas y documentación.|
+Apache Spark|Spark|Motor que reparte cálculos grandes entre varias computadoras.|
+Apache Kafka|Kafka|Plataforma que transporta eventos en tiempo real entre sistemas.|
+Apache Airflow|Airflow|Orquestador donde los flujos se escriben en Python.|
+Hadoop||Conjunto de herramientas que popularizó guardar y procesar datos en muchas computadoras.|
+MapReduce||Dividir un trabajo, procesar cada parte y juntar los resultados.|
+Parquet||Formato de archivo por columnas, comprimido y rápido para analizar.|
+Almacenamiento por columnas|columnar storage|Guardar juntos los valores de cada columna para leer solo las que se necesitan.|
+Particionar|partitioning|Dividir una tabla grande en partes, casi siempre por fecha, para leer menos.|
+Fragmentación|sharding|Repartir los datos de una base entre varios servidores.|
+Replicación|replication|Tener copias de los datos en varios lugares.|
+Calidad como código|data tests|Pruebas automáticas que revisan los datos en cada carga.|Que no haya claves repetidas.
+Linaje de datos|data lineage|De dónde viene cada dato y por qué pasos pasó.|
+Catálogo de datos|data catalog|Inventario de las tablas de la empresa, con descripción y responsable.|
+Contrato de datos|data contract|Acuerdo sobre qué columnas, tipos y calidad entrega quien produce los datos.|
+Evolución de esquema|schema evolution|Cambiar las columnas sin romper lo que ya las usa.|
+Observabilidad|observability|Poder saber qué pasa dentro de un sistema por sus registros, métricas y alertas.|
+SLA||Compromiso de servicio.|El reporte estará listo a las 7 de la mañana.
+Big data||Datos tan grandes, rápidos o variados que las herramientas comunes no alcanzan.|
+Data mesh|malla de datos|Cada área cuida y publica sus datos como un producto.|
+DuckDB||Base analítica ligera que corre en tu propia computadora, sin servidor.|
+# 11
+Nube|cloud computing|Usar computadoras, almacenamiento y servicios de otra empresa por internet, pagando lo que usas.|
+IaaS, PaaS y SaaS||Tres niveles de servicio: rentar infraestructura, rentar una plataforma lista o usar un programa terminado.|Gmail es SaaS.
+AWS|Amazon Web Services|La nube de Amazon.|
+Google Cloud|GCP|La nube de Google.|
+Azure||La nube de Microsoft.|
+Región y zona de disponibilidad|region, availability zone|Ubicación de los centros de datos y divisiones independientes dentro de ella.|
+Máquina virtual|VM|Computadora simulada que corre dentro de otra más grande.|EC2 en AWS.
+Contenedor|container, Docker|Paquete con un programa y todo lo que necesita para correr igual en cualquier lugar.|
+Imagen de contenedor|image|Plantilla de la que se crean los contenedores.|
+Kubernetes|K8s|Sistema que administra muchos contenedores: los reparte, los reinicia y los escala.|
+Sin servidor|serverless|Ejecutar código sin administrar servidores; solo pagas cuando se usa.|AWS Lambda.
+Almacenamiento de objetos|object storage|Guardar archivos de cualquier tamaño a bajo costo.|Amazon S3.
+Escalado vertical y horizontal|scale up, scale out|Vertical: una máquina más potente. Horizontal: más máquinas.|
+Elasticidad de la nube|autoscaling|Sumar o quitar recursos según la demanda.|
+Balanceador de carga|load balancer|Reparte las visitas entre varios servidores.|
+Alta disponibilidad|high availability|Diseñar para que el servicio siga aunque algo falle.|
+Latencia|latency|Tiempo que tarda en llegar la respuesta.|
+Rendimiento de procesamiento|throughput|Cuánto trabajo se completa por unidad de tiempo.|
+Red de distribución de contenido|CDN|Copias de los archivos en muchos lugares para que carguen cerca de cada usuario.|
+Red privada virtual|VPC|Espacio de red aislado para tus recursos en la nube.|
+IAM|gestión de identidades y accesos|Define quién puede hacer qué en la nube.|
+Privilegio mínimo|least privilege|Dar solo los permisos necesarios y nada más.|
+Infraestructura como código|IaC, Terraform|Describir servidores y servicios en archivos para crearlos siempre igual.|
+Responsabilidad compartida|shared responsibility|El proveedor cuida la nube; tú cuidas lo que pones en ella.|
+Instancia spot|spot instance|Capacidad sobrante más barata que te pueden quitar en cualquier momento.|
+Costos de salida|egress|Cobro por sacar datos de la nube.|
+FinOps||Prácticas para cuidar el gasto en la nube.|
+Alerta de presupuesto|budget alert|Aviso cuando el gasto llega a un límite.|Conviene ponerla el primer día.
+Respaldo|backup|Copia de seguridad que se puede restaurar.|
+RPO y RTO||Cuántos datos puedes perder y cuánto tiempo puedes estar sin servicio.|
+Microservicios|microservices|Dividir una aplicación en servicios pequeños e independientes.|
+Nube híbrida y multinube|hybrid, multicloud|Híbrida: mezcla servidores propios y nube. Multinube: usa varias nubes.|
