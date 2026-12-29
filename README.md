@@ -14,9 +14,11 @@ Ya se puede jugar **SQL** completo (80 lecciones) y **Python** completo (95 lecc
 | `herramientas/` | Donde se escriben y se prueban las lecciones |
 | `sw.js` | Hace que funcione sin internet |
 
-## Candado de diseño
+## Candados
 
-Mientras se construye, todos los niveles están abiertos. En Cielo hay un interruptor para probar los bloqueos. Para la versión final, en `app/app.js` se cambia `DISENO=true` por `DISENO=false`.
+Al empezar solo está abierto SQL. Los demás mundos se abren al terminar el nivel que piden (`pide` en `contenido/indice.json`) o al pasar una prueba.
+En **Cielo**, «Abrir todos los mundos» quita los candados después de un aviso y se puede volver a apagar. El avance cuenta igual y no se pierde.
+Para revisar contenido sin jugarlo, abre la página con `?pruebas=1`: aparece «Saltar» y nada cambia tu avance.
 
 ## Agregar un nivel
 

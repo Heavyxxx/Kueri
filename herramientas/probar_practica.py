@@ -10,7 +10,7 @@ W,A=int(sys.argv[1]),int(sys.argv[2]);er=[];F=[]
 G={"n":{"sql-basico":{"ya":31,"est":{str(i):3 for i in range(31)},"fin":1},"sql-intermedio":{"ya":14,"est":{str(i):2 for i in range(14)}},"python-basico":{"ya":9,"est":{str(i):3 for i in range(9)}}},"salto":{},"rep":[],"racha":4,"dia":"","m":0}
 with P() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome');c=b.new_context(viewport=dict(width=W,height=A),device_scale_factor=1.5,has_touch=True,is_mobile=W<800);g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)+(e.stack or '')[:260]));g.set_default_timeout(9000)
-  U=f'http://127.0.0.1:{S.server_address[1]}/'
+  U=f'http://127.0.0.1:{S.server_address[1]}/?pruebas=1'
   def f(): g.screenshot(path=f'/tmp/q{len(F)}.png');F.append(1)
   def t(s,k=0,ms=500): g.locator(s).nth(k).click();g.wait_for_timeout(ms)
   col=lambda:g.evaluate("document.querySelector('meta[name=theme-color]').content")

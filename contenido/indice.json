@@ -8,7 +8,7 @@
  {"id": "estadistica-basico", "pre": "est-b-", "mundo": 2, "nivel": 0, "nombre": "Estadística básica", "tema": "valle", "archivo": "estadistica-basico.json", "pide": "sql-basico"},
  {"id": "estadistica-intermedio", "pre": "est-i-", "mundo": 2, "nivel": 1, "nombre": "Estadística intermedia", "tema": "laguna", "archivo": "estadistica-intermedio.json", "pide": "estadistica-basico"},
  {"id": "estadistica-avanzado", "pre": "est-a-", "mundo": 2, "nivel": 2, "nombre": "Estadística avanzada", "tema": "orquidea", "archivo": "estadistica-avanzado.json", "pide": "estadistica-intermedio"},
- {"id": "excel-basico", "pre": "xl-b-", "mundo": 3, "nivel": 0, "nombre": "Excel básico", "tema": "trigo", "archivo": "excel-basico.json"},
+ {"id": "excel-basico", "pre": "xl-b-", "mundo": 3, "nivel": 0, "nombre": "Excel básico", "tema": "trigo", "archivo": "excel-basico.json", "pide": "sql-basico"},
  {"id": "excel-intermedio", "pre": "xl-i-", "mundo": 3, "nivel": 1, "nombre": "Excel intermedio", "tema": "huerto", "archivo": "excel-intermedio.json", "pide": "excel-basico"},
  {"id": "excel-avanzado", "pre": "xl-a-", "mundo": 3, "nivel": 2, "nombre": "Excel avanzado", "tema": "globos", "archivo": "excel-avanzado.json", "pide": "excel-intermedio"},
  {"id": "git-basico", "pre": "git-b-", "mundo": 4, "nivel": 0, "nombre": "Terminal y Git básico", "tema": "cueva", "archivo": "git-basico.json", "pide": "sql-basico"},

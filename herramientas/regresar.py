@@ -10,7 +10,7 @@ W,A=int(sys.argv[1]),int(sys.argv[2]);er=[];n=[0];mal=0
 G={"n":{"sql-basico":{"ya":31,"est":{str(i):3 for i in range(31)},"fin":1},"sql-intermedio":{"ya":14,"est":{str(i):2 for i in range(14)}},"python-basico":{"ya":9,"est":{str(i):3 for i in range(9)}},"ml-basico":{"ya":5,"est":{str(i):3 for i in range(5)}}},"salto":{},"rep":[],"racha":4,"dia":"","m":0}
 with P() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome');c=b.new_context(viewport=dict(width=W,height=A),device_scale_factor=1.5,has_touch=True,is_mobile=W<800);g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)))
-  U=f'http://127.0.0.1:{S.server_address[1]}/'
+  U=f'http://127.0.0.1:{S.server_address[1]}/?pruebas=1'
   ids=[z['id'] for z in json.load(open(R+'/contenido/indice.json'))['niveles']]
   assert all(k in ids for k in G['n']),ids[:6]
   g.goto(U);g.evaluate("g=>localStorage.setItem('kueri-avance',JSON.stringify(g))",G);g.goto('about:blank');g.goto(U);g.wait_for_timeout(5200)
