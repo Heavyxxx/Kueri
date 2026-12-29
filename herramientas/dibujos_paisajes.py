@@ -89,8 +89,8 @@ tul=('<circle cx="98" cy="18" r="8" fill="#FBD98A"/>'+nub(20,18,.7)+P('M0 84Q30 
 TS=dict(cenote=cen,jacaranda=jac,monarca=mon,feria=fer,kiosco=kio,volcan=vol,fogata=fog,puente=pue,ahuehuete=tul)
 # color: (aro/hecho 3), (ahora), (pro), (mar), ola, arr, css boton,g1,g2
 C=dict(
-cenote=(['#4FA3B8','#1D6474','#C5E6EC'],['#FFFFFF','#C4E0E6','#F3FAFB'],['#E3F0F2','#BFD6DB','#F8FCFD'],['#FDFBF6','#F1EDE0','#DFD6BF'],'#CDC1A4',['#C4E4EA','#CFE3C2','#F6E3B8'],'#1D6474','#2F8296','#C2683F'),
-jacaranda=(['#9A7FC4','#5F4690','#E0D5F0'],['#FFFFFF','#DBD0EB','#F9F7FC'],['#EFEAF6','#D2C8E0','#FCFAFD'],['#FEFCFF','#F2ECF9','#DED2EE'],'#CBBBE2',['#DDD0F0','#F9DDBB','#CDE3D2'],'#5F4690','#7F63B2','#C2683F'),
+cenote=(['#4FA3B8','#1D6474','#C5E6EC'],['#FFFFFF','#C4E0E6','#F3FAFB'],['#E3F0F2','#BFD6DB','#F8FCFD'],['#FDFBF6','#F1EDE0','#DFD6BF'],'#CDC1A4',['#C4E4EA','#CFE3C2','#F6E3B8'],'#1D6474','#2F8296','#8A5FA8'),
+jacaranda=(['#9A7FC4','#5F4690','#E0D5F0'],['#FFFFFF','#DBD0EB','#F9F7FC'],['#EFEAF6','#D2C8E0','#FCFAFD'],['#FEFCFF','#F2ECF9','#DED2EE'],'#CBBBE2',['#DDD0F0','#F9DDBB','#CDE3D2'],'#5F4690','#7F63B2','#2F8296'),
 monarca=(['#EE9A45','#A65A17','#FBE0BF'],['#FFFFFF','#F3DBBC','#FFFAF3'],['#FAEEDD','#E2CFB4','#FEFBF6'],['#FCFEFB','#ECF4EA','#D3E5D0'],'#B9D3B6',['#CDE3CA','#FBE0B4','#C9DEE6'],'#9A5212','#C9772B','#4E8465'),
 feria=(['#5E9FC0','#26607F','#CDE4EF'],['#FFFFFF','#C9DEE9','#F4FAFC'],['#E4EFF4','#C1D3DC','#F9FCFD'],['#FFFBF7','#FBEDE1','#F3D7C2'],'#E9C5AC',['#FAD6C2','#CBE2EE','#F9E5B3'],'#26607F','#3F84A6','#C8583A'),
 kiosco=(['#C46C73','#8A3A44','#F3D6D8'],['#FFFFFF','#EBCDCF','#FDF7F7'],['#F7E8E8','#DCC6C6','#FDF9F9'],['#FEFDF9','#F6F0E2','#E7DCC2'],'#D9CBAC',['#F3D3CF','#D3E5C9','#F9E3B4'],'#8A3A44','#AE555E','#4F8A72'),

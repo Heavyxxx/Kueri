@@ -34,5 +34,14 @@
  {"id": "ingenieria-avanzado", "pre": "ing-a-", "mundo": 10, "nivel": 2, "nombre": "Ingeniería avanzada", "tema": "represa", "archivo": "ingenieria-avanzado.json", "pide": "ingenieria-intermedio"},
  {"id": "nube-basico", "pre": "nub-b-", "mundo": 11, "nivel": 0, "nombre": "Nube básica", "tema": "papalotes", "archivo": "nube-basico.json", "pide": "python-basico"},
  {"id": "nube-intermedio", "pre": "nub-i-", "mundo": 11, "nivel": 1, "nombre": "Nube intermedia", "tema": "teleferico", "archivo": "nube-intermedio.json", "pide": "nube-basico"},
- {"id": "nube-avanzado", "pre": "nub-a-", "mundo": 11, "nivel": 2, "nombre": "Nube avanzada", "tema": "eolico", "archivo": "nube-avanzado.json", "pide": "nube-intermedio"}
+ {"id": "nube-avanzado", "pre": "nub-a-", "mundo": 11, "nivel": 2, "nombre": "Nube avanzada", "tema": "eolico", "archivo": "nube-avanzado.json", "pide": "nube-intermedio"},
+ {"id": "dl-basico", "pre": "dl-b-", "mundo": 12, "nivel": 0, "nombre": "Deep learning básico", "tema": "cenote", "archivo": "dl-basico.json", "pide": "ml-basico"},
+ {"id": "dl-intermedio", "pre": "dl-i-", "mundo": 12, "nivel": 1, "nombre": "Deep learning intermedio", "tema": "jacaranda", "archivo": "dl-intermedio.json", "pide": "dl-basico"},
+ {"id": "dl-avanzado", "pre": "dl-a-", "mundo": 12, "nivel": 2, "nombre": "Deep learning avanzado", "tema": "monarca", "archivo": "dl-avanzado.json", "pide": "dl-intermedio"},
+ {"id": "ia-basico", "pre": "ia-b-", "mundo": 13, "nivel": 0, "nombre": "IA generativa básica", "tema": "feria", "archivo": "ia-basico.json", "pide": "python-basico"},
+ {"id": "ia-intermedio", "pre": "ia-i-", "mundo": 13, "nivel": 1, "nombre": "IA generativa intermedia", "tema": "kiosco", "archivo": "ia-intermedio.json", "pide": "ia-basico"},
+ {"id": "ia-avanzado", "pre": "ia-a-", "mundo": 13, "nivel": 2, "nombre": "IA generativa avanzada", "tema": "volcan", "archivo": "ia-avanzado.json", "pide": "ia-intermedio"},
+ {"id": "etica-basico", "pre": "eti-b-", "mundo": 14, "nivel": 0, "nombre": "Ética básica", "tema": "fogata", "archivo": "etica-basico.json", "pide": "sql-basico"},
+ {"id": "etica-intermedio", "pre": "eti-i-", "mundo": 14, "nivel": 1, "nombre": "Ética intermedia", "tema": "puente", "archivo": "etica-intermedio.json", "pide": "etica-basico"},
+ {"id": "etica-avanzado", "pre": "eti-a-", "mundo": 14, "nivel": 2, "nombre": "Ética avanzada", "tema": "ahuehuete", "archivo": "etica-avanzado.json", "pide": "etica-intermedio"}
 ]}

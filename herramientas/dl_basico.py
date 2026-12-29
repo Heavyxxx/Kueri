@@ -25,7 +25,7 @@ py(p,'¿Qué muestra?','print(x * w)','Multiplica en parejas, todavía sin sumar
 mo('Mueve el peso de “horas” hasta que la neurona dé 5.','k',[0,3,.5,.5],[['=k','peso','',1],['=2*k+1','resultado','',1]],['=2*k+1',4.9,5.1],'2',rd([2,1],n=[['horas','sueño'],['puntos']],w=[[['k',.5]]],nw=1,v=[[2,2],['2*k+1']]),'2 × peso + 1.','Entrenar es esto: mover pesos hasta que salga lo correcto.',ctl='Peso')])
 
 lec('El punto de partida',[
-T('A la suma se le agrega un número fijo: el sesgo, o bias. Es con lo que empiezas aunque todos los datos sean cero, como el banderazo del taxi.',graf=fu('2*x+3',[0,6],[0,16],'8 pesos de tarifa: 2 por km + 3',pts=[[0,None,'inicio']])),
+T('A la suma se le agrega un número fijo: el sesgo, o bias. Es con lo que empiezas aunque todos los datos sean cero, como el banderazo del taxi.',graf=fu('2*x+3',[0,6],[0,16],'Taxi: 2 por km, más 3 de banderazo',pts=[[0,None,'inicio']])),
 Y('Con datos en cero queda solo el sesgo.','import numpy as np\ndef neurona(x, w, b):\n    return x @ w + b\n\nw, b = np.array([2.0, 1.0]), 3\nprint(neurona(np.array([0, 0]), w, b))\nprint(neurona(np.array([4, 1]), w, b))')],[
 nu('w = 2, b = 3, x = 5. ¿Cuánto da?',13,'2*5+3','10 más 3.','Una recta de toda la vida.'),
 py(w,'Escribe neurona(x, w, b) que regrese x @ w + b. Muestra neurona(x, w, 1).','def neurona(x, w, b):\n    return x @ w + b\nprint(neurona(x, w, 1))','return x @ w + b','La pieza con la que se arma todo lo demás.',**A('x = np.array([1.0, 2.0])\nw = np.array([3.0, 0.5])','x = np.array([0.0, 0.0])\nw = np.array([3.0, 0.5])')),

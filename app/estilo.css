@@ -294,5 +294,14 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 [data-tema=papalotes] #camino,[data-tema=papalotes] #clase{--aro:#F2C27C;--boton:#A94A2C;--g1:#C9613F;--g2:#3A7DAE;--a0:#FAFDFF;--linea:#DCE9F1;--sombra:rgba(120,70,45,.1)}
 [data-tema=teleferico] #camino,[data-tema=teleferico] #clase{--aro:#F2C27C;--boton:#3A5E80;--g1:#4C7BA3;--g2:#C2583B;--a0:#FAFCFE;--linea:#D8E3ED;--sombra:rgba(45,75,105,.1)}
 [data-tema=eolico] #camino,[data-tema=eolico] #clase{--aro:#F2C27C;--boton:#3F6B50;--g1:#4E8465;--g2:#C2643F;--a0:#FFFCF6;--linea:#EBE1CF;--sombra:rgba(80,75,45,.1)}
+[data-tema=cenote] #camino,[data-tema=cenote] #clase{--aro:#F2C27C;--boton:#1D6474;--g1:#2F8296;--g2:#8A5FA8;--a0:#FDFBF6;--linea:color-mix(in srgb,#1D6474 13%,#fff);--sombra:rgba(29,100,116,.1)}
+[data-tema=jacaranda] #camino,[data-tema=jacaranda] #clase{--aro:#F2C27C;--boton:#5F4690;--g1:#7F63B2;--g2:#2F8296;--a0:#FEFCFF;--linea:color-mix(in srgb,#5F4690 13%,#fff);--sombra:rgba(95,70,144,.1)}
+[data-tema=monarca] #camino,[data-tema=monarca] #clase{--aro:#F2C27C;--boton:#9A5212;--g1:#C9772B;--g2:#4E8465;--a0:#FCFEFB;--linea:color-mix(in srgb,#9A5212 13%,#fff);--sombra:rgba(154,82,18,.1)}
+[data-tema=feria] #camino,[data-tema=feria] #clase{--aro:#F2C27C;--boton:#26607F;--g1:#3F84A6;--g2:#C8583A;--a0:#FFFBF7;--linea:color-mix(in srgb,#26607F 13%,#fff);--sombra:rgba(38,96,127,.1)}
+[data-tema=kiosco] #camino,[data-tema=kiosco] #clase{--aro:#F2C27C;--boton:#8A3A44;--g1:#AE555E;--g2:#4F8A72;--a0:#FEFDF9;--linea:color-mix(in srgb,#8A3A44 13%,#fff);--sombra:rgba(138,58,68,.1)}
+[data-tema=volcan] #camino,[data-tema=volcan] #clase{--aro:#F2C27C;--boton:#35557C;--g1:#4E76A5;--g2:#BF6A34;--a0:#FEFDF7;--linea:color-mix(in srgb,#35557C 13%,#fff);--sombra:rgba(53,85,124,.1)}
+[data-tema=fogata] #camino,[data-tema=fogata] #clase{--aro:#F2C27C;--boton:#8E4C19;--g1:#B96B2C;--g2:#6B62A0;--a0:#FCFBFE;--linea:color-mix(in srgb,#8E4C19 13%,#fff);--sombra:rgba(142,76,25,.1)}
+[data-tema=puente] #camino,[data-tema=puente] #clase{--aro:#F2C27C;--boton:#2F6B4F;--g1:#458A69;--g2:#C1623C;--a0:#FAFDFE;--linea:color-mix(in srgb,#2F6B4F 13%,#fff);--sombra:rgba(47,107,79,.1)}
+[data-tema=ahuehuete] #camino,[data-tema=ahuehuete] #clase{--aro:#F2C27C;--boton:#3D6B38;--g1:#568A4F;--g2:#C2683F;--a0:#FEFCF6;--linea:color-mix(in srgb,#3D6B38 13%,#fff);--sombra:rgba(61,107,56,.1)}
 [data-tema=represa] #camino,[data-tema=represa] #clase{--aro:#F2C27C;--boton:#2B5878;--g1:#3F7CA6;--g2:#CC7430;--a0:#F9FCFE;--linea:#D3E3ED;--sombra:rgba(35,80,115,.1)}
 .rg{display:block;padding-left:var(--s);text-indent:calc(var(--s)*-1)}.rg>*{text-indent:0}.lin .hielo.rl{padding-left:calc(13px + var(--s));text-indent:calc(var(--s)*-1)}
