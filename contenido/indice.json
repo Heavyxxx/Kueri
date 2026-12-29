@@ -17,5 +17,7 @@
  {"id": "limpieza-basico", "mundo": 5, "nivel": 0, "nombre": "Limpieza básica", "tema": "manantial", "archivo": "limpieza-basico.json", "pide": "sql-basico"},
  {"id": "limpieza-intermedio", "mundo": 5, "nivel": 1, "nombre": "Limpieza intermedia", "tema": "faro", "archivo": "limpieza-intermedio.json", "pide": "limpieza-basico"},
  {"id": "limpieza-avanzado", "mundo": 5, "nivel": 2, "nombre": "Limpieza avanzada", "tema": "cristal", "archivo": "limpieza-avanzado.json", "pide": "limpieza-intermedio"},
- {"id": "visualizacion-basico", "mundo": 6, "nivel": 0, "nombre": "Visualización básica", "tema": "taller", "archivo": "visualizacion-basico.json", "pide": "sql-basico"}
+ {"id": "visualizacion-basico", "mundo": 6, "nivel": 0, "nombre": "Visualización básica", "tema": "taller", "archivo": "visualizacion-basico.json", "pide": "sql-basico"},
+ {"id": "visualizacion-intermedio", "mundo": 6, "nivel": 1, "nombre": "Visualización intermedia", "tema": "lavanda", "archivo": "visualizacion-intermedio.json", "pide": "visualizacion-basico"},
+ {"id": "visualizacion-avanzado", "mundo": 6, "nivel": 2, "nombre": "Visualización avanzada", "tema": "galeria", "archivo": "visualizacion-avanzado.json", "pide": "visualizacion-intermedio"}
 ]}

@@ -56,7 +56,7 @@ for (i,c,en,ar),(s,t,m,fi,nan) in zip(job,R):
   if (a,b)!=(s,t): ko('DISTINTO',i,repr(c),'\n  real',repr(a),b,'\n  kueri',repr(s),t,m)
   er+=bool(b)
   if VIS and not b:
-    d=FR.compara(fig,fi)
+    d=FR.compara(fig,fi,'sns.' in c)
     if d or nan: ko('FIGURA',i,repr(c),str(d)[:300],'NaN' if nan else '')
 J="const K=require('../app/pyplot.js'),C=JSON.parse(require('fs').readFileSync(0));let n=0;for(const l of C.lecciones){const v=new Set;for(const x of l.ej){n++;if(v.has(x.pide))console.log('pregunta repetida',x.id);v.add(x.pide);const ok=q=>{try{return !!K.juzga(x,q).ok}catch(e){return console.log('JS',x.id,e.stack.slice(0,200))}};if(x.tipo=='predecir'){const b=x.fijo||K.prog(x,x.sol).sale.trimEnd();if(x.op.filter(o=>o==b).length!=1)console.log('PREDECIR',x.id,JSON.stringify(b),JSON.stringify(x.op))}else{if(!ok(x.sol))console.log('SOL',x.id,JSON.stringify(K.juzga(x,x.sol)));if(!K.prog(x,x.sol).sale.trim()&&!K.prog(x,x.sol).fig)console.log('sin salida',x.id)}if(x.tipo=='corregir'&&ok(x.q))console.log('YA CORRECTA',x.id);if(x.tipo=='completar')x.op.forEach(o=>{const q=x.q.replace('___',o);if(ok(q)!=(q==x.sol))console.log('OPCION',x.id,o)});if(x.op&&new Set(x.op).size<x.op.length)console.log('opción repetida',x.id);if((x.tipo=='escribir'||x.tipo=='corregir')&&!x.otro&&!x.otra&&!x.otros&&!x.prueba&&x.antes)console.log('aviso: sin segundo juego',x.id)}}console.log('ejercicios',n)"
 o=subprocess.run(['node','-e',J],input=json.dumps(C),capture_output=True,text=True);print(o.stdout,o.stderr);mal+=sum(not x.startswith(('aviso','ejercicios')) for x in o.stdout.strip().split('\n'))
