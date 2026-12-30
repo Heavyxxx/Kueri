@@ -159,7 +159,7 @@ proye=chico(c_(376,196,18,'#FFCF6B')+an('a-des',0,nube(166,196,.5))+an('a-des',2
 # posiciones: x, y, ancho del planeta; x, y del nombre (en 390 de ancho)
 LUG=[(66,4,278,205,176),(-16,262,244,106,450),(150,404,252,276,600),(-20,560,244,102,750),(152,724,244,274,914)]
 LUG2=[(66,4,290,140,176),(4,300,290,149,430)]   # con dos mundos caben más grandes
-GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2','#CDE6DA','#E3DCF5'],es='#D8B46A',mundos=[
+GAL=[dict(n='Raíces',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2','#CDE6DA','#E3DCF5'],es='#D8B46A',mundos=[
  dict(i=15,n='Bases de datos',c='#5F7A1F',r='SQL',t='Diseña dónde y cómo se guardan los datos para que no fallen.',id='bases',pre='bd',nom=['Bases básicas','Bases intermedias','Bases avanzadas'],pide='sql-basico',tema=['talavera','panal','hacienda'],
   svg=planeta('bas',['#FCFDF0','#E2EDBE'],['#A9BF62','#5F7A1F'],['#E6EFC4','#F0A63C'],bases)),
  dict(i=16,n='NoSQL',c='#A2491B',r='Bases de datos',t='Documentos, claves, grafos y otras formas de guardar datos.',id='nosql',pre='nos',nom=['NoSQL básico','NoSQL intermedio','NoSQL avanzado'],pide='bases-basico',tema=['bazar','trajinera','archipielago'],
@@ -170,7 +170,7 @@ GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2
   svg=planeta('con',['#F6FFFC','#CFEEE6'],['#6FC2AF','#1E8272'],['#D3F1EA','#F2B64C'],conseguir)),
  dict(i=19,n='Algoritmos',c='#9C3F57',r='Python',t='Resuelve problemas paso a paso y prepárate para entrevistas.',id='algoritmos',pre='alg',nom=['Algoritmos básicos','Algoritmos intermedios','Algoritmos avanzados'],pide='python-basico',tema=['laberinto','ajedrez','telar'],
   svg=planeta('alg',['#FFFAFB','#F9DCE3'],['#DE93A6','#A84A64'],['#FBE1E7','#5DA9A0'],algoritmos))]),
- dict(n='Especialidades',g=7,cielo='#FDF4EE',au=['#E2D3F2','#C9E2F2','#FBE0B4','#CFE8D3','#F8D3D3'],es='#D9A07A',mundos=[
+ dict(n='Horizonte',g=7,cielo='#FDF4EE',au=['#E2D3F2','#C9E2F2','#FBE0B4','#CFE8D3','#F8D3D3'],es='#D9A07A',mundos=[
  dict(i=20,n='Experimentos',c='#73439A',r='Estadística',t='Descubre qué causa qué, con pruebas y sin engañarte.',id='causas',pre='cau',nom=['Experimentos básico','Experimentos intermedio','Experimentos avanzado'],pide='estadistica-basico',tema=['balanza','gemelos','cauces'],
   svg=planeta('cau',['#FDFAFF','#E7DBF3'],['#B797D6','#7A4FA2'],['#E8DCF4','#F2B64C'],causas)),
  dict(i=21,n='Series de tiempo',dx=-15,c='#1D6590',r='Python',t='Entiende lo que pasó día a día y pronostica lo que sigue.',id='series',pre='ser',nom=['Series de tiempo básico','Series de tiempo intermedio','Series de tiempo avanzado'],pide='python-basico',tema=['carrusel','estaciones','mareas'],
@@ -181,7 +181,7 @@ GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2
   svg=planeta('pro',['#F8FFFA','#D5EFDD'],['#84C09A','#38764F'],['#D8F0E0','#F2A24C'],fabri)),
  dict(i=24,n='Mapas',c='#96354A',r='Python',t='Responde preguntas donde el lugar lo cambia todo.',id='mapas',pre='map',nom=['Mapas básico','Mapas intermedio','Mapas avanzado'],pide='python-basico',tema=['brujula','mirador','caminos'],
   svg=planeta('map',['#FFFBFB','#F8DEE0'],['#DB98A2','#A04257'],['#FAE2E4','#5B9FC8'],mapas))]),
- dict(n='El trabajo real',g=8,cielo='#F3F6EE',au=['#D6D9F6','#F8D9C2','#C6E6E0','#F0D3EA','#D5E8BE'],es='#A9B87A',mundos=[
+ dict(n='Tierra Firme',g=8,cielo='#F3F6EE',au=['#D6D9F6','#F8D9C2','#C6E6E0','#F0D3EA','#D5E8BE'],es='#A9B87A',mundos=[
  dict(i=25,n='Textos',dx=38,c='#4A4FA3',r='Python',t='Encuentra lo que dice la gente en miles de comentarios.',id='textos',pre='txt',nom=['Textos básico','Textos intermedio','Textos avanzado'],pide='python-basico',tema=['imprenta','librero','plaza'],
   svg=planeta('txt',['#FAFAFF','#DDE0F6'],['#9DA2DC','#4A4FA3'],['#E0E2F7','#F2A24C'],textos)),
  dict(i=26,n='Industrias',c='#9A4417',r='Estadística',t='Conoce las preguntas y los números de cada tipo de empresa.',id='industrias',pre='ind',nom=['Industrias básico','Industrias intermedio','Industrias avanzado'],pide='estadistica-basico',tema=['avenida','parcela','aeropuerto'],
@@ -195,7 +195,7 @@ GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2
 st=lambda x,y,s,c: P(f'M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}Z',c)
 def main():
   h=open(R+'index.html').read();a=open(R+'app/app.js').read();I=json.load(open(R+'contenido/indice.json'));cu=[]
-  viejo=[z for z in I['niveles'] if z['mundo']<15];nuevo=[];sec='';M=json.loads(re.search(r'const M=(\[.*?\]),GN=',a).group(1))[:15];GN=['Fundamentos','Análisis','Avanzado']
+  viejo=[z for z in I['niveles'] if z['mundo']<15];nuevo=[];sec='';M=json.loads(re.search(r'const M=(\[.*?\]),GN=',a).group(1))[:15];GN=['Origen','Hallazgo','Ingenio']
   for k,G in enumerate(GAL):
     m=[x for x in G['mundos'] if all(os.path.exists(R+f"contenido/{x['id']}-{v}.json") for v in('basico','intermedio','avanzado'))]
     if not m: continue

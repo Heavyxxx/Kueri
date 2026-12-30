@@ -7,7 +7,7 @@ def mal(*a):
   global fallos;fallos+=1;print('FALLO',*a)
 try:
  with P() as p:
-  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--no-proxy-server']);x=b.new_context(viewport=dict(width=W,height=H),has_touch=True);g=x.new_page();g.add_init_script('window.FIJO=1');g.on('pageerror',lambda e:mal('js',e,(e.stack or '')[:300]));g.set_default_timeout(5000)
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--no-proxy-server']);x=b.new_context(viewport=dict(width=W,height=H),has_touch=True);g=x.new_page();g.add_init_script('window.FIJO=1');g.add_init_script("try{localStorage.setItem('kueri-mapa','plano')}catch{}");g.on('pageerror',lambda e:mal('js',e,(e.stack or '')[:300]));g.set_default_timeout(5000)
   sh=lambda k:g.screenshot(path=f'/tmp/j{W}-{k}.png')
   def abre():
     g.goto(U,wait_until='commit');g.wait_for_timeout(700);g.click('#app',position=dict(x=20,y=20));g.wait_for_timeout(200);g.add_style_tag(content='#cz>*,.fin *,.tb td,.dice .car{animation-duration:.01s!important;animation-delay:0s!important}');g.click('#empezar');g.wait_for_timeout(400);g.keyboard.press('Escape');g.wait_for_timeout(1200);g.click('.aqui');g.wait_for_timeout(700)

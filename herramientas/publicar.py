@@ -16,11 +16,22 @@ for z in I['niveles']:
     p=subprocess.run([sys.executable,'probar_py.py' if c.get('motor')=='py' else 'probar_est.py' if c.get('motor')=='est' else 'probar_xl.py' if c.get('motor')=='xl' else 'probar_git.py' if c.get('motor')=='git' else 'probar_mix.py' if c.get('motor')=='mix' else 'probar_sql.py','../contenido/'+z['archivo']],capture_output=True,text=True);print(p.stdout.strip().split('\n')[-1])
     if p.returncode: sys.exit(p.stdout+p.stderr)
     open(lis,'a').write(k+'\n')
+# los números que se presumen salen de los datos, nunca a mano
+Z=[json.load(open('../contenido/'+z['archivo']))['lecciones'] for z in I['niveles']];nl=sum(len(l)-1 for l in Z);np_=sum(len(x['ej']) for l in Z for x in l);mu=len({z['mundo'] for z in I['niveles']})
+pr=json.load(open('../contenido/practica.json'));mi=len(json.load(open('../contenido/misiones.json')));ng=len(json.load(open('../contenido/glosario.json')));ne=sum(len(x[1]) for x in pr['entrevista']);npo=len(pr['proyectos'])
+def cambia(f,L):
+  x=open(f).read()
+  for a,b in L:
+    assert re.search(a,x),(f,a);x=re.sub(a,b,x)
+  open(f,'w').write(x)
+cambia('../index.html',[(r'<b>[+\d,]+</b><small>mundos',f'<b>{mu}</b><small>mundos'),(r'<b>[+\d,]+</b><small>lecciones',f'<b>{nl:,}</b><small>lecciones'),(r'<b>[+\d,]+</b><small>preguntas',f'<b>{np_:,}</b><small>preguntas'),(r'Tus \d+ mundos',f'Tus {mu} mundos')])
+cambia('../app/app.js',[(r"' de \d+':'\d+ casos'",f"' de {mi}':'{mi} casos'"),(r"'\d+ preguntas'\],\['glo','\d+ términos'",f"'{ne} preguntas'],['glo','{ng} términos'"),(r"'(?:Doce|\d+) proyectos guiados",f"'{'Doce' if npo==12 else npo} proyectos guiados")])
+print('números:',mu,'mundos',nl,'lecciones',np_,'preguntas',ne,'de entrevista',ng,'términos',mi,'casos',npo,'proyectos')
 h=lambda f:hashlib.sha1(open('../'+f,'rb').read()).hexdigest()[:8]
 s=open('../index.html').read();A=[]
-for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/pyplot.js','app/aprende.js','app/taller.js','app/redes.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/memoria.js','app/app.js'):
+for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/pyplot.js','app/aprende.js','app/taller.js','app/redes.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/memoria.js','app/galaxia.js','app/app.js'):
   s=re.sub(re.escape(f)+r'(\?v=\w+)?',f+'?v='+h(f),s);A.append(f+'?v='+h(f))
 open('../index.html','w').write(s)
-B=['./','index.html','manifest.webmanifest',*A,'contenido/indice.json','contenido/glosario.json','contenido/guias.json','contenido/practica.json','contenido/misiones.json','contenido/buscar.json',*('contenido/'+z['archivo'] for z in I['niveles']),'iconos/icono-180.png','iconos/icono-192.png','iconos/icono-512.png']
+B=['./','index.html','manifest.webmanifest',*A,'contenido/indice.json','contenido/glosario.json','contenido/guias.json','contenido/practica.json','contenido/misiones.json','contenido/buscar.json',*(f'iconos/mundos/{i}.webp' for i in range(mu)),*('contenido/'+z['archivo'] for z in I['niveles']),'iconos/icono-180.png','iconos/icono-192.png','iconos/icono-512.png']
 v=hashlib.sha1((s+''.join(h(b) for b in B if b.startswith('contenido'))).encode()).hexdigest()[:8]
 w=open('../sw.js').read();w=re.sub(r"const VERSION = '.*?'",f"const VERSION = 'kueri-{v}'",w);w=re.sub(r'const BASE = \[.*?\];','const BASE = '+json.dumps(B)+';',w,flags=re.S);open('../sw.js','w').write(w);print('versión',v)

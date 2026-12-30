@@ -20,7 +20,7 @@ def orden(sol,bl,lin):
         if r is not None: return r
   return f(sol,[])
 with P() as p:
-  b=p.chromium.launch(executable_path='/usr/bin/google-chrome');g=b.new_context(viewport=dict(width=W,height=A),has_touch=True,is_mobile=W<800,accept_downloads=True).new_page();g.on('pageerror',lambda e:er.append(str(e)));g.add_init_script('window.FIJO=0');g.set_default_timeout(8000);U=f'http://127.0.0.1:{S.server_address[1]}/'
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome');g=b.new_context(viewport=dict(width=W,height=A),has_touch=True,is_mobile=W<800,accept_downloads=True).new_page();g.add_init_script("try{localStorage.setItem('kueri-mapa','plano')}catch{}");g.on('pageerror',lambda e:er.append(str(e)));g.add_init_script('window.FIJO=0');g.set_default_timeout(8000);U=f'http://127.0.0.1:{S.server_address[1]}/'
   av=lambda:json.loads(g.evaluate("localStorage['kueri-avance']||'{}'"))
   def abre(): g.goto(U);g.wait_for_timeout(3500);g.click('#empezar');g.wait_for_timeout(1600)
   def contesta(mal=0):
