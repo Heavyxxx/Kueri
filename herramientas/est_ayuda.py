@@ -7,7 +7,10 @@ def el(pide,sol,op,pista,di,**k): return dict(tipo='elegir',pide=pide,sol=sol,op
 def nu(pide,sol,c,pista,di,**k): return dict(tipo='numero',pide=pide,sol=sol,c=c,pista=pista,di=di,**k)
 def to(pide,sol,era,graf,pista,di,**k): return dict(tipo='tocar',pide=pide,sol=sol,era=era,graf={**graf,'tq':1},pista=pista,di=di,**k)
 def mo(pide,mueve,r,lee,meta,era,graf,pista,di,**k): return dict(tipo='mover',pide=pide,mueve=mueve,r=r,lee=lee,meta=meta,era=era,graf=graf,pista=pista,di=di,**k)
-def ok(pide,sol,pista,di,mas=[],**k): return dict(tipo='ordenar',pide=pide,sol=sol,bl=sorted(sol+mas,key=lambda x:(hash_(x),x)),pista=pista,di=di,**k)
+def ok(pide,sol,pista,di,mas=[],**k):
+  bl=sorted(sol+mas,key=lambda x:(hash_(x),x))
+  if bl==sol: bl=bl[1:]+bl[:1] # que nunca salga ya ordenada
+  return dict(tipo='ordenar',pide=pide,sol=sol,bl=bl,pista=pista,di=di,**k)
 def hash_(x): return sum(ord(c)*(i*7+3) for i,c in enumerate(x))%17
 def ba(c,v,t='',**k): return dict(t='barras',c=c,v=v,n0=t,**k)
 def pu(d,a,b,t='',**k): return dict(t='puntos',d=d,min=a,max=b,n0=t,**k)

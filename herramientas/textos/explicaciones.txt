@@ -1,0 +1,45 @@
+est-a-02-6|Cero por lo que sea sigue siendo cero. No digas nunca “imposible” si algo solo es muy raro.
+est-a-10-4|Si exiges demasiado, baja el error tipo I y sube el tipo II.
+lim-b-22-5|Texto más vacío da vacío. Llena antes con fillna("").
+mat-b-05-5|Las distancias se elevan al cuadrado y la raíz las regresa a las unidades originales.
+mat-b-12-4|Todo número a la cero vale 1, así que la curva siempre pasa por 1.
+mat-b-25-6|Un error de −100 y otro de 100 suman cero, y parecería un modelo perfecto.
+mat-a-04-4|Si no estandarizas, el sueldo se lleva todo el componente porque sus números son más grandes.
+neg-b-01-1|Es un dato que cambia y te hace actuar: si sube, compras menos leche.
+neg-i-07-6|Si A le gana a A, algo está roto. Es una revisión barata.
+ing-b-07-4|Pega el texto tal cual en la consulta. Si n lo escribió un desconocido, estás en sus manos.
+ing-a-04-2|Filtrar antes de mover: si filtras 90 %, solo mudas la décima parte.
+ing-a-13-2|Con apellidos muy comunes, unos grupos quedan enormes. Es el sesgo otra vez.
+nub-b-13-1|Lo que no se permite está prohibido de fábrica.
+nub-i-07-2|Con el mismo código, lo que cambia es la versión, el permiso, el tamaño o los datos.
+nub-i-14-6|Avisa por lo que le duele a la gente. Los síntomas van primero y las causas, en el tablero.
+nub-a-01-2|La cuenta supone que son independientes, y a veces comparten la misma base, el mismo error de código o el mismo edificio.
+nub-a-09-2|Si tu plataforma no es más fácil que hacerlo solos, tienen razón en no usarla.
+dl-b-03-4|Un peso por dato y un sesgo: 10 pesos y 1 sesgo.
+dl-b-04-5|Una recta dentro de otra recta es otra recta. La activación es lo que permite curvas.
+dl-b-11-3|Restar un negativo es sumar, así que w sube. La red dijo 6 y eran 10: hacía falta más peso.
+dl-b-19-6|Recta de recta sigue siendo recta. No avisa: solo aprende poco.
+dl-i-11-3|Un resultado demasiado bueno suele ser fuga de datos. Desconfía siempre.
+dl-i-27-4|En cada paso el recuerdo se parte a la mitad. A eso se le llama olvidar.
+dl-i-29-3|El giro se hace cada vez que se pide la foto, así que sale distinta en cada época.
+dl-i-29-5|El mismo paciente no puede estar en los dos lados. Si lo está, el examen es trampa.
+dl-a-14-1|Cada foto con su texto debe ser alto y lo demás, bajo. Se llama aprendizaje contrastivo.
+ia-b-18-1|Lo que no digas lo decide el modelo, y suele escoger lo más visto.
+ia-i-24-1|Un cálculo de nómina no puede fallar ni una vez de cada 50. Un programa es exacto y se puede comprobar.
+bd-i-12-5|Si todos toman las filas en el mismo orden, no se bloquean. Por ejemplo, de menor a mayor id.
+con-a-12-4|Se llama análisis de sensibilidad. Si la conclusión aguanta los dos casos, es firme.
+alg-b-09-3|Necesita la lista ordenada. Si no lo está, usa el conjunto de la lección del diccionario.
+alg-a-03-5|Si apagas una casilla, harías que otro dato diera “seguro que no”, y sería mentira.
+cau-b-05-5|Si ningún resultado cambia la decisión, ahórrate la prueba.
+cau-a-13-3|Vuelven por el regalo y no por gusto. Si premias la señal, deja de anunciar.
+ser-i-11-4|Es demanda censurada. Si dejas ese número, pides menos, se vuelve a agotar y pides todavía menos.
+equ-b-05-5|Si es de todos, no es de nadie. La otra persona ayuda, pero una responde.
+equ-b-07-5|Di si afecta o no. Si SÍ cambia la decisión, dilo también: es incómodo un minuto.
+equ-i-02-3|Si bajas el precio y no el trabajo, le enseñas que tu primer precio era mentira.
+equ-a-03-5|Pregúntales por separado. Si salen tres respuestas distintas, ya sabes por dónde empezar.
+car-b-06-2|Quieren saber si te conoces. “Me meto tanto en un detalle que se me va la hora; ahora pongo alarma”.
+car-b-06-3|Si tu respuesta sirve igual para otra empresa, cámbiala. Diez minutos en su página bastan.
+car-b-09-6|Si no puedes contestar una pregunta de eso mañana, mejor quítalo.
+xl-b-16-4|Va 5, 8, 11, 14. Para llegar al cuarto se dan 3 pasos, no 4.
+ml-b-27-1|Se llena solo después de cancelar: si hay motivo, ya canceló. El modelo aprende eso y nada más.
+txt-a-jefe-6|Correlación no es causa. Prueba la doble ventana en 5 hoteles escogidos al azar: cuesta menos que equivocarse en 80.

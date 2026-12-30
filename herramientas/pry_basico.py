@@ -26,6 +26,7 @@ V2='''fecha,sucursal,producto,horneado,vendido,precio
 2026-05-08,PLAYA,dona,30,21,20
 2026-05-08,PLAYA,dona,30,21,20
 2026-05-11,Sur,oreja,50,,12
+2026-05-11,Sur,oreja,50,,12
 '''
 def F(otro=1): return A({'ventas.csv':V1},{'ventas.csv':V2},'import pandas as pd\ndf = pd.read_csv("ventas.csv")')
 LIM='import pandas as pd\ndf = pd.read_csv("ventas.csv")\ndf["sucursal"] = df["sucursal"].str.strip().str.title()\ndf = df.drop_duplicates().dropna()\ndf["sobra"] = df["horneado"] - df["vendido"]'

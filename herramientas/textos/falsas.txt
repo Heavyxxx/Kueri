@@ -1,0 +1,19 @@
+git-i-09-6|final · final 2|wip · wip · arreglo
+git-i-18-5|Ayuda por favor|No sirve
+lim-i-01-1|Un signo de más|Cualquier letra
+vis-b-jefe-4|Monto por mes|Té
+vis-i-05-6|Sí, más delgadas|Sí, en 3D
+vis-a-19-2|Análisis de ventas|Gráfica 3
+vis-a-19-5|Que es obvio|Otra cosa, para cambiar de tema
+ml-i-11-2|Más árboles|Entreno con menos datos
+ml-a-11-2|Se borraron|Esos días no hubo ventas
+neg-b-09-3|¿Cuánto dura?|¿Qué música lleva?
+neg-i-03-6|Es más exacto|No necesita datos
+neg-i-16-5|100 veces|El doble
+ing-b-04-5|Ninguno|Que las comas no se pueden guardar
+nub-b-09-1|Los respaldos|Cambiar los discos dañados
+dl-i-06-5|Después de step|Antes de calcular la pérdida
+ser-i-07-5|Vende 12 % menos|El martes se venden 12 piezas
+pro-a-02-6|Solo las ventas|Nada, el modelo lo recuerda
+map-a-09-6|Claro|Sí, porque lo pide el jefe
+cau-a-12-1|Usuarios contra no usuarios|Hombres contra mujeres

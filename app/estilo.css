@@ -575,3 +575,4 @@ nav [aria-current],#tel[data-g="4"] nav [aria-current]{background:none;color:var
 /* nombres de las lecciones: etiqueta con punta hacia su isla */
 #et4 button{max-width:min(33vw,148px);width:max-content;padding:6px 10px 7px;border-radius:12px;white-space:normal;overflow:visible;text-wrap:balance;text-align:left;font:600 13.5px/1.16 var(--tit);background:rgba(255,255,255,.94);color:var(--tinta);box-shadow:0 4px 10px -5px rgba(23,32,77,.35);transition:background .25s,color .25s}#et4 button:before{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:2px;background:inherit;rotate:45deg}#et4 .de:before{left:-3.5px}#et4 .iz:before{right:-3.5px}#et4 .iz{text-align:right}
 #et4 span{display:inline-block}#et4 .he{background:#FFF1CF;color:#6A4A08}#et4 .va{background:var(--boton);color:#fff}
+#cz .hielo{overflow-wrap:anywhere}

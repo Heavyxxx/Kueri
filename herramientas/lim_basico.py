@@ -170,7 +170,7 @@ py(w,'Quédate solo con id, nombre y total, en ese orden.','df = df[["id", "nomb
 py(w,'Quita las columnas que están completamente vacías, sin escribir su nombre.','df = df.dropna(axis=1, how="all")\nprint(list(df.columns))','df.dropna(axis=1, how="all")','axis=1 son columnas y how="all" es “todas vacías”.',**A(S1,'a,b,c\n1,,\n2,,\n')),
 py(x,'Un solo corchete no alcanza para dos columnas. Corrígelo.','print(df[["nombre", "total"]])','Se pide una lista de nombres.','El de afuera es para elegir y el de adentro es la lista.',**A(S1,S1b),q='print(df["nombre", "total"])'),
 el('Una columna tiene 95% de vacíos. ¿Qué haces?','Casi siempre quitarla, y anotarlo',['Casi siempre quitarla, y anotarlo','Llenarla con el promedio','Borrar las filas vacías'],'¿Qué tanto dice con tan pocos datos?','Si la llenas, 95% sería inventado.')])
-I1='persona,edad,hijos,nota\nAna,21,0,9\nLeo,-5,1,8\nEva,34,2,11\nMar,250,1,7\n';I1b='persona,edad,hijos,nota\nTom,130,0,5\nSol,40,1,-1\nLuz,18,0,10\n'
+I1='persona,edad,hijos,nota\nAna,21,0,9\nLeo,-5,1,8\nEva,34,2,11\nMar,250,1,7\n';I1b='persona,edad,hijos,nota\nTom,130,0,5\nSol,40,1,-1\nLuz,18,0,10\nRaúl,30,2,12\n'
 lec('Valores imposibles',[
 V('Un número puede estar bien escrito y ser imposible: una edad de −5, una nota de 11 sobre 10 o un pago en el año 2050.',H([['persona','edad','nota'],['Ana',21,9],['Leo',-5,8],['Eva',34,11],['Mar',250,7]],'Alumnos')),
 Y('between revisa si un valor cae entre dos límites, incluidos. El signo ~ significa “lo contrario”.','import pandas as pd\ns = pd.Series([21, -5, 250])\nbien = s.between(0, 110)\nprint(bien.tolist())\nprint(s[~bien].tolist())')],[
@@ -250,7 +250,7 @@ py(w,'La dueña confirma: el pan cuesta 18. Corrígelo y muestra la lista de pre
 py(w,'Quita las filas repetidas, llena piezas vacías con 0 y muestra la suma de piezas.','df = df.drop_duplicates()\ndf["piezas"] = df["piezas"].fillna(0)\nprint(df["piezas"].sum())','drop_duplicates, fillna(0) y sum.','34 piezas de verdad. Antes contaba 38.',**A(PL,PLb)),
 el('La fila sin piezas la llenaste con 0. ¿Qué anotas?','Que ese día no se registró la venta de café y se tomó como 0',['Que ese día no se registró la venta de café y se tomó como 0','Nada','Que el café es malo'],'¿Qué necesita saber la dueña?','Tu primera limpieza completa. Con esto ya puedes ayudar a un negocio real.')])
 JF=[['cliente','correo','edad','alta'],['Ana','ana@x.mx','21','2026-01-05'],['ana','ana@x.mx','21','2026-01-05'],['Leo','leo.x.mx','treinta','2026-02-30'],['Eva','','25','2026-03-01'],['Mar','mar@x.mx','-4','']]
-JC='cliente,edad,total\n Ana,21,"$1,000"\nana ,21,"$1,000"\nLeo,n/d,$300\nEva,140,$50\n';JCb='cliente,edad,total\nTom ,30,$5\ntom,30,$5\nSol,n/d,"$2,000"\n'
+JC='cliente,edad,total\n Ana,21,"$1,000"\nana ,21,"$1,000"\nLeo,n/d,$300\nEva,140,$50\n';JCb='cliente,edad,total\nTom ,30,$5\ntom,30,$5\nSol,n/d,"$2,000"\nIan,sin dato,$80\n'
 L.append(dict(id='lim-b-jefe',nombre='El manantial turbio',intro=[],ej=[
 ma('Toca todos los datos con problemas de formato o imposibles. Los vacíos no.',H(JF,'Clientes'),'B4 C4 D4 C6','Un correo sin arroba, una edad con letras, una fecha que no existe y una edad negativa.','Buen ojo.'),
 ma('Ahora toca los vacíos.',H(JF,'Clientes'),'B5 D6','Uno en correo y otro en alta.','Ya está todo localizado.'),
