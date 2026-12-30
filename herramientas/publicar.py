@@ -25,11 +25,11 @@ def cambia(f,L):
     assert re.search(a,x),(f,a);x=re.sub(a,b,x)
   open(f,'w').write(x)
 cambia('../index.html',[(r'<b>[+\d,]+</b><small>mundos',f'<b>{mu}</b><small>mundos'),(r'<b>[+\d,]+</b><small>lecciones',f'<b>{nl:,}</b><small>lecciones'),(r'<b>[+\d,]+</b><small>preguntas',f'<b>{np_:,}</b><small>preguntas'),(r'Tus \d+ mundos',f'Tus {mu} mundos')])
-cambia('../app/app.js',[(r"' de \d+':'\d+ casos'",f"' de {mi}':'{mi} casos'"),(r"'\d+ preguntas'\],\['glo','\d+ términos'",f"'{ne} preguntas'],['glo','{ng} términos'"),(r"'(?:Doce|\d+) proyectos guiados",f"'{'Doce' if npo==12 else npo} proyectos guiados")])
+cambia('../app/app.js',[(r"CIF=\{[^}]+\}",f"CIF={{mis:{mi},ent:{ne},glo:{ng},por:{npo}}}"),(r"'(?:Doce|\d+) proyectos guiados",f"'{'Doce' if npo==12 else npo} proyectos guiados")])
 print('números:',mu,'mundos',nl,'lecciones',np_,'preguntas',ne,'de entrevista',ng,'términos',mi,'casos',npo,'proyectos')
 h=lambda f:hashlib.sha1(open('../'+f,'rb').read()).hexdigest()[:8]
 s=open('../index.html').read();A=[]
-for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/pyplot.js','app/aprende.js','app/taller.js','app/redes.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/memoria.js','app/paisajes.js','app/camino.js','app/pestanas.js','app/galaxia.js','app/app.js'):
+for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/pyplot.js','app/aprende.js','app/taller.js','app/redes.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/memoria.js','app/paisajes.js','app/camino.js','app/galaxia.js','app/app.js'):
   s=re.sub(re.escape(f)+r'(\?v=\w+)?',f+'?v='+h(f),s);A.append(f+'?v='+h(f))
 open('../index.html','w').write(s)
 B=['./','index.html','manifest.webmanifest',*A,'contenido/indice.json','contenido/glosario.json','contenido/guias.json','contenido/practica.json','contenido/misiones.json','contenido/buscar.json',*(f'iconos/mundos/{i}.webp' for i in range(mu)),*('contenido/'+z['archivo'] for z in I['niveles']),'iconos/icono-180.png','iconos/icono-192.png','iconos/icono-512.png']
