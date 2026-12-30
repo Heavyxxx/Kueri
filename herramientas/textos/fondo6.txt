@@ -1,0 +1,206 @@
+ing-b-01|Es como el agua de tu casa: nadie piensa en las tuberías hasta que abre la llave y no sale nada.//En una empresa chica todo esto lo hace una sola persona, y quizá seas tú. Saberlo te vuelve más útil que solo saber graficar.
+ing-b-02|De cada fuente averigua tres cosas: quién es el dueño, cada cuánto cambia y qué pasa si un día no llega.//Las hojas que alguien llena a mano son las que más sorpresas dan. Trátalas con cariño y con revisiones.
+ing-b-03|El CSV no dice de qué tipo es cada columna; el JSON sí distingue números de textos, aunque no conoce fechas.//Para mover tablas simples, CSV. Para algo con partes dentro de partes, JSON.
+ing-b-04|Al abrir un pedido en tres filas, el total del pedido se repite tres veces. Si luego lo sumas, saldrá triplicado.//Por eso conviene hacer dos tablas: una de pedidos y otra de productos de cada pedido.
+ing-b-05|Hoy muchas veces se carga primero y se transforma después, dentro del almacén. Se le dice ELT y funciona porque los almacenes son muy potentes.//La ventaja: conservas lo crudo y puedes rehacer todo si te equivocaste.
+ing-b-06|SQLite vive en tu teléfono ahora mismo: muchas aplicaciones guardan ahí sus datos.//Es perfecta para aprender y para proyectos personales. Con muchas personas escribiendo a la vez, ya conviene PostgreSQL.
+ing-b-07|Si pegas el texto, alguien puede escribir una orden en lugar de su nombre y borrarte la tabla. Se llama inyección de SQL y sigue pasando.//Otra ventaja: un nombre con apóstrofo, como O'Brien, ya no rompe nada.
+ing-b-08|Filtra y agrupa en la base y trae solo el resultado. Bajar diez millones de filas para sumar una columna es trabajo perdido.//Mira primero con `LIMIT 100` y después pide lo demás.
+ing-b-09|Pon siempre `index=False`, o te guardará una columna de números de fila que nadie pidió.//replace borra la tabla y la hace de nuevo, con otros tipos. Piénsalo dos veces antes de usarlo en algo compartido.
+ing-b-10|Cuando falle, y va a fallar, sabrás si fue al traer, al limpiar o al guardar. Eso es la mitad de la reparación.//La función de en medio no debe leer ni escribir archivos: así la puedes probar con tres filas inventadas.
+ing-b-11|Es mejor que se queje al entrar que descubrir en un mes que los precios eran texto.//SQLite es relajado y acepta casi todo. PostgreSQL es estricto, y por eso conviene en el trabajo.
+ing-b-12|Una buena llave no cambia nunca. Un correo o un teléfono sí cambian, así que no son buenos para eso.//Si ninguna columna sirve, se inventa un número. Es lo más común.
+ing-b-13|Se llama idempotencia: correr una vez o cinco deja lo mismo. Como el botón de un elevador.//La forma más sencilla: borra el día que vas a cargar y cárgalo de nuevo, todo en una transacción.
+ing-b-14|Necesita una llave para saber qué es “ya existe”. Sin ella, solo agrega.//Decide qué columnas se actualizan. La fecha en que se creó, por ejemplo, nunca debería cambiar.
+ing-b-15|Esa marca de “hasta aquí llegué” se guarda después de cargar bien, nunca antes. Si no, un error te deja un hueco.//Trae siempre un poquito de más, por ejemplo los últimos dos días. Lo repetido lo resuelve el upsert.
+ing-b-16|Hay errores que se arreglan solos, como que se cayó la red, y otros que no, como una columna que ya no existe. Solo los primeros se reintentan.//Nunca escondas un error en silencio. Como mínimo, escríbelo.
+ing-b-17|Si algo falla se regresa todo, como si nunca hubiera empezado. A eso le dicen rollback.//En Python, `with conexion:` guarda si salió bien y deshace si hubo error.
+ing-b-18|Empieza con cuatro: que no venga vacío, que no haya llaves repetidas, que no falte lo indispensable y que la cantidad sea parecida a la de ayer.//Es mejor un tablero con datos de ayer que uno con datos falsos de hoy.
+ing-b-19|Cuatro datos salvan la noche: a qué hora empezó, cuántas filas leyó, cuántas guardó y cuánto tardó.//No escribas contraseñas ni datos de clientes. Esos registros los lee mucha gente.
+ing-b-20|Guarda todo en hora universal, UTC, y convierte solo al enseñarlo.//¿A qué día pertenece una venta de las 11 de la noche en Tijuana? Decídanlo una vez y escríbanlo, porque cambia los totales.
+ing-b-21|`0 3 * * *` es todos los días a las 3 de la mañana. Hay páginas que te lo traducen, como crontab.guru.//Revisa en qué zona horaria está el servidor. Muchos usan UTC y tu reporte llegaría a otra hora.
+ing-b-22|Lee primero el código de respuesta: 200 es bien, 404 no existe, 429 vas muy rápido y 500 es problema de ellos.//Casi siempre dan los datos por páginas. Si te llegan exactamente 100, seguramente hay más.
+ing-b-23|Hay programas que revisan GitHub todo el día buscando claves. Una publicada por error puede ser usada en minutos.//Si te pasa, cámbiala de inmediato. Borrar el archivo no basta, porque queda en la historia.
+ing-b-24|El cajón crudo es tu seguro de vida. Si descubres un error de hace un mes, vuelves a limpiar desde ahí.//No dejes que los reportes lean de lo crudo, o cada quien limpiará a su manera.
+ing-i-01|Es como una caja registradora y una contadora. Una atiende rápido a cada cliente; la otra mira todo el año con calma.//Correr un reporte pesado en la base de la app puede hacer lenta la tienda. Por eso se separan.
+ing-i-02|Truco: lo que sumas va en los hechos, y lo que usas para filtrar o agrupar va en las dimensiones.//Las tablas de hechos crecen todos los días. Las de dimensiones, casi nada.
+ing-i-03|Lleva décadas usándose porque cualquiera puede leerla y las consultas siempre tienen la misma forma.//Power BI y Tableau trabajan mucho mejor con una estrella que con una tabla enorme o con veinte enredadas.
+ing-i-04|Escribe la frase “una fila es…” antes de crear nada. Si no la puedes terminar, no estás listo.//Guarda lo más detallado que puedas. Del detalle siempre se puede subir al total, al revés no.
+ing-i-05|Además te protege si mañana cambia el sistema de origen. Tus números internos siguen igual.//Conserva también la clave original en otra columna, para poder rastrear.
+ing-i-06|La pregunta para decidir: ¿alguien va a querer saber cómo era antes? Para la ciudad, sí. Para un error de dedo, no.//Guardar versiones se llama tipo 2, y solo reemplazar es tipo 1.
+ing-i-07|Al unir ventas con clientes, usa la fecha de la venta: la versión que estaba vigente ese día.//Que nunca haya dos versiones abiertas de la misma persona. Ponle una prueba.
+ing-i-08|Aquí viven los festivos, las quincenas y las semanas fiscales de tu empresa, que ninguna función conoce.//Se crea una vez para muchos años y casi no pesa nada.
+ing-i-09|Repetir hace más rápido leer y más peligroso actualizar. Escoge según qué haces más.//En un almacén repetir está bien, porque los datos se escriben una vez y se leen miles.
+ing-i-10|Lo mismo junto a lo mismo se comprime muy bien. Un archivo puede quedar en la quinta parte o menos.//Parquet no sirve para cambiar una fila suelta. Es para escribir una vez y leer muchas.
+ing-i-11|No busques exactitud: quieres saber si son megas, gigas o teras. Cada uno se resuelve distinto.//Multiplica también por cuántos años y por cuántas copias. Ahí es donde sorprende.
+ing-i-12|Parte por lo que más filtras, casi siempre la fecha. Por cliente harías un millón de archivitos.//Muchos archivos minúsculos son tan lentos como uno gigante. Se recomiendan de unos cientos de megas.
+ing-i-13|Cada índice acelera la lectura y hace más lenta la escritura, porque también hay que actualizarlo.//Pon índices en lo que usas para filtrar y unir. No en todo.
+ing-i-14|Si una vista se apoya en otra y esa en otra más, un día nadie sabe por qué tarda. Dos niveles y ya.//Cuando pesa mucho se guarda el resultado en una tabla y se refresca cada noche.
+ing-i-15|Bronce es lo que llegó, plata es lo correcto y oro es lo que contesta preguntas del negocio.//La gente solo debería usar oro. Si alguien necesita plata, tal vez falta una tabla de oro.
+ing-i-16|Lo que cambia es la costumbre: tu SQL vive en Git, tiene pruebas y documentación, y se construye en orden solo.//Es de lo que más piden hoy en las vacantes de analista e ingeniero. Tiene una versión gratuita.
+ing-i-17|Empieza con pocas en tablas importantes. Cien pruebas que fallan a diario se ignoran igual que cero.//Distingue entre avisar y detener. No todo merece parar la tubería.
+ing-i-18|Si hay un círculo, nadie puede empezar. Por eso se llama grafo dirigido sin ciclos, o DAG.//Lo que no se une con flechas puede correr al mismo tiempo. Ahí ganas velocidad gratis.
+ing-i-19|Airflow, con toda su fama, hace esto por dentro, más horarios, reintentos y una pantalla.//Escribirlo una vez a mano te ayuda a entender qué hace cuando algo se atora.
+ing-i-20|Espera cada vez más entre intentos: 1, 2, 4, 8 segundos, con un poco de azar para que no regresen todos juntos.//Solo reintenta lo que se puede repetir sin duplicar.
+ing-i-21|Para una sola tarea diaria, cron basta y sobra. Un orquestador se justifica cuando hay muchas y dependen entre sí.//Airflow es el más conocido. Prefect y Dagster son más nuevos y cómodos.
+ing-i-22|Solo se puede si tu tubería recibe la fecha como dato. Si usa “hoy” por dentro, no hay forma de correr enero.//Hazlo por partes y revisa el primer mes antes de lanzar los demás.
+ing-i-23|Una es cuándo pasó y la otra cuándo te enteraste. Guarda las dos.//Los números de ayer pueden cambiar un poco mañana. Avísalo, o alguien creerá que te equivocaste.
+ing-i-24|Decide cuál se queda antes de borrar: casi siempre el más reciente.//Si aparecen todos los días, busca de dónde salen. Limpiarlos para siempre es tapar una gotera con cubetas.
+ing-i-25|Un generador entrega una fila, la olvida y pide otra. La memoria no crece aunque el archivo sea enorme.//Sirve para sumar, contar y filtrar. Para ordenar todo hace falta otra cosa, como una base.
+ing-i-26|El tamaño del paquete se prueba: 1,000 o 10,000 suelen andar bien.//Guarda después de cada paquete en qué ibas, para retomar ahí si algo se cae.
+ing-i-27|Es la bitácora que la base ya escribe para poder recuperarse. Leerla no la molesta, y además te enseña lo que se borró.//Se llama CDC, y Debezium es la herramienta libre más usada.
+ing-i-28|El trato dice columnas, tipos, cada cuánto llega y a quién avisar antes de cambiar algo.//Lo importante no es el documento, es que haya una prueba que falle cuando alguien lo rompe.
+ing-i-29|Sirve en dos direcciones: hacia atrás para encontrar un error y hacia adelante para saber a quién afectas si cambias algo.//Si nadie usa una tabla desde hace un año, el linaje te da el valor de apagarla.
+ing-a-01|Antes de repartir entre cien máquinas pregunta si de verdad no cabe en una. Hoy se rentan con cientos de gigas de memoria.//Repartir trae problemas nuevos: máquinas que fallan, datos que viajan y errores difíciles de repetir.
+ing-a-02|El secreto es que cada quien trabaje con lo suyo sin preguntarle a nadie. Solo al final se junta.//Funciona con sumas y conteos. Con una mediana no, porque no puedes juntar medianas.
+ing-a-03|No hace nada hasta que pides un resultado. Así puede mirar el plan completo y ahorrarse pasos.//Con `explain()` ves qué va a hacer. Y cuidado con `collect()`, que trae todo a una sola máquina.
+ing-a-04|Se llama shuffle y suele ser lo más lento de todo. Filtra antes de agrupar, para que viaje menos.//Si una de las dos tablas es chica, se manda una copia completa a cada máquina y no viaja la grande.
+ing-a-05|Se nota porque 99 tareas acaban en un minuto y una tarda una hora.//Se arregla partiendo a ese cliente en pedazos con un número al azar y juntándolos después.
+ing-a-06|Pregunta: si este número llega cinco minutos tarde, ¿alguien pierde algo? Si no, por lotes.//En vivo cuesta más de construir, de cuidar y de arreglar. Que se justifique.
+ing-a-07|Si quien lee se cae, los mensajes lo esperan. Si llega una avalancha, se forman en vez de tirar el sistema.//Vigila qué tan larga está la fila. Si solo crece, no te estás dando abasto.
+ing-a-08|Pon la misma llave, como el número de cliente, a lo que deba ir en orden. Así cae siempre en el mismo carril.//Puedes tener tantos lectores trabajando como carriles. Los que sobren se quedan mirando.
+ing-a-09|En la práctica se entrega al menos una vez y se hace que repetir no importe, con un número único por venta.//Desconfía de quien te prometa “exactamente una vez” sin explicar cómo.
+ing-a-10|Fijas, como cada cinco minutos; deslizantes, como los últimos cinco; o de sesión, que acaban cuando la persona deja de moverse.//Escógela según quién lee: una alarma y un reporte no usan la misma.
+ing-a-11|Se le dice marca de agua: “ya no espero nada anterior a esta hora”. Esperar más da exactitud y quita rapidez.//Lo que llega después no se tira. Se guarda y se corrige más tarde.
+ing-a-12|Las copias protegen de que un disco se queme, no de que alguien borre algo: el borrado también se copia. Para eso están los respaldos.//Un respaldo que nunca has restaurado no es un respaldo, es una esperanza.
+ing-a-13|Por letra se reparte disparejo, porque hay muchas más M que X. Se usa una cuenta sobre el número de cliente para emparejar.//Es de lo último que se intenta. Primero índices, una máquina más grande y copias para leer.
+ing-a-14|Documentos, llave y valor, grafos, series: cada una brilla en algo y sufre en lo demás.//Si dudas, empieza con PostgreSQL. Hace bien muchísimas cosas. En el planeta NoSQL las ves a fondo.
+ing-a-15|Un lago sin orden se vuelve un pantano: todo está ahí y nadie encuentra nada.//Hoy se juntan los dos con formatos como Delta o Iceberg: archivos baratos que se comportan como tablas.
+ing-a-16|El contenedor lleva tu programa con todo lo que necesita. Si corre en tu máquina, corre en la de todos.//Escribe versiones exactas en tu lista. “La más nueva” cambia cada semana.
+ing-a-17|Inventa cinco filas con los casos feos: un vacío, un repetido, un negativo. Eso vale más que probar con un millón de filas buenas.//Cada error que encuentres en producción se convierte en una prueba nueva.
+ing-a-18|El robot no se cansa ni le da pena decirte que rompiste algo.//Que tarde pocos minutos. Si hay que esperar una hora, la gente busca cómo saltárselo.
+ing-a-19|Se resume en cinco preguntas: ¿llegó?, ¿completo?, ¿con la forma de siempre?, ¿con valores normales?, ¿de dónde viene?//Que te enteres tú antes que la directora. Ese es el objetivo completo.
+ing-a-20|Pon un límite de gasto con aviso antes de empezar. Es lo primero y toma cinco minutos.//En los almacenes que cobran por lo leído, un `SELECT *` sobre una tabla enorme es literalmente tirar dinero.
+ing-a-21|No los copies a todos lados. Si solo están en un lugar, solo hay un lugar que cuidar.//Cuando alguien pida que lo borres, necesitas saber dónde está. Ahí se nota si tu linaje sirve.
+ing-a-22|El otro peligro es usar información que ese día todavía no existía. El modelo se ve genial en pruebas y falla en la vida.//Guarda desde cuándo se conoció cada dato, no solo su valor.
+ing-a-23|Primero pregunta: cuántos pedidos, qué tan rápido, quién lo usa y qué pasa si falla. Diseñar sin eso es adivinar.//Empieza con lo más simple que funcione y di en qué momento lo cambiarías.
+ing-a-24|Escribe qué hacer para quien está medio dormido: qué revisar, qué comando correr, a quién llamar.//Después de cada caída escribe qué pasó sin buscar culpables. Si señalas a alguien, la próxima vez no te contarán.
+nub-b-01|Lo que ganas es no comprar por si acaso. Lo que pierdes es que, si se te olvida apagar, el taxímetro sigue corriendo.//No siempre es más barata. Para algo que trabaja parejo todo el día durante años, comprar puede ganar.
+nub-b-02|Escoge el que use tu empresa o el que pidan en las vacantes de tu ciudad. Pasar de uno a otro después cuesta semanas, no años.//Los tres tienen capas gratuitas para aprender. Pon una alerta de gasto antes de tocar nada.
+nub-b-03|Más cerca es más rápido. Pero revisa también precio y leyes: hay datos que no pueden salir de un país.//Usa al menos dos zonas para lo importante. Un incendio o un corte de luz sí ocurren.
+nub-b-04|Mientras más te dan hecho, menos cuidas y menos puedes cambiar. Para un equipo chico, casi siempre conviene más hecho.//La letra chica: lo que tú pones adentro siempre es tu responsabilidad.
+nub-b-05|Empieza con la más chica. Crecer toma minutos, y la mayoría de las máquinas del mundo están casi desocupadas.//Apagarla detiene casi todo el cobro, pero el disco se sigue pagando.
+nub-b-06|No es un disco: no puedes cambiar un renglón en medio de un archivo, solo subirlo completo otra vez.//Las carpetas son una ilusión. En realidad es un nombre largo con diagonales.
+nub-b-07|En Google y Azure las bibliotecas se llaman distinto y hacen lo mismo: subir, bajar, listar, borrar.//Nunca escribas las claves en el código. En tu computadora van en la configuración, y en la nube se usa un rol.
+nub-b-08|Guardar en lo frío es muy barato y sacarlo cuesta y tarda. Si lo vas a leer cada mes, no es frío.//Pon la regla una vez, “a los 90 días, al frío”, y olvídate.
+nub-b-09|Pagas un poco más y duermes mejor. Para un equipo chico es casi siempre la decisión correcta.//Los respaldos automáticos existen, pero prueba al menos una vez recuperar uno.
+nub-b-10|BigQuery te dice cuánto va a leer antes de correr. Míralo siempre.//Pide solo las columnas que usas y filtra por fecha. La cuenta puede bajar cien veces.
+nub-b-11|La primera vez del día tarda un poco más porque estaba dormida. Se llama arranque en frío.//Es ideal para trabajos cortos y a ratos. Para algo que corre todo el día, sale más caro que una máquina.
+nub-b-12|Da lo mínimo y agrega cuando haga falta. Quitar permisos después siempre da miedo y nadie lo hace.//Una cuenta por persona, nunca compartida. Y con segundo paso para entrar.
+nub-b-13|Negar gana siempre, aunque otra regla lo permita.//Evita el asterisco en las acciones. “Puede hacer todo” es una puerta abierta esperando a alguien.
+nub-b-14|Casi todas las filtraciones famosas de la nube fueron culpa del cliente: un cubo que alguien dejó público.//Revisa hoy si alguno de los tuyos lo está. Los proveedores tienen un botón para bloquearlo en toda la cuenta.
+nub-b-15|La base de datos nunca debería contestar desde internet. Solo tu programa, desde adentro.//Abrir a 0.0.0.0/0 quiere decir “a todo el planeta”. Los robots te encuentran en minutos.
+nub-b-16|Meter datos suele ser gratis y sacarlos se cobra. Esa es la sorpresa más común.//Ponle etiquetas a cada cosa, con proyecto y dueño, o a fin de mes nadie sabrá de quién era.
+nub-b-17|La alerta avisa, no apaga. Tienes que reaccionar tú o programar algo que lo haga.//Ponla también en tu cuenta personal de aprendizaje, desde el primer día.
+nub-b-18|Lo que escribes se puede guardar, repetir y mandar a alguien. Un clic, no.//Fíjate siempre en qué cuenta estás antes de borrar algo. Equivocarse ahí duele.
+nub-b-19|Archivos, base, almacén, funciones, contenedores y permisos. Con eso construyes casi todo.//Los demás servicios son versiones más especializadas. Apréndelos el día que los necesites.
+nub-i-01|El contenedor debe ser desechable: si se apaga, no se pierde nada, porque los datos viven en otro lado.//Hazlo pequeño. Una imagen de 200 MB arranca antes que una de 3 GB y tiene menos por dónde atacarla.
+nub-i-02|Kubernetes es potente y tiene fama de difícil por buenas razones. Un equipo de tres personas casi nunca lo necesita.//Servicios como Cloud Run o Fargate te dan casi todo sin que manejes el barco.
+nub-i-03|Pon un máximo siempre. Sin él, un error o un ataque crecen solos, igual que tu cuenta.//Tarda unos minutos en reaccionar. Si sabes que el viernes a las 8 llega la gente, prepáralo desde las 7:45.
+nub-i-04|Si una copia deja de contestar, la saca de la lista y nadie se entera.//Para que funcione, cualquier copia debe poder atender a cualquiera. No guardes nada importante en una sola.
+nub-i-05|Se lee como una lista de deseos: no dices cómo hacerlo, sino qué quieres tener.//Ya no cambies nada con clics. Si lo haces, el archivo y la realidad dejan de coincidir.
+nub-i-06|Lee cada menos. Que diga “se va a destruir” una base de datos es motivo para detenerte.//Que otra persona vea el plan antes de aplicarlo. Cuatro ojos cuestan un minuto.
+nub-i-07|Usa datos inventados en el de pruebas. Copiar los de clientes reales es crear otro lugar de donde se pueden escapar.//Si los dos no se parecen, probar en uno no te dice nada del otro.
+nub-i-08|Así puedes cambiar una clave sin tocar el programa, y saber quién la leyó y cuándo.//Que se renueven solas cada tanto. Una robada hace dos años ya no sirve.
+nub-i-09|En camino es el candadito del navegador. En reposo es por si alguien se roba el disco.//Casi todos los proveedores cifran por defecto. Lo delicado es quién puede usar la llave.
+nub-i-10|Los eventos a veces llegan dos veces. Tu función debe aguantarlo sin duplicar nada.//Cuando uno falla muchas veces, se manda aparte, a una cola de fallidos, y alguien lo revisa.
+nub-i-11|Cuando no llegan archivos, casi no cuesta. Por eso es tan buena para empezar.//Pon un aviso si un día no llega nada. Sin máquinas y sin errores, el silencio parece normal.
+nub-i-12|Con Parquet y carpetas por fecha es rápido y barato. Con miles de CSV, ni lo uno ni lo otro.//DuckDB hace esto en tu computadora, gratis. Buen lugar para practicar.
+nub-i-13|El disfraz caduca solo en poco tiempo. Si alguien lo roba, le sirve un rato y ya.//Es la razón por la que casi nunca deberías crear claves permanentes.
+nub-i-14|Métricas para saber que algo anda mal, trazas para saber dónde y registros para saber por qué.//Mide lo que siente el usuario. Un procesador al 90 % no importa si todos están contentos.
+nub-i-15|Escríbelos como JSON, con los mismos nombres en todos lados. Entonces buscar es filtrar, no adivinar.//Pon el mismo número a todo lo que pertenece a una petición, y podrás seguirla entre diez servicios.
+nub-i-16|Perder cinco minutos de ventas y perder un día cuestan muy distinto, y evitarlos también.//Ensaya el desastre una vez al año. Siempre falta una contraseña que solo sabía alguien que ya no está.
+nub-i-17|Pregunta primero si tiene que contestar al momento. Muchísimos modelos pueden correr de noche y dejar todo listo en una tabla.//Es más barato, más fácil de revisar y casi nunca se cae.
+nub-i-18|Pon palabras en las flechas: “cada noche”, “10 mil al día”. Dibujar cajas es fácil; lo que las une es lo que importa.//Un dibujo para directores y otro para quien lo va a construir. Mezclarlos no le sirve a nadie.
+nub-i-19|Los ambientes de prueba no necesitan estar prendidos de noche ni en domingo. Solo eso quita más de la mitad de sus horas.//Busca también discos y direcciones que se quedaron sin máquina. Siempre hay.
+nub-a-01|99.9 % suena perfecto y son casi nueve horas caído al año. Cada nueve extra cuesta mucho más que el anterior.//Tu sistema aguanta lo que aguante su pieza más débil. Búscala antes de pagar por las demás.
+nub-a-02|El nivel más barato es tener copias de los datos y saber reconstruir lo demás. Para la mayoría, alcanza.//Escribir en dos lugares a la vez es de lo más difícil que hay. Evítalo mientras puedas.
+nub-a-03|Si las recomendaciones no contestan, enseña lo más vendido y deja comprar. Nadie lo va a notar.//Pon un límite de tiempo a todo lo que esperas. Una espera sin final tumba lo que está sano.
+nub-a-04|Encima de tus archivos llevan una lista de cuáles cuentan en cada versión. Por eso se puede ver la tabla como estaba el martes.//Las versiones viejas ocupan espacio. Hay que limpiarlas cada tanto.
+nub-a-05|Reserva solo lo que sabes que estará prendido todo el año. Lo que varía, págalo normal.//Las de sobra cuestan muchísimo menos y te las pueden quitar. Son perfectas para trabajos que saben retomar.
+nub-a-06|Lo que más amarra no son los servicios, son los datos: sacarlos cuesta. Guárdalos en formatos abiertos.//Usar dos nubes “por si acaso” suele costar más que el problema que evita.
+nub-a-07|Cada petición demuestra quién es, aunque venga de adentro. Como un edificio donde cada puerta pide gafete.//Empieza por lo básico: segundo paso para entrar, permisos mínimos y accesos que caducan.
+nub-a-08|Una regla que bloquea en el momento vale más que una auditoría seis meses después.//Primero ponla en modo aviso, para ver a quién afectaría. Después la activas.
+nub-a-09|La plataforma compite contra que cada quien lo haga a su modo. Solo gana si de verdad es más cómoda.//Trata a los otros equipos como clientes. Pregúntales qué les estorba.
+nub-a-10|Una GPU parada cuesta lo mismo que una trabajando. Casi siempre el cuello de botella es leer los datos.//Prueba con una muestra chica antes de rentar la cara. Y pon algo que la apague al terminar.
+nub-a-11|Compara los datos de hoy con los de cuando entrenó. Es la señal que llega primero, porque la respuesta correcta a veces tarda meses.//Ten listo el plan: quién decide, cómo se regresa a la versión anterior y qué se hace mientras.
+nub-a-12|Empieza con algo que importe poco y enseñe mucho. Lo más crítico va al final.//Mover todo tal cual es rápido y suele salir caro. Mejora solo lo que valga la pena.
+nub-a-13|La mejor energía es la que no usas: consultas más chicas, máquinas apagadas, modelos del tamaño justo.//Casi siempre también es más barato, así que no hay que escoger.
+nub-a-14|Di los números en voz alta: usuarios, peticiones por segundo, gigas al día. De ahí sale lo demás.//Cierra diciendo qué fallaría primero y cuánto costaría. Muy pocos lo hacen y se nota.
+dl-b-01|En vez de escribir las reglas, enseñas miles de ejemplos y la red ajusta sus números hasta acertar.//No es magia ni un cerebro. Es mucha multiplicación, muy bien acomodada.
+dl-b-02|Es la misma cuenta que una regresión lineal. Si ya entiendes una, ya entiendes la otra.//Un peso negativo también dice algo: ese dato empuja para el otro lado.
+dl-b-03|Es el banderazo del taxi: lo que pagas antes de moverte.//Sin él, la recta estaría obligada a pasar por cero, y casi nada en la vida pasa por ahí.
+dl-b-04|Sin activación, apilar capas no sirve de nada: muchas rectas juntas siguen siendo una recta.//ReLU ganó por sencilla y rápida. Hay variantes como GELU, muy usadas en modelos de lenguaje.
+dl-b-05|Mover los pesos gira la recta y mover el sesgo la recorre. Entrenar es hacer las dos cosas hasta que separe bien.//Con más datos ya no es una recta sino un plano, pero la idea no cambia.
+dl-b-06|Se llama XOR. En 1969 un libro mostró que una sola capa no podía con esto y el interés en las redes se enfrió por años.//La solución era sencilla: poner una capa en medio.
+dl-b-07|En vez de calcular neurona por neurona, se hace todo en una sola multiplicación. Para eso son tan buenas las GPU.//El número de pesos es entradas por neuronas, más un sesgo por cada una.
+dl-b-08|Nadie le dice qué aprender en cada capa. Lo descubre sola, y de ahí viene la palabra profundo.//Más capas no siempre es mejor. Con pocos datos solo memorizan más rápido.
+dl-b-09|La pérdida es para que la red aprenda; la exactitud es para que tú entiendas. No siempre se mueven juntas.//Si la pérdida no baja, no tiene caso mirar nada más.
+dl-b-10|El gradiente dice hacia dónde sube. Tú caminas al revés, a pasitos.//Tan importante como la dirección es el tamaño del paso. Es la perilla que más vas a mover.
+dl-b-11|Es la regla de la cadena de Matemáticas, hecha con orden. Cada capa solo necesita saber qué le toca a ella.//PyTorch lo hace por ti, pero entenderlo te ayuda cuando algo no aprende.
+dl-b-12|Fíjate que nunca escribiste la tarifa: salió de los ejemplos. Ese es el momento en que esto se entiende.//Prueba con otra tasa y otro inicio. Verás que llega al mismo lugar por otro camino.
+dl-b-13|Con todo esto ya hiciste a mano lo que hacen las bibliotecas. Lo que sigue es comodidad.//Si no aprende a la primera, cambia la semilla. Con redes tan chicas el inicio pesa mucho.
+dl-b-14|Es casi numpy, con dos regalos: puede correr en una GPU y sabe calcular derivadas solo.//TensorFlow hace lo mismo. Hoy en investigación se usa mucho más PyTorch.
+dl-b-15|Pon `print(x.shape)` entre capas. Es la herramienta más usada por gente con diez años de experiencia.//El −1 significa “calcúlalo tú”. Úsalo en un solo lugar.
+dl-b-16|El que pones es el que se va. De (32, 10), con dim=1, quedan 32: uno por ejemplo.//Si una suma sale de la forma equivocada no siempre da error. Revisa los tamaños.
+dl-b-17|Los gradientes se acumulan: si llamas backward dos veces, se suman. Por eso se borran en cada vuelta.//Cuando solo vas a predecir usa `torch.no_grad()`. Gasta menos memoria y va más rápido.
+dl-b-18|`nn.Linear(3, 5)` guarda 15 pesos y 5 sesgos. Haz esa cuenta siempre: te dice qué tan grande es tu red.//Los pesos empiezan al azar porque, si fueran iguales, todas las neuronas aprenderían lo mismo.
+dl-b-19|El último número lo decide la pregunta: 1 para un precio, 10 para diez clases.//Entre dos Linear siempre va una activación. Si la olvidas, no marca error, solo aprende peor.
+dl-b-20|Borrar, predecir, medir, repartir la culpa, mover. En ese orden.//Olvidar `zero_grad()` es el error clásico: la red se vuelve loca y no truena nada.
+dl-b-21|Para números, MSE. Para sí o no, BCEWithLogits. Para una entre varias, CrossEntropy.//CrossEntropyLoss ya incluye softmax. Si lo pones tú también, aprende lentísimo y no te avisa.
+dl-b-22|Para saber quién ganó no necesitas softmax: el logit más grande también es la probabilidad más grande.//Las clases van como números enteros, 0, 1, 2, no como columnas de unos y ceros.
+dl-b-23|Una vuelta completa a todos los datos se llama época.//Revuélvelos en cada época, o la red aprenderá el orden. Los de prueba no hace falta.
+dl-b-24|Lo mejor contra memorizar es conseguir más datos. Después, dropout, una red más chica o parar antes.//Dibuja las dos curvas siempre. Un solo número no te enseña cuándo empezó el problema.
+dl-i-01|En `__init__` compras los muebles y en `forward` los usas. Llama a la red como función, `red(x)`, no a forward directo.//Casi todo el código que encuentres en internet tiene esta forma. Ya puedes leerlo.
+dl-i-02|Suma los números de todos y tendrás el tamaño del modelo. Cuando dicen “7B”, son siete mil millones de estos.//También sirve para comprobar qué congelaste y qué sigue aprendiendo.
+dl-i-03|Si no sabes cuál usar, empieza con AdamW y una tasa de 0.001. Funciona bien casi siempre.//SGD con impulso a veces llega un poco más lejos en visión, pero pide más paciencia.
+dl-i-04|Si la pérdida brinca o sale nan, baja diez veces la tasa antes de buscar otro problema.//Empezar grande e ir bajando suele ganar. Primero corres y al final caminas con cuidado.
+dl-i-05|PyTorch ya escoge un inicio razonable. Solo te preocupas cuando tu red es muy honda o rara.//Todo en ceros es lo único prohibido: todas las neuronas aprenderían exactamente lo mismo.
+dl-i-06|Con 0.25 multiplicado diez veces queda una millonésima. Las primeras capas casi no se enteran del error.//ReLU, los atajos y la normalización existen en buena parte para arreglar esto.
+dl-i-07|BatchNorm usa el promedio del lote, así que con lotes muy chicos falla. LayerNorm no depende de los demás, y por eso la usan los modelos de lenguaje.//Se comporta distinto al entrenar y al usar. Por eso existen train() y eval().
+dl-i-08|Al predecir se prenden todas. Si olvidas `modelo.eval()`, la misma foto te dará respuestas distintas.//Empieza con 0.1 o 0.2. Con 0.5 en una red chica, casi no aprende.
+dl-i-09|Es la misma idea que Ridge: que ningún peso grite más que los demás.//En AdamW ya viene bien hecho. Un valor común para empezar es 0.01.
+dl-i-10|Guarda cada vez que mejore en validación, no solo al final. La mejor red casi nunca es la última.//Se guardan los pesos, no la receta: necesitas también el código de la clase para cargarlos.
+dl-i-11|La prueba que más ayuda: que memorice diez ejemplos. Si no puede ni con eso, hay un error en tu código, no en los datos.//Cambia una sola cosa a la vez y apúntalo.
+dl-i-12|matplotlib las quiere al revés, con los colores al final. Se acomoda con `permute(1, 2, 0)`.//Divide entre 255 para que vayan de 0 a 1. Con números grandes la red batalla.
+dl-i-13|La misma lupa se usa en toda la foto, así que reconoce un gato en cualquier esquina y con muy pocos pesos.//Una capa normal con una foto grande necesitaría millones.
+dl-i-14|Durante años estos filtros se diseñaban a mano. El gran cambio fue dejar que la red los inventara.//Si miras los que aprende la primera capa, muchos son justo esto: bordes y colores.
+dl-i-15|Los filtros de una capa son los canales de la siguiente. Que los números se den la mano.//Lo que da es más un mapa que una foto: dónde encontró cada cosa.
+dl-i-16|La cuenta: (tamaño − filtro + 2 × relleno) ÷ zancada, más 1.//Filtro de 3 con relleno de 1 deja el tamaño igual. Es la combinación que más vas a ver.
+dl-i-17|Al quedarse con el mayor, no importa si el bigote está un poquito a la izquierda.//No aprende nada, no tiene pesos. Solo achica y ahorra trabajo.
+dl-i-18|Hacia adelante la foto se hace más chica y con más canales: menos dónde y más qué.//Para saber cuánto poner después de aplanar, pasa un tensor inventado y mira su forma.
+dl-i-19|Si cambias fotos por textos o por tablas, estos cinco renglones se quedan igual. Lo que cambia es la red.//Doce fotos alcanzan porque la tarea es muy fácil. Con gatos necesitarías miles.
+dl-i-20|Cuida que siga siendo verdad: un 6 volteado es un 9, y una radiografía al revés no existe.//Solo se hace al entrenar. En la prueba, las fotos van tal cual.
+dl-i-21|Se quita la última capa, se pone una tuya y se entrena solo esa. Con unos cientos de fotos ya funciona.//Es lo que se hace en casi todos los trabajos. Entrenar desde cero es la excepción.
+dl-i-22|Si una capa no sabe qué aportar, puede no hacer nada y dejar pasar la señal. Así, agregar capas ya no estorba.//Ese artículo, ResNet, es de los más citados de la historia. Hoy los atajos están en casi todas las redes.
+dl-i-23|La nieve estaba en las fotos de lobos. La red encontró un atajo, y uno que acierta 90 % es difícil de notar.//Mira siempre unos ejemplos por dentro antes de confiar, y prueba con fotos de otro lugar.
+dl-i-24|Hoy no se cortan palabras completas sino pedazos, así puede con palabras que nunca vio.//Se reserva un número para “no la conozco” y otro para rellenar los textos cortos.
+dl-i-25|Al principio son números al azar. Al entrenar, las palabras que se usan parecido se van acercando.//Puedes empezar con una tabla que alguien ya entrenó y ahorrarte mucho.
+dl-i-26|Al promediar se pierde el orden, así que “no me gustó” y “me gustó, ¿no?” quedan casi igual.//Aun así es un buen punto de partida. Si un modelo gigante apenas le gana, quédate con este.
+dl-i-27|Como lee de una en una, no puede repartirse el trabajo y es lenta. Eso la hizo perder contra los transformers.//Todavía se usa en series y en aparatos chicos, donde importa que ocupe poco.
+dl-i-28|LSTM tiene compuertas: qué olvidar, qué guardar y qué enseñar. Aprende sola cuándo abrirlas.//Aun así, con textos muy largos se le escapa el inicio. La atención lo resolvió de otra forma.
+dl-i-29|Con dos métodos, `__len__` y `__getitem__`, cualquier cosa se vuelve datos para entrenar.//No cargues todas las fotos al empezar. Ábrelas cuando te las pidan.
+dl-a-01|Cada palabra mira a todas las demás y decide a cuáles escuchar. “Estaba” se fija mucho en “gato” y casi nada en “calle”.//No hay reglas de gramática escritas. Lo aprende de leer.
+dl-a-02|Es como buscar en una biblioteca: tu pregunta se compara con las etiquetas de los lomos y te llevas el contenido.//Los tres salen de la misma palabra, cada uno con su propia matriz de pesos.
+dl-a-03|Se divide entre la raíz del largo de los vectores para que softmax no se vaya toda con una sola.//Su costo es que todas miran a todas: el doble de texto es cuatro veces más trabajo.
+dl-a-04|Cada cabeza trabaja con una parte del vector, así que tener ocho no cuesta ocho veces más.//Al final se pegan y se mezclan. Algunas aprenden cosas claras y otras nadie sabe qué hacen.
+dl-a-05|Se le suma a cada palabra una señal de su lugar. Hoy es común girar los vectores según la posición, y se llama RoPE.//Sin eso, para el modelo una frase sería una bolsa de palabras.
+dl-a-06|Se tapa poniendo menos infinito antes del softmax, y así su probabilidad queda en cero exacto.//Los modelos que solo leen para entender, como BERT, no la necesitan.
+dl-a-07|Atención, atajo, normalizar, red chica, atajo, normalizar. GPT es esto repetido muchas veces.//Lo que cambia entre uno chico y uno enorme es casi solo cuántos bloques y qué tan anchos.
+dl-a-08|Los grandes hacen exactamente lo mismo, con pedazos de palabra en vez de letras y muchísimo más texto.//Entenderlo en chiquito te quita la sensación de que es magia, y también te deja ver por qué inventa.
+dl-a-09|Para sacar datos de una factura, temperatura 0. Para proponer nombres, un poco más.//top_k y top_p recortan las opciones raras antes de tirar el dado.
+dl-a-10|Si reconstruye mal algo, es que nunca había visto nada parecido. Así se detectan fraudes y piezas defectuosas.//Con una cintura demasiado ancha solo copia y no aprende nada.
+dl-a-11|En vez de un punto guarda una zona, y así no quedan huecos en el mapa.//Las imágenes salen algo borrosas. A cambio, se puede caminar poco a poco de una cara a otra.
+dl-a-12|Son difíciles de entrenar: si uno gana por mucho, el otro deja de aprender.//Durante años hicieron las mejores caras falsas. Hoy la difusión les ganó casi todo el terreno.
+dl-a-13|Aprender a quitar un poquito de nieve es fácil. Repetido muchas veces, crea una foto de la nada.//El texto que escribes va guiando cada paso. Por eso puedes pedir lo que quieras.
+dl-a-14|Puedes clasificar fotos sin entrenar: escribe los nombres de las clases y mira cuál le queda más cerca.//Aprendió de internet, con todo y sus prejuicios. Pruébalo antes de usarlo con personas.
+dl-a-15|Empieza siempre con boosting. Si la red no le gana claramente, no hay razón para cuidar algo más complicado.//Donde sí brilla es mezclando la tabla con textos o fotos.
+dl-a-16|Compara contra repetir la semana pasada. Muchas redes elegantes no le ganan.//Escala con los datos viejos nada más. Usar el máximo de toda la serie es ver el futuro.
+dl-a-17|Se mide con cuánto se encima el cuadro que propuso con el verdadero. Con más de la mitad suele contarse como acierto.//YOLO es la familia más usada, y puedes ajustarla con unos cientos de fotos marcadas.
+dl-a-18|Marcar punto por punto es lentísimo y caro. Hay modelos, como SAM, que ayudan a marcar con un clic.//La exactitud engaña: si el tumor ocupa 1 %, decir “nada” acierta el 99 %.
+dl-a-19|Ya convertido en foto, sirven las redes que ya conoces. Es un gran truco: cambiar el problema por uno que ya sabes resolver.//Whisper pasa voz a texto en muchos idiomas y es libre.
+dl-a-20|También se puede entrenar a una red chica para que imite a la grande. Le dicen destilar.//Mide la pérdida de calidad con tus datos y no con los del anuncio.
+dl-a-21|Los números de 16 bits ahorran la mitad de la memoria casi gratis. Empieza por ahí.//Repartir entre varias tarjetas complica todo. Que sea lo último.
+dl-a-22|No es un defecto raro de una red; les pasa a casi todas. Una calcomanía en una señal de alto puede bastar.//Si alguien gana dinero engañando a tu modelo, lo va a intentar. No lo dejes decidir solo.
+dl-a-23|La falla más común: preparar la foto un poquito distinto que al entrenar. No truena, solo acierta menos.//Usa el mismo código en los dos lados. En MLOps lo verás completo.
+dl-a-24|Pregunta contra qué se comparó, con qué datos y si dejaron el código. Muchas revoluciones desaparecen ahí.//Uno por semana bien leído vale más que veinte títulos.

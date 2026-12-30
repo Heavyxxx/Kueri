@@ -1,0 +1,104 @@
+ia-b-01|De esa sola tarea salió lo demás: para adivinar bien la palabra que sigue en un cuento, un código o una receta, hay que haber aprendido mucho del mundo.//No busca la respuesta en una base de datos. La va escribiendo, y por eso puede equivocarse con toda naturalidad.
+ia-b-02|Por eso falla contando letras: no las ve. Es como preguntarte cuántos trazos tiene una palabra que solo oíste.//Se cobra y se mide por tokens. Una página ronda los 600 u 800 en español.
+ia-b-03|Lo que no cabe, no existe para él. En pláticas muy largas puede perder lo que dijiste al inicio.//Cuando cambies de tema, abre otra conversación. Y repite lo importante cerca del final.
+ia-b-04|Las citas, los números y los nombres propios son lo que más se inventa, justo lo que más convence.//Pídele que diga cuando no está seguro, y dale la fuente. Contesta mucho mejor sobre un texto que tiene enfrente.
+ia-b-05|Imagina que se lo pides a alguien muy listo que entró hoy a trabajar y no sabe nada de tu empresa. ¿Qué le falta saber?//Escribe qué quieres, en vez de solo lo que no quieres.
+ia-b-06|Los ejemplos enseñan cosas difíciles de decir, como el tono o qué tanto detalle.//Que sean variados. Si los tres son quejas, creerá que todo es una queja.
+ia-b-07|Hay modelos que ya lo hacen solos. Con ellos basta decir qué quieres y dejar que piensen.//Que explique sus pasos no garantiza que estén bien. Revisa las cuentas.
+ia-b-08|Con la misma pregunta, un asistente de banco y uno de cocina contestan distinto por ese mensaje.//No guardes secretos ahí. Con maña, alguien puede hacer que los cuente.
+ia-b-09|Muchos servicios ya tienen una opción que obliga a respetar la forma. Úsala antes que pedirlo por favor.//Aunque la forma esté bien, los datos pueden estar mal. Son dos revisiones.
+ia-b-10|Unas etiquetas como `<correo>` y `</correo>` bastan. Lo que importa es que se vea dónde empieza y dónde acaba.//Si el texto viene de otra persona, avísale que es material para leer y no órdenes.
+ia-b-11|“Hazlo mejor” no dice nada. “Quita el segundo párrafo y usa tú en vez de usted” sí.//Si llevas cinco vueltas y va peor, empieza de nuevo con todo lo que aprendiste en un solo mensaje.
+ia-b-12|Revisa más mientras más cueste equivocarse. Un nombre para tu gato no necesita fuentes; una dosis, sí.//Buscar una cita toma un minuto. Hay abogados multados por no hacerlo.
+ia-b-13|Dile qué debe quedar: fechas, montos, quién se comprometió a qué. Lo demás, que lo escoja.//Compara con el original lo que vayas a usar. A veces lo que se cae es justo el “siempre y cuando”.
+ia-b-14|Pide también que te explique la parte que no entiendas. Copiar código que no sabes leer es dejar una bomba para después.//Córrelo con un caso cuya respuesta ya conoces.
+ia-b-15|No le pidas que calcule el promedio de cabeza. Pídele el código que lo calcula y córrelo tú.//Dale los nombres de las columnas y tres filas inventadas. No hace falta pegarle datos reales.
+ia-b-16|Prueba esto: “no me des la respuesta, hazme preguntas hasta que yo llegue”. Cuesta más y se te queda.//Si puedes explicárselo de vuelta sin mirar, ya lo aprendiste.
+ia-b-17|Piénsalo como un correo que podría leer un desconocido. Si no lo mandarías, no lo pegues.//En el trabajo, pregunta qué herramienta está permitida. Las versiones para empresas suelen tener otras reglas.
+ia-b-18|Escribe como si le dictaras una foto a alguien por teléfono: quién, haciendo qué, con qué luz.//Falla con manos y con letras. Y copiar el estilo de un artista vivo o la cara de alguien tiene problemas serios.
+ia-b-19|Pide “una persona exitosa” y mira quién aparece. No es maldad: es lo que más había en lo que leyó.//Para decisiones sobre personas, prueba cambiando solo el nombre o el género y ve si cambia la respuesta.
+ia-b-20|Los nombres cambian cada pocos meses. Lo que dura es saber escoger: prueba tres con diez tareas tuyas.//Empieza por el chico. Solo sube si de verdad se nota.
+ia-b-21|Haz la cuenta con un día normal y multiplica por treinta. Lo barato por llamada sorprende a fin de mes.//En pláticas largas pagas todo lo anterior en cada mensaje.
+ia-b-22|Si te daría pena que se enteraran, dilo antes. Casi siempre basta una línea.//Lo que firmas es tuyo, con todo y errores. “Lo dijo la IA” no es una defensa.
+ia-b-23|Lee mejor un recibo que un plano. Con números chiquitos en una foto borrosa, revisa uno por uno.//Antes de subir una imagen fíjate qué más sale: caras, direcciones, pantallas.
+ia-b-24|Hazlo a mano unas semanas junto con la automatización y compara. Después suéltala.//Deja siempre a alguien que mire una muestra. Los errores callados son los caros.
+ia-i-01|Cada mensaje tiene un papel: sistema, usuario o asistente. Con esa lista se arma cualquier chat.//La clave de acceso va en una variable de entorno, nunca en el código.
+ia-i-02|Así puedes ver qué cambió entre una versión y otra, y regresar si empeoró.//Ponle fecha o número a cada plantilla, y guarda ese número junto a cada respuesta.
+ia-i-03|Por eso una plática larga es cada vez más cara y más lenta: en cada turno mandas todo otra vez.//Se resuelve resumiendo lo viejo o dejando solo los últimos mensajes y los datos importantes.
+ia-i-04|Trátala como si la hubiera escrito un desconocido en un formulario. Revisa que estén los campos, el tipo y que los valores sean posibles.//Pydantic lo hace con muy pocas líneas.
+ia-i-05|Dile exactamente qué falló: “falta el campo fecha”. Con eso casi siempre acierta a la segunda.//Dos o tres intentos y ya. Si no salió, que lo vea una persona.
+ia-i-06|Ponle una categoría “otro” y define cada una con una frase. Sin eso va a acomodar todo a la fuerza.//Etiqueta cien a mano y compara. Si tienes miles, un modelo pequeño quizá salga más barato.
+ia-i-07|Pide que deje vacío lo que no viene. Si no le das permiso, va a llenar el hueco.//Las sumas las hace tu código. Si las partes no dan el total, a revisión.
+ia-i-08|Con treinta casos ya descubres la mitad de los problemas. Que incluyan los feos: vacíos, enojados, en otro idioma.//Cada error que te reporte alguien entra al examen. Así no regresa.
+ia-i-09|“Perdí mi tarjeta” y “me robaron el plástico” no comparten palabras y quedan muy cerca.//Usa el mismo modelo para guardar y para buscar. Mezclar dos es comparar metros con litros.
+ia-i-10|Hasta unos cientos de miles, numpy en tu computadora alcanza. Las bases especiales son para mucho más.//Siempre regresa algo, aunque nada se parezca. Pon un mínimo.
+ia-i-11|Corta donde cambia el tema y no cada tantas letras. Un encabezado partido de su párrafo no sirve de nada.//Deja que se encimen un poco, y pega en cada pedazo el título de donde salió.
+ia-i-12|Así contesta con tus documentos y no de memoria. Cuando cambie una política, cambias el documento y listo.//Casi todas las fallas son de la búsqueda. Mira primero qué le llegó, antes de culpar al modelo.
+ia-i-13|Que tu programa revise que el [2] exista y que lo dicho de verdad esté ahí. A veces también inventa la cita.//Enséñale al usuario el texto original con un clic. Da más confianza que cualquier promesa.
+ia-i-14|Pon en tu examen preguntas sin respuesta. Si las contesta todas, tienes un problema.//Y que ofrezca una salida: “no lo encontré, te paso con una persona”.
+ia-i-15|El folio A-1093 lo encuentra la búsqueda por palabras. “No me llegó mi paquete”, la de significado.//Para juntar las dos listas, suma según el lugar que ocupó cada resultado en cada una.
+ia-i-16|Como buscar trabajo: primero filtras cien currículums rápido y luego lees diez con calma.//Agrega un poco de espera. Mide si lo que mejora lo vale.
+ia-i-17|Si el pedazo correcto nunca llegó, ninguna instrucción lo va a salvar. Por eso se mide aparte.//Saca las preguntas de lo que la gente de verdad escribe, con faltas y todo.
+ia-i-18|Una respuesta guardada también envejece. Bórrala cuando cambie el documento del que salió.//Nunca guardes para todos algo que depende de quién pregunta.
+ia-i-19|Se llama inyección de instrucciones y no tiene cura completa. Se diseña suponiendo que un día va a pasar.//Lo que de verdad protege es que el modelo no tenga permiso de hacer daño, diga lo que diga.
+ia-i-20|La espera total es la misma y se siente la mitad.//Si necesitas revisar antes de enseñar, no lo muestres por partes. No puedes retirar lo que ya leyeron.
+ia-i-21|Conéctalo con un usuario que solo pueda leer. Ninguna instrucción es tan segura como un permiso que no existe.//Enseña la consulta junto con el resultado, para que alguien que sepa la pueda revisar.
+ia-i-22|Muchas guardias son sencillas y baratas: un largo máximo, una lista, un patrón de tarjeta.//Mide también cuántas veces bloquea algo bueno. Un guardia que no deja pasar a nadie tampoco sirve.
+ia-i-23|Lee veinte pláticas cada semana. Ninguna gráfica te enseña tanto.//El proveedor puede cambiar el modelo. Corre tu examen cada tanto aunque tú no hayas tocado nada.
+ia-i-24|Dale la vuelta: si el resultado debe ser siempre el mismo y exacto, usa código. Si hay que entender lenguaje, usa el modelo.//Muchos buenos sistemas llevan los dos: el modelo entiende y el código calcula.
+ia-a-01|El modelo nunca ejecuta nada: solo pide. Tu programa decide si lo hace. Ahí está todo el control.//Revisa los datos que manda como si vinieran de un extraño.
+ia-a-02|Di también cuándo no usarla. Si dos se parecen, se va a confundir igual que una persona.//Pocas y claras funcionan mejor que cuarenta.
+ia-a-03|Ponle un máximo de vueltas y de gasto. Un agente perdido puede dar vueltas toda la noche.//Si los pasos siempre son los mismos no necesitas un agente, necesitas un programa.
+ia-a-04|El mensaje de error es para él: “ese folio no existe, son 8 números” le permite corregirse; “error 500” no.//Si falla tres veces igual, que se detenga y pregunte.
+ia-a-05|Para borrar, pagar o mandar mensajes, que pida permiso y enseñe exactamente qué va a hacer.//No se lo pidas todo el tiempo, o la gente acabará diciendo que sí sin leer.
+ia-a-06|Apuntar todo es igual que no apuntar nada. Lo que sirve: preferencias, decisiones y lo que ya se intentó.//Que la persona pueda ver esas notas y borrarlas.
+ia-a-07|Un buen paso se puede comprobar: “ya hay tres cotizaciones” sí, “avanzar con el salón” no.//El plan cambia en el camino. Lo malo es cambiarlo sin decirlo.
+ia-a-08|Cada traspaso pierde algo, como un teléfono descompuesto. Usa uno solo hasta que de verdad no alcance.//Donde más ayuda es en separar a quien hace de quien revisa.
+ia-a-09|Se llama MCP. Con él, cada lado se conecta una vez al estándar: 5 más 8 son 13, no 40.//Instala solo los que vengan de alguien de confianza. Un conector malo ve todo lo que le pases.
+ia-a-10|Para que sepa cosas, dale documentos. Para que se comporte de cierta forma, afina.//Intenta antes con buenas instrucciones y ejemplos. Casi siempre alcanza y se cambia en un minuto.
+ia-a-11|Con mil ejemplos buenos y una sola tarjeta se puede hacer en una tarde.//La calidad manda: cien ejemplos cuidados le ganan a diez mil descuidados.
+ia-a-12|Tiene un efecto raro: como a la gente le gusta que le den la razón, el modelo aprende a dártela.//Pregúntale por qué podrías estar equivocado, en vez de si tienes razón.
+ia-a-13|En una computadora normal corren bien los pequeños, comprimidos a 4 bits. Ollama y LM Studio lo hacen fácil.//Lee la licencia. Abierto no siempre quiere decir que puedas vender con él.
+ia-a-14|Es como contestar de botepronto o con calma. Para clasificar un correo no hace falta pensar un minuto.//Mide con tu tarea cuánto mejora contra cuánto cuesta y tarda.
+ia-a-15|Los jueces de máquina tienen manías: prefieren respuestas largas y lo que vino primero. Cambia el orden y compara.//Antes de usarlo, revisa cien casos con personas y mira qué tanto coinciden.
+ia-a-16|Guarda cada paso con su hora, qué pidió y qué recibió. Sin eso, arreglarlo es adivinar.//Pon alertas sobre gasto y número de vueltas. Son lo primero que se dispara.
+ia-a-17|Quítale una de las tres y casi todo el peligro se va. Si lee páginas de internet, que no pueda mandar correos.//Pídele a alguien que intente engañarlo antes de abrirlo al público.
+ia-a-18|El tiempo ahorrado solo cuenta si se usa en algo. Diez minutos sueltos no son dinero.//Resta lo que tarda la gente en corregir. A veces ahí se va toda la ganancia.
+ia-a-19|Ante cada novedad pregunta qué puedo hacer hoy que ayer no. Si no hay respuesta, sigue con lo tuyo.//Una hora a la semana probando algo vale más que leer noticias diario.
+eti-b-01|Un 2 % de error suena chico hasta que piensas que son dos mil personas a las que les negaron algo.//Imagina que una de esas filas es tu mamá. Cambia las preguntas que haces.
+eti-b-02|También cuenta lo que se puede juntar: un horario, una ruta y un barrio dicen quién eres aunque no haya nombre.//Los sensibles, como salud, religión u orientación, pueden lastimar si se filtran. Esos piden más cuidado.
+eti-b-03|Una casilla ya marcada no es permiso. Tampoco uno que, si dices que no, te deja sin trabajo.//Si lo juntaste para mandar un paquete, usarlo para otra cosa necesita preguntar de nuevo.
+eti-b-04|Nadie puede robarte lo que no guardaste. Además pesa menos y hay menos que limpiar.//Ponle fecha de salida: cuándo se borra y quién lo hace.
+eti-b-05|Se recuerdan como ARCO: acceso, rectificación, cancelación y oposición. Cualquiera los puede pedir, y la empresa debe contestar.//Las leyes y las oficinas encargadas cambian. Antes de actuar, revisa la versión vigente o pregunta a quien sepa de leyes.
+eti-b-06|No es desconfianza. Si algo se filtra, también te protege a ti poder mostrar que no entraste.//Quita los accesos el mismo día que alguien se va. Es lo que más se olvida.
+eti-b-07|Un administrador de contraseñas, segundo paso para entrar, actualizar y dudar de lo urgente. Con eso basta para casi todo.//Los engaños funcionan por la prisa. Si te corretean, cuelga y llama tú al número oficial.
+eti-b-08|Que esté en internet no quiere decir que puedas usarlo. Lee la licencia y piensa si la gente esperaba esto.//Anota de dónde vino y cuándo. En un año nadie se va a acordar.
+eti-b-09|Quitar la columna de género no lo arregla: la escuela, el barrio o un pasatiempo pueden decir lo mismo.//Mide los resultados por grupo. Lo que no miras, no lo ves.
+eti-b-10|Pregúntate si quien no está de acuerdo contigo aceptaría esa gráfica como justa.//Si cortas el eje o escoges fechas, dilo ahí mismo. Eso separa resumir de engañar.
+eti-b-11|Cada pieza parece razonable sola. Juntas saben a qué médico vas y con quién duermes.//Lo que se junta para una cosa acaba usándose para otra. Pregunta qué pasará cuando cambie quien manda.
+eti-b-12|No quiere hacerte enojar: quiere que te quedes. El enojo solo resultó ser muy bueno para eso.//Puedes empujarlo: apaga la reproducción automática, sigue a gente distinta y ponle un horario.
+eti-b-13|Acuerda con tu familia una palabra secreta para emergencias. Una voz ya no es prueba de nada.//Antes de compartir algo que te indigna, busca quién lo publicó primero.
+eti-b-14|“No puedo hacer eso, pero sí puedo hacer esto” funciona mejor que un sermón.//Déjalo por escrito, con calma. Te ayuda a ti y a quien venga después.
+eti-i-01|En Estados Unidos se calculó que cerca de 9 de cada 10 personas se podían señalar solo con esos tres datos.//Pregúntate qué otra lista pública se podría cruzar con la tuya.
+eti-i-02|Se logra haciendo todo menos preciso: edad por rangos, solo el inicio del código postal. Se pierde detalle a cambio.//Si los cinco del grupo tienen la misma enfermedad, esconderse entre ellos no sirve de nada.
+eti-i-03|El ruido se escoge para que el total siga siendo útil y nadie pueda saber si estabas o no.//Cada pregunta gasta un poco de esa protección. Con suficientes preguntas, se acaba.
+eti-i-04|Si el imitador aprendió demasiado bien, puede repetir a una persona real. Revisa que ninguno sea copia.//Sirven para programar y enseñar. Para sacar conclusiones, regresa a los de verdad.
+eti-i-05|Está demostrado que, cuando los grupos parten de situaciones distintas, no se pueden cumplir todas a la vez.//Por eso no es una decisión técnica. Escójanla con quienes van a vivir el resultado, y escriban por qué.
+eti-i-06|Arreglar los datos ataca la causa; mover la decisión ataca el efecto. Lo segundo es más rápido y más discutible.//Cualquier arreglo puede empeorar otra cosa. Mide antes y después.
+eti-i-07|La explicación útil dice qué puedes cambiar: “con seis meses más de historial habría pasado”.//Si una decisión no se puede explicar, quizá no debería tomarla un modelo.
+eti-i-08|Con 300 casos al día nadie revisa: solo presiona aceptar. Mira qué tan seguido dice que no; si es casi nunca, ahí no hay nadie.//Enséñale el caso antes que la opinión de la máquina.
+eti-i-09|Viajan los ajustes y no los datos. Aun así, de los ajustes a veces se puede adivinar algo, por eso se les pone ruido.//El teclado de tu teléfono puede haber aprendido de ti de esta forma.
+eti-i-10|En Europa, un sistema que decide quién entra a una escuela o recibe un crédito se considera de alto riesgo y tiene muchas obligaciones.//Las reglas cambian y dependen del país. Úsalo para saber qué preguntar, no como consejo legal.
+eti-i-11|Hazla cuando todavía se puede cambiar algo. Al final solo es papeleo.//Invita a alguien a quien le afectaría. Verá cosas que a tu equipo ni se le ocurren.
+eti-i-12|Primero cierra la puerta, después averigua qué se llevaron y luego avisa claro: qué pasó, qué datos y qué deben hacer.//Tener el plan escrito antes vale oro. En el momento nadie piensa bien.
+eti-i-13|La parte más valiosa es para qué no sirve. Casi nadie la escribe.//Actualízala cuando cambie el modelo. Una ficha vieja engaña.
+eti-i-14|Escribe quién gana, quién pierde, qué pasa si te equivocas y si se puede deshacer.//Decide, di por qué y pon una fecha para revisarlo. No decidir también es una decisión.
+eti-a-01|Mandas dos solicitudes iguales y cambias solo el nombre o el barrio. Si la respuesta cambia, encontraste algo.//Necesitas muchas parejas. Con una sola puede ser casualidad.
+eti-a-02|Dejar libre a un culpable y encerrar a un inocente cuentan igual para la exactitud. Para la persona, no.//Mide por separado los falsos positivos y los falsos negativos de cada grupo.
+eti-a-03|Dibuja las flechas de qué influye en qué. Te obliga a decir en voz alta lo que supones.//Dos personas honestas pueden dibujar distinto. Ahí está la discusión que vale la pena.
+eti-a-04|Si el modelo está mucho más seguro con quien ya conocía, se puede saber quién estaba en los datos. Y eso puede revelar una enfermedad.//Evitar que memorice también protege a la gente.
+eti-a-05|Volver a entrenar sin esa persona es lo más seguro y lo más caro. Hay trucos, como entrenar por partes para rehacer solo una.//Piénsalo desde el diseño: guarda qué datos usó cada modelo.
+eti-a-06|Pregunta quién etiquetó, cuánto le pagaron y qué tuvo que ver. Muchas veces ni el equipo lo sabe.//También pagan los vecinos de los centros de datos, con agua y con luz.
+eti-a-07|Los datos parecen confirmar que el modelo tenía razón, y él mismo los fabricó.//Para romper el círculo, a veces hay que decidir al azar o mirar otra fuente que el modelo no toque.
+eti-a-08|Debe poder decir que no, y ese no debe valer. Si nunca ha detenido nada, es un adorno.//Que contesten en días. Si tardan meses, los equipos buscarán cómo no preguntar.
+eti-a-09|Escríbelo en un día tranquilo, porque el día que lo necesites habrá presión y dinero de por medio.//Pon ejemplos concretos: “no hago gráficas que escondan una caída”. Y vuelve a leerlo cada año.

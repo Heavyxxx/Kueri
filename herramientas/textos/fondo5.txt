@@ -1,0 +1,202 @@
+vis-b-01|Leer seis números uno por uno toma medio minuto. Ver una línea que sube toma menos de un segundo. Los ojos comparan mucho mejor que la memoria.//Pero una gráfica no reemplaza a la tabla: si alguien necesita el número exacto, dale el número.
+vis-b-02|El ojo compara muy bien largos que empiezan en el mismo lugar. Por eso las barras ganan casi siempre.//Usa un solo color. Si cada barra lleva uno distinto, la gente busca qué significa y no significa nada.
+vis-b-03|La línea dice “esto sigue”. No la uses para unir cosas sin orden, como ciudades: parecería que se pasa de León a Mérida.//Si faltan meses, deja el hueco. Unirlo inventa un dato.
+vis-b-04|Cuesta comparar ángulos. Con dos o tres partes se entiende; con seis, mejor unas barras ordenadas.//Si las partes no suman un total de verdad, como cuando se podía elegir varias respuestas, un pastel miente.
+vis-b-05|Una nube que sube dice que van juntas, no que una cause a la otra. En verano suben los helados y también los ahogados.//Fíjate en los puntos solitarios. A veces son un error y a veces lo más interesante.
+vis-b-06|Se parece a las barras, pero contesta otra cosa: no compara grupos, enseña cómo se reparte un solo número.//Busca la forma: ¿una montaña o dos? Dos suelen querer decir que mezclaste dos tipos de gente.
+vis-b-07|Escribe la pregunta y léela en voz alta. “¿Quién?” pide barras, “¿cuándo?” pide una línea, “¿tiene que ver?” pide puntos.//Si dudas entre dos, haz las dos y enséñaselas a alguien. La que no necesite explicación gana.
+vis-b-08|Primero dibujas y al final `plt.show()` la enseña. Todo lo que escribas entre una cosa y otra cae en la misma gráfica.//Si dos gráficas se te enciman, te faltó cerrar la primera con show.
+vis-b-09|Las dos listas van en pareja: el primer nombre con el primer valor. Si no miden lo mismo, marca error.//En la práctica casi nunca escribes las listas a mano; salen de una tabla ya agrupada.
+vis-b-10|Pon la unidad en el eje: “Ventas (miles de pesos)”. Un 45 solo puede ser cualquier cosa.//El mejor título dice la conclusión: “Marzo fue el mejor mes” ayuda más que “Ventas por mes”.
+vis-b-11|Nadie debería girar la cabeza para leer. Si estás inclinando las letras, acuesta las barras.//barh pone el primero hasta abajo. Voltea las listas, o usa `invert_yaxis()`.
+vis-b-12|De mayor a menor se lee como una lista de lugares. Es de los cambios que más ayudan y cuesta un renglón.//Excepción: si tienen un orden propio, como días o tallas, respétalo.
+vis-b-13|En una barra el largo es el dato. Si cortas el eje, el largo deja de ser verdad.//En una línea sí se vale no empezar en cero, porque ahí se mira la forma. Aun así, dilo.
+vis-b-14|Un color fuerte y lo demás en gris: la mirada va sola a donde quieres.//Usa el mismo color para lo mismo en todo el reporte. Si León es verde en una gráfica, que lo sea en todas.
+vis-b-15|Hacerlo con una condición, y no a mano, tiene premio: cuando cambien los datos se pintará la barra correcta.//Una o dos cosas señaladas. Si todo resalta, nada resalta.
+vis-b-16|Más de cuatro líneas ya son un enredo. Deja en color la que importa y las demás en gris.//Escribir el nombre al final de cada línea es más fácil de leer que una leyenda en la esquina.
+vis-b-17|Las marcas ayudan cuando hay pocos datos. Con cien puntos solo ensucian.//La línea punteada tiene un uso que casi todos entienden: lo que se espera, una meta o un pronóstico.
+vis-b-18|Con miles de puntos se hace una mancha. La transparencia deja ver dónde se amontonan.//Pon en el eje de abajo lo que crees que influye, y arriba lo que cambia.
+vis-b-19|El número de grupos cambia la historia. Con pocos se pierde la forma; con demasiados solo ves ruido. Prueba tres.//No hay un número correcto. Quédate con el que muestre una forma que se mantenga.
+vis-b-20|Empieza arriba con `startangle=90` y pon la rebanada más grande primero.//Pregúntate antes si unas barras lo dirían mejor. Muchas veces la respuesta es sí.
+vis-b-21|Si ya escribiste los números encima, el eje de lado sobra. Quítalo y la gráfica respira.//Redondea: 12.4 mil dice lo mismo que 12,387 y se lee en la mitad del tiempo.
+vis-b-22|Las líneas de fondo ayudan si son muy claras. Si compiten con los datos, sobran.//Deja un poco de aire arriba para que el dato más alto no choque con el título.
+vis-b-23|Casi siempre van dos pasos: resumir con groupby y luego dibujar. Si dibujas la tabla cruda, sale una barra por venta.//Mira la tabla resumida antes de graficar. Si algo está mal, ahí se ve.
+vis-b-24|Edward Tufte lo dijo hace décadas: usa la tinta en los datos. Bordes, fondos y sombras no dicen nada.//Quita una cosa a la vez y pregúntate si se perdió algo. Si no, déjala fuera.
+vis-i-01|Usar `fig, ax` en vez de `plt` te da control cuando hay más de una gráfica. Los programas serios se escriben así.//Cambian los nombres: `plt.title` se vuelve `ax.set_title`. Confunde una semana y luego sale solo.
+vis-i-02|Júntalas si se comparan o se explican entre sí. Si no tienen relación, van separadas.//`figsize=(10, 4)` les da espacio. Sin eso salen apretadas.
+vis-i-03|`axes.flat` te da todas en fila y puedes recorrerlas con un for. Ahorra escribir los dos números.//Termina con `plt.tight_layout()` para que los títulos no se encimen.
+vis-i-04|Con escalas distintas, una tienda que vende 10 se ve igual que una que vende 1,000. `sharey=True` lo arregla.//A veces quieres ver la forma y no el tamaño. Entonces deja escalas libres, pero avísalo.
+vis-i-05|Dos barras por grupo se leen bien, tres apenas y cuatro ya no.//Si lo que importa es cuánto cambió, dibuja directamente el cambio.
+vis-i-06|Solo la parte de abajo se compara bien, porque es la única que empieza en cero. Pon ahí la más importante.//Se usa para ver el total y tener una idea de las partes, no para medirlas.
+vis-i-07|Al pasar a porcentaje escondes el tamaño: una tienda de 10 ventas se ve igual que una de 10,000. Escribe el total en el nombre.//Funciona muy bien para respuestas de encuestas.
+vis-i-08|La banda alrededor de una línea cuenta la duda: aquí es donde creo que va a estar.//El relleno debe empezar en cero, igual que las barras, porque lo que se ve es el tamaño.
+vis-i-09|Con fechas de verdad, un mes que falta deja su hueco. Con texto, desaparece y nadie se entera.//`fig.autofmt_xdate()` acomoda las etiquetas cuando se enciman.
+vis-i-10|Mientras más días juntas, más suave y más tarde se entera de un cambio. Es un trueque.//Dibuja el dato original clarito debajo. Así se ve que suavizaste y qué escondiste.
+vis-i-11|Lo que más informa es comparar las cajas entre sí: cuál está más arriba y cuál es más larga.//Una caja esconde cuántos datos tiene. Con 6 personas, dibuja los puntos.
+vis-i-12|Los dos deben usar los mismos cortes, o compararás cosas distintas.//Si un grupo es mucho mayor, usa `density=True` para comparar formas y no cantidades.
+vis-i-13|El ojo es malo para comparar áreas: nadie nota si una burbuja es el doble o el triple. Usa el tamaño para algo secundario.//Cuatro datos a la vez es el límite. Si hay que explicarla, haz dos gráficas.
+vis-i-14|Dibújala solo donde hay datos. Alargarla es hacer un pronóstico, y hay que decirlo.//Si los puntos hacen una curva, la recta engaña aunque salga bonita.
+vis-i-15|Una nota buena contesta la pregunta que todos harán: ¿qué pasó ahí? “Abrió la competencia” vale más que el número.//Una o dos. Si necesitas cinco, tal vez son varias gráficas.
+vis-i-16|Es lo más rápido para explorar: `df.plot()` y ya viste algo. Para presentar, después lo afinas.//Usa el índice como eje de abajo. Si quieres los meses ahí, haz primero `set_index("mes")`.
+vis-i-17|Por dentro pandas usa matplotlib, así que todo lo que ya sabes sigue funcionando.//Guarda el eje, `ax = df.plot()`, y los títulos y las notas van sobre ese.
+vis-i-18|Larga para guardar y filtrar; ancha para que cada columna sea una línea. pivot pasa de una a otra.//Si hay dos filas para la misma combinación, pivot marca error. pivot_table las resume.
+vis-i-19|Un color que va de claro a oscuro se entiende sin leyenda. El arcoíris no, porque nadie sabe si el verde es más que el morado.//Ordena renglones y columnas por su total. De pronto aparecen patrones.
+vis-i-20|Aquí sí conviene una paleta de dos colores con el blanco en el cero: rojo de un lado, azul del otro.//Solo mide relaciones en línea recta. Un cero puede esconder una curva perfecta.
+vis-i-21|En escala logarítmica, la misma distancia es la misma multiplicación. De 10 a 100 mide lo mismo que de 100 a 1,000.//Mucha gente no la entiende. Si no es un público técnico, mejor dos gráficas.
+vis-i-22|Escoge una unidad y ponla en el eje: millones, miles, porcentaje. Que nadie cuente ceros.//Tres cifras bastan casi siempre: 12.5 M, no 12,512,384.
+vis-i-23|Di qué es la rayita: error estándar, intervalo de 95 % o desviación. Son tamaños muy distintos y se dibujan igual.//Dos rayitas que se tocan no prueban que sean iguales. Calcula la diferencia.
+vis-i-24|Haz la prueba de los tres segundos: enséñala, tápala y pregunta qué recuerdan. Si no es tu mensaje, algo estorba.//Lo más importante, arriba a la izquierda. El detalle, al final.
+vis-i-25|Para explorar puedes hacer cincuenta y tirarlas. Para presentar, una, dos o tres.//No enseñes todo lo que trabajaste. Enseña lo que ayuda a decidir.
+vis-a-01|Piensa en la tabla y no en el dibujo: “ventas contra mes, un color por tienda”. seaborn se encarga del resto.//Espera tablas largas, con una fila por dato. Si la tienes ancha, pásala primero por melt.
+vis-a-02|countplot cuenta; barplot promedia. Se ven casi iguales y contestan cosas muy distintas.//Ordena con `order=df["x"].value_counts().index` y se lee mejor.
+vis-a-03|`kde=True` agrega una curva suave. Es bonita, pero con pocos datos inventa colinas que no existen.//Si hay más de tres grupos, usa una gráfica pequeña para cada uno.
+vis-a-04|Una caja puede salir igual con datos muy distintos: una montaña o dos. Los puntos encima lo delatan.//violinplot enseña la forma completa, aunque hay que explicarla más.
+vis-a-05|Un color de más puede cambiar la conclusión: lo que parecía una relación eran dos grupos separados.//La banda de regplot es la duda de la recta, no el lugar donde caerán los puntos nuevos.
+vis-a-06|Si hay varios valores para el mismo mes, dibuja el promedio con una banda. Muchos no se dan cuenta.//Con `errorbar=None` la quitas. Si la dejas, explica qué es.
+vis-a-07|Con `annot=True` funciona hasta unas diez columnas. Después los números estorban y basta el color.//`fmt=".0f"` evita los decimales, y `center=0` pone el color neutro donde debe.
+vis-a-08|Las funciones de seaborn regresan el eje. Guárdalo y sigue trabajando ahí con lo que ya sabes.//Escoge un estilo al principio con `sns.set_theme()` y úsalo en todo el reporte.
+vis-a-09|Moviendo las escalas puedes hacer que dos líneas cualquiera se crucen o vayan juntas. Por eso se presta tanto a engañar.//Casi siempre hay algo mejor: dos gráficas, una arriba de la otra, o las dos empezando en 100.
+vis-a-10|Después de dividir, 130 se lee como “30 % más que al inicio”, sin importar el tamaño.//La fecha de inicio decide la historia. Escoge un momento normal y dilo.
+vis-a-11|Funciona porque aprendes a leer una y ya sabes leer las doce. La escala debe ser la misma en todas.//Pon en gris el promedio general dentro de cada una y sabrás de inmediato quién se aleja.
+vis-a-12|Solo sirve para dos momentos. Esconde lo que pasó en medio, que a veces es lo importante.//Pinta los que cambiaron de lugar y deja los demás en gris.
+vis-a-13|Como el dato es un punto y no un largo, aquí se vale no empezar en cero. Es su gran ventaja.//Muy buena para comparar dos años: dos puntos en el mismo renglón y la distancia es el cambio.
+vis-a-14|A las áreas de dinero les encanta, porque contesta “¿por qué ganamos menos?” paso por paso.//Junta los movimientos chicos en “otros”. Con más de ocho escalones se pierde.
+vis-a-15|El número grande es cuántos quedan. El que se arregla es qué parte pasó del escalón anterior. Pon los dos.//Dale a todos el mismo tiempo para llegar al final, o los de ayer parecerán perdidos.
+vis-a-16|Antes de creerle a una gráfica: desde dónde empieza el eje, desde qué fecha, comparado con qué, y quién la hizo.//Hazte las mismas preguntas con las tuyas. Muchas trampas salen sin mala intención.
+vis-a-17|Prueba en blanco y negro. Si se sigue entendiendo, va bien.//Azul con naranja es una pareja segura. Y escribe una frase que diga qué se ve, para quien usa lector de pantalla.
+vis-a-18|Un equipo donde todas las gráficas se parecen da confianza, y nadie pierde tiempo entendiendo cada una.//Recibir ax en vez de crear la figura adentro te deja usar tu función en cualquier cuadrícula.
+vis-a-19|La gente recuerda una historia y olvida doce números. Escoge una sola idea y que todo lo demás la sostenga.//Ensáyala sin las gráficas. Si se entiende hablando, está lista.
+mat-b-01|Piensa en la letra como el nombre de una celda de Excel. n puede valer 1 hoy y 500 mañana, y la fórmula no cambia.//Es exactamente lo que haces con una variable en Python.
+mat-b-02|Deshaz lo último que se hizo primero, como quitarse los zapatos antes que los calcetines.//Comprueba siempre: mete tu respuesta en la ecuación original. Toma cinco segundos.
+mat-b-03|No todo es proporcional. Si un pintor tarda 6 días, dos tardan 3; pero mil pintores no terminan en minutos.//La prueba rápida: con cero de una, debe haber cero de la otra.
+mat-b-04|Los tamaños de computadora son potencias de 2, y las calificaciones de los modelos son potencias en todos lados.//Un exponente negativo no da negativo: da una fracción. 2⁻³ es 1/8.
+mat-b-05|También se escribe como potencia: x elevado a 1/2. Así la vas a ver en código, `x ** 0.5`.//Te servirá para regresar de los cuadrados: por eso la desviación es la raíz de la varianza.
+mat-b-06|Un logaritmo convierte multiplicaciones en sumas y números enormes en pequeños. Por eso se usa con precios, sueldos y terremotos.//En ciencia de datos, `log` sin nada casi siempre es el natural, el de base e.
+mat-b-07|Es un ciclo for con otra ropa: empieza aquí, termina allá, y suma esto en cada vuelta.//Cuando veas una fórmula con Σ, escribe los tres primeros términos. Deja de dar miedo.
+mat-b-08|Un modelo de machine learning es una función: entran datos de una casa y sale un precio. Entrenar es encontrar la regla.//f(x) no es f por x. Es “lo que entrega f cuando le das x”.
+mat-b-09|m tiene unidades: pesos por café, minutos por kilómetro. Decirlas en voz alta te ayuda a entender.//La regresión lineal es encontrar m y b mirando muchos puntos.
+mat-b-10|Da igual qué punto pongas primero, siempre que uses el mismo orden arriba y abajo.//Una recta plana tiene pendiente 0. Una vertical no tiene: estarías dividiendo entre cero.
+mat-b-11|Elevar al cuadrado hace dos cosas: quita el signo y castiga mucho más los errores grandes.//Por eso el fondo de esa U es tan útil: ahí el error es el menor posible.
+mat-b-12|Nos cuesta imaginarlo. Si doblaras una hoja 42 veces, llegaría a la Luna.//Nada crece así para siempre. Los clientes, los virus y los ahorros topan con un límite.
+mat-b-13|En las orillas casi no cambia y en medio cambia rápido. Pasar de 0 a 1 mueve mucho; de 5 a 6, casi nada.//Es la pieza que convierte una suma de pesos en “73 % de probabilidad de que cancele”.
+mat-b-14|Una tabla con dos columnas es una lista de puntos. Con tres columnas estás en un cuarto. Con veinte no se dibuja, pero las cuentas son las mismas.//Esa idea sostiene casi todo machine learning: cada cliente es un punto.
+mat-b-15|Con más columnas solo agregas más cuadrados dentro de la raíz. No cambia nada más.//Así decide KNN quién se parece a quién. Por eso importa que las columnas estén en la misma escala.
+mat-b-16|Para ti puede ser una flecha; para Python es una lista de números. Los dos tienen razón.//Un cliente con edad, compras y visitas es un vector de tres números.
+mat-b-17|El orden no importa: llegas al mismo lugar. Y restar te da la flecha que va de uno al otro.//Con palabras hechas vectores, esa resta puede guardar un significado, como el paso de singular a plural.
+mat-b-18|Estirar cambia el largo y no la dirección, salvo con un número negativo, que lo voltea.//Entrenar una red es esto muchas veces: mover los pesos un pedacito en cierta dirección.
+mat-b-19|Si divides un vector entre su largo, queda de tamaño 1 y solo conserva hacia dónde apunta.//Se usa para comparar textos: así un documento largo y uno corto del mismo tema quedan parecidos.
+mat-b-20|Es la cuenta del súper: cantidades por precios, y todo sumado.//Si una cosa vas a recordar de este nivel, que sea esta. Regresiones, redes y buscadores viven de ella.
+mat-b-21|Si además divides entre los dos largos, obtienes el coseno: 1 es igual dirección y 0 es que no tienen que ver.//Con eso, una tienda sabe qué producto se parece a cuál.
+mat-b-22|Primero renglones, después columnas, siempre. Una tabla de 1,000 clientes con 5 datos es de 1,000 × 5.//Una foto en blanco y negro también es una matriz: cada número es qué tan claro es un punto.
+mat-b-23|Un solo paso califica a todos los clientes. Así predice una regresión, y por eso es tan rápida.//El vector debe tener tantos números como columnas. Si no encajan, numpy te lo dice.
+mat-b-24|Restar una ecuación de la otra elimina una letra. Aquí queda de inmediato el precio del café: 40.//Si las rectas son paralelas no hay respuesta. Con datos reales, eso pasa cuando dos columnas dicen lo mismo.
+mat-b-25|Sin quitar el signo, un error de +10 y otro de −10 se cancelan, y parecería que el modelo es perfecto.//Con valor absoluto todos los errores pesan parejo. Al cuadrado, los grandes pesan más.
+mat-b-26|Si multiplicas los dos lados por un número negativo, el signo se voltea. Es la única trampa.//“Entre 18 y 65” son dos desigualdades a la vez. En pandas se escribe con `&`.
+mat-b-27|Si importa el orden hay muchas más posibilidades: “Ana presidenta y Beto tesorero” no es lo mismo que al revés.//Por eso una contraseña larga es tan segura. Cada letra extra multiplica, no suma.
+mat-b-28|Sumar es para “una u otra”, siempre que no puedan pasar juntas. Multiplicar es para “una y otra”, siempre que no se afecten.//Para “al menos una”, calcula la contraria y réstala de 1. Casi siempre es más corto.
+mat-b-29|No la leas de corrido. Empieza por lo que está más adentro, dilo en palabras y avanza hacia afuera.//Pruébala con dos o tres números. Una fórmula que ya calculaste a mano deja de ser un misterio.
+mat-i-01|El orden importa: A por B no es B por A. Ponerse los calcetines y luego los zapatos no es igual que al revés.//Una red neuronal es, en su mayor parte, multiplicaciones de matrices una tras otra.
+mat-i-02|Escribe los tamaños uno junto al otro: los de adentro deben ser iguales y los de afuera te dicen el resultado.//Es el error más frecuente al programar redes. Imprimir `.shape` lo resuelve casi siempre.
+mat-i-03|Se usa mucho para que los tamaños encajen. Al multiplicar una matriz por su transpuesta obtienes cuánto se parece cada columna con las demás.//En numpy es solo `A.T`.
+mat-i-04|La inversa deshace lo que hizo la matriz. Algunas no la tienen: si aplastaste todo en una línea, no hay forma de regresar.//Para resolver ecuaciones no calcules la inversa. `np.linalg.solve` es más rápido y más exacto.
+mat-i-05|Mira a dónde van las flechas (1, 0) y (0, 1). Con eso ya sabes a dónde va cualquier punto.//Las rectas siguen siendo rectas y el centro no se mueve. Por eso se llama álgebra lineal.
+mat-i-06|Hacer dos giros es multiplicar dos matrices. Así giran los personajes de un videojuego en cada cuadro.//Girar no cambia largos ni ángulos. Estirar sí.
+mat-i-07|Si da 0, el plano se aplastó en una línea y perdiste información. Esa matriz no tiene inversa.//Si sale negativo, además se volteó, como en un espejo.
+mat-i-08|Tener el precio en pesos y en dólares no es tener dos datos, es tener uno dos veces.//En una regresión, eso vuelve locos los pesos. Quita una de las dos.
+mat-i-09|La línea que va del vector a su sombra forma un ángulo recto. Esa es la distancia más corta.//Una regresión hace esto: busca la sombra de la respuesta en el espacio de tus columnas.
+mat-i-10|Se elevan al cuadrado para que no se cancelen y porque así hay una fórmula exacta.//En Python: `np.linalg.lstsq` o scikit-learn. Ya sabes qué hacen por dentro.
+mat-i-11|No importa qué pasa en el punto, sino hacia dónde van los valores cuando te acercas por los dos lados.//Toda la derivada está construida sobre esta idea.
+mat-i-12|El velocímetro de un coche es una derivada: qué tan rápido cambia tu posición justo ahora.//Si te acercas muchísimo a una curva suave, parece una recta. Su inclinación es la derivada.
+mat-i-13|Un número solo tiene derivada 0, porque no cambia.//También funciona con raíces: escríbelas como potencia 1/2 y aplica la misma regla.
+mat-i-14|En un producto no puedes derivar cada parte y multiplicar. Es el tropiezo más común.//Para revisar cualquier derivada, prueba con números: mueve x una milésima y mira cuánto cambió.
+mat-i-15|Por eso e aparece en todo lo que crece según su tamaño: intereses, poblaciones, epidemias.//La derivada de ln(x) es 1/x: entre más grande x, menos importa sumarle uno.
+mat-i-16|De afuera hacia adentro: deriva lo de afuera dejando lo de adentro igual, y multiplica por la derivada de lo de adentro.//Una red es función dentro de función muchas veces. Entrenarla es usar esta regla sin parar.
+mat-i-17|Revisa también las orillas: si solo puedes cobrar entre 10 y 50, el mejor precio puede estar en 50.//En un modelo se busca el fondo del error. La cuenta es la misma.
+mat-i-18|Piensa en un tazón y en una gorra. En el tazón, el punto plano es un fondo; en la gorra, una cima.//Si da 0, no te dice nada y hay que mirar a los lados.
+mat-i-19|Es preguntar: si muevo solo esta perilla y dejo quietas las demás, ¿cuánto cambia?//Una red puede tener millones de perillas, y se calcula una derivada para cada una.
+mat-i-20|Imagina que estás en un cerro con niebla: el gradiente es hacia dónde sube más el piso.//Para aprender se camina al revés, porque quieres bajar el error.
+mat-i-21|Se detiene cuando el piso está casi plano. Puede ser el fondo o solo un pozo chico a medio camino.//Con regresiones hay un solo fondo. Con redes hay muchos, y casi cualquiera bueno sirve.
+mat-i-22|Es la perilla que más se ajusta al entrenar una red. Si el error sube o brinca, bájala.//Prueba de diez en diez: 0.1, 0.01, 0.001. Después afinas.
+mat-i-23|Si la curva es velocidad, el área es la distancia recorrida. Si es dinero por día, el área es el total.//En probabilidad, el área entre dos valores es qué tan probable es caer ahí.
+mat-i-24|En pandas, `diff` y `cumsum` son estas dos ideas. Haz una y luego la otra, y regresas a donde estabas, salvo por el valor inicial.//A esto le dicen teorema fundamental del cálculo.
+mat-i-25|El orden importa mucho. La probabilidad de tener fiebre si tienes gripa es alta; la de tener gripa si tienes fiebre, no tanto.//En datos es filtrar primero y contar después.
+mat-i-26|Hazlo con mil personas en vez de con fórmula: cuántas están enfermas, cuántas dan positivo de cada grupo, y divide.//Si la enfermedad es rara, la mayoría de los positivos pueden ser falsos aunque la prueba sea buena.
+mat-i-27|Por eso el casino gana: cada apuesta le deja unos centavos en promedio, y hay millones de apuestas.//Para una sola decisión grande, no basta el promedio. Mira también qué pasa si te va mal.
+mat-i-28|La varianza está en unidades al cuadrado, y nadie entiende “pesos al cuadrado”. La raíz la regresa a pesos.//Dos negocios pueden ganar lo mismo en promedio y uno quitarte el sueño. La diferencia es esta.
+mat-i-29|Con muchos intentos, la binomial se va pareciendo a una campana. Ahí se unen contar y medir.//Con una curva, la probabilidad de un valor exacto es 0. Solo tiene sentido preguntar entre dos valores.
+mat-a-01|El vector propio dice hacia dónde y el valor propio dice cuánto se estira. Con 1 se queda igual, y con 0 desaparece.//Google empezó usando uno enorme: la importancia de cada página es un vector propio.
+mat-a-02|El signo puede salir al revés en otra computadora. No es error: la flecha contraria está en la misma línea.//`eigh` es para simétricas. Para las demás está `eig`, que a veces regresa números complejos.
+mat-a-03|Su tamaño depende de las unidades: en centímetros sale mucho mayor que en metros. Divídela entre las desviaciones y tienes la correlación.//En la diagonal está la varianza de cada columna.
+mat-a-04|Imagina la sombra de una bicicleta: de lado se reconoce, de frente es una raya. PCA busca la de lado.//Escala antes tus columnas. Si no, la de números más grandes decide sola.
+mat-a-05|Haberlo escrito a mano una vez te quita el misterio para siempre. En el trabajo usarás scikit-learn, que hace esto mismo.//Si te sale el signo contrario al de la biblioteca, está bien.
+mat-a-06|Se usa mucho guardar hasta 90 o 95 %, pero depende. Para dibujar solo caben dos, aunque guarden la mitad.//Si no baja rápido, tus columnas no se repiten y PCA no va a comprimir gran cosa.
+mat-a-07|Es quizá la herramienta más útil del álgebra lineal: comprime, limpia ruido, recomienda y resuelve ecuaciones difíciles.//PCA es SVD aplicado a datos centrados.
+mat-a-08|Los más chicos suelen ser ruido, así que al quitarlos a veces la copia queda mejor que el original.//La misma idea, llamada LoRA, permite ajustar modelos de lenguaje enormes con poquísima memoria.
+mat-a-09|Nadie escribió qué significa cada número. Salen de leer muchísimo texto y ver qué palabras andan juntas.//También aprenden los prejuicios de lo que leyeron. Revísalo si vas a decidir sobre personas.
+mat-a-10|En una ciudad con cuadras, L1 es lo que de verdad caminas y L2 es lo que volaría un pájaro.//L1 aguanta mejor un dato exagerado. L2 es más suave y fácil de derivar.
+mat-a-11|L1 deja pesos exactamente en 0 y así escoge columnas. L2 los encoge a todos sin borrarlos.//El tamaño del castigo se escoge con validación, nunca con el examen final.
+mat-a-12|Sale 0.7, justo lo que cualquiera diría. Lo valioso es que el método también funciona cuando la respuesta no es obvia.//Con solo 10 tiros no te lo creas mucho. Para eso está el intervalo.
+mat-a-13|El máximo está en el mismo lugar con logaritmo o sin él, porque el logaritmo siempre sube.//Se le pone un signo menos porque los programas prefieren buscar el mínimo.
+mat-a-14|La entropía es la sorpresa promedio. Es máxima cuando todo es igual de probable, y 0 cuando ya sabes qué va a pasar.//Los árboles de decisión buscan preguntas que la bajen lo más posible.
+mat-a-15|Equivocarse estando muy seguro cuesta carísimo; decir “no sé” cuesta poco. Así se le enseña a no presumir.//Es la medida con la que aprenden casi todos los clasificadores y los modelos de lenguaje.
+mat-a-16|No es una distancia de verdad: de p a q no da lo mismo que de q a p.//Se usa para notar si los datos de hoy ya no se parecen a los de cuando entrenaste.
+mat-a-17|Si le sumas 100 a todos los puntajes no cambia nada; solo importan las diferencias.//La temperatura divide los puntajes antes: baja, casi siempre gana el primero; alta, se reparte más.
+mat-a-18|Sale tan limpio que se lee en palabras: lo que predijo menos lo que era, por el dato. Si acertó, no se mueve.//Es la misma forma que en la regresión lineal. No es casualidad.
+mat-a-19|Sin esa función que dobla, mil capas juntas serían solo una recta. Ahí está el truco completo.//ReLU es la más sencilla: si es negativo, 0; si no, lo deja pasar.
+mat-a-20|Es la regla de la cadena, hecha con orden para no repetir cuentas. Nada más.//PyTorch lo hace solo con `backward()`. Entenderlo te sirve el día que algo no aprende.
+mat-a-21|Como una pelota que baja: toma velocidad y no se detiene en cada piedrita.//Adam además ajusta el paso de cada peso. Por eso es el que se usa para empezar.
+mat-a-22|Para el doble de precisión necesitas cuatro veces más tiros. Es lento, pero casi nunca falla.//Lo usan bancos, ingenieros y físicos cuando no existe una fórmula.
+mat-a-23|Si la repites muchas veces, deja de importar dónde empezaste. A ese reparto final se le llama estado estable.//Sirve para predecir clima, clientes que cambian de plan o máquinas que fallan.
+mat-a-24|Cada palabra pregunta “¿quién me importa?”, y el producto punto contesta. Softmax lo vuelve porcentajes y se mezcla.//Con todo lo que ya sabes, el artículo de 2017 que lo cambió todo, Attention Is All You Need, se puede leer.
+neg-b-01|Pregunta que las distingue: si sube al doble, ¿qué harías distinto? Si la respuesta es nada, no es una métrica, es un adorno.//Escribe su definición exacta. “Venta” con o sin IVA ha arruinado muchas juntas.
+neg-b-02|Una buena estrella mejora solo si el cliente también gana. En un servicio de música, minutos escuchados dice más que descargas.//Ninguna basta sola. Acompáñala de otra que avise si la estás inflando.
+neg-b-03|Hay negocios que venden mucho y quiebran, porque cada venta les cuesta más de lo que deja.//También importa cuándo entra el dinero. Puedes tener ganancia en papel y no poder pagar la quincena.
+neg-b-04|Margen es sobre el precio y sobreprecio es sobre el costo. Si cuesta 60 y vendes en 100, el margen es 40 % y el sobreprecio 67 %.//Confundirlos hace que alguien fije mal todos los precios de una tienda.
+neg-b-05|“¿Lo quieres con papas?” es subir el ticket promedio. Cuesta casi nada y funciona.//Mira también la mediana. Un solo pedido enorme puede hacer creer que todos compran más.
+neg-b-06|Siempre pregunta “¿de cuántos?”. Un 100 % de aprobación puede ser de dos personas.//Escoge bien el de abajo: visitas, personas o pedidos dan tasas distintas para lo mismo.
+neg-b-07|Arregla primero el escalón donde se cae más gente, sobre todo si está cerca del final: ellos ya querían comprar.//El embudo dice dónde, no por qué. Para eso hay que ver a personas intentarlo.
+neg-b-08|Con temporadas, compara contra el mismo mes del año pasado. Enero contra diciembre siempre va a parecer una tragedia.//Y fíjate si uno tuvo más fines de semana. Eso solo ya mueve las ventas.
+neg-b-09|El truco: un total acumulado nunca baja. Cámbialo por cuántos lo usaron esta semana y verás la verdad.//Suelen aparecer en las presentaciones para inversionistas. Ahora ya sabes qué preguntar.
+neg-b-10|Usa la mediana para decir cómo es alguien normal y el promedio para estimar el total.//Mejor todavía, separa en grupos. El de $900 quizá es una empresa y merece su propio trato.
+neg-b-11|Lo que deja cada pieza es su precio menos lo que cuesta hacerla. Eso es lo que va pagando la renta.//Calcúlalo antes de abrir. Si necesitas vender 400 cafés diarios y caben 20 personas, ya lo supiste a tiempo.
+neg-b-12|En un año son casi 80 %. Funciona igual con deudas, y ahí duele.//Truco: divide 72 entre el porcentaje y sabrás en cuánto tiempo se duplica.
+neg-b-13|Define bien qué es regresar y en cuánto tiempo. Una cafetería espera verte en una semana y una mueblería en tres años.//Si la gente no vuelve, meter más anuncios es llenar una cubeta rota.
+neg-b-14|5 % al mes deja al año cerca de la mitad de los clientes: 0.95 multiplicado doce veces es 0.54.//Pregunta por qué se van. A veces es solo una tarjeta vencida y se arregla con un aviso.
+neg-b-15|Incluye sueldos y herramientas, no solo anuncios. Muchos lo calculan incompleto y creen que les va mejor.//Cada canal tiene el suyo. El promedio puede esconder uno carísimo.
+neg-b-16|Se compara con lo que costó traerlo. Se repite mucho que debe ser unas tres veces más, como guía y no como ley.//Usa lo que deja, no lo que gasta. Y desconfía de predecir cinco años si tu negocio tiene uno.
+neg-b-17|Si uno solo de tus clientes hace la mitad de tus ventas, no tienes un éxito, tienes un riesgo.//Lo pequeño a veces sirve para que lo grande se venda. Pregunta antes de eliminar.
+neg-b-18|La mejor pregunta es “¿qué vas a decidir con esto?”. Muchas veces descubren que necesitaban otra cosa.//Repite con tus palabras lo que entendiste antes de empezar. Un minuto ahorra dos días.
+neg-b-19|A la semana pregunta quién lo abrió. Un tablero que nadie mira es trabajo tirado, por bonito que sea.//Menos es mejor: cinco números que se usan valen más que treinta.
+neg-i-01|El total puede crecer mientras cada generación sale peor. Solo se nota separándolas.//Lee en vertical, misma edad entre grupos, para saber si mejoras.
+neg-i-02|El primer mes de cada persona es su mes de llegada. Con `transform("min")` lo pones en todas sus filas.//Cuenta personas distintas y no compras, o quien compró tres veces contará triple.
+neg-i-03|Se llama RFM por sus siglas en inglés. Es viejo, sencillo y sigue funcionando porque cualquiera lo entiende.//Un grupo solo sirve si vas a hacer algo distinto con él.
+neg-i-04|Dibuja el árbol antes de buscar culpables. En dos minutos pasas de “bajaron las ventas” a “bajó la conversión en celular”.//Multiplica las tres y revisa que dé el total. Si no da, algo está mal medido.
+neg-i-05|Llegó mucha más gente por celular, que compra menos, y jaló el total hacia abajo. Cambió la mezcla, no el desempeño.//Cuando un total haga algo raro, pártelo por grupo antes de explicarlo.
+neg-i-06|Divide las ventas de cada mes entre su factor y podrás comparar febrero con diciembre.//Con un solo año no puedes saber si fue la temporada o algo que hiciste. Junta dos o tres.
+neg-i-07|La moneda hace que los dos grupos sean iguales en todo, hasta en lo que no se te ocurrió medir.//Cambia una sola cosa por prueba, o no sabrás cuál funcionó.
+neg-i-08|Si necesitas 40,000 personas y te visitan 500 al mes, no hagas esa prueba. Intenta un cambio más atrevido.//Calcularlo antes también te dice cuándo parar.
+neg-i-09|El rango dice más que un “sí ganó”: de 0.1 a 1.1 puntos puede ser apenas nada o una maravilla.//Multiplica la orilla baja por tus clientes. Si aun así conviene, adelante.
+neg-i-10|Otro clásico: probar solo de lunes a miércoles. La gente del domingo compra distinto.//Escribe las reglas antes de empezar y enséñaselas a alguien. Así no te haces trampa tú.
+neg-i-11|Escribe cuánto es lo máximo que puede empeorar. Sin un límite, siempre habrá quien diga que valió la pena.//Buenas candidatas: ganancia, quejas, devoluciones y velocidad de la página.
+neg-i-12|Busca la mayor ganancia, no la mayor venta. Son precios distintos, y casi siempre la ganancia está más arriba.//Subir y luego bajar molesta a la gente. Prueba en un lugar pequeño primero.
+neg-i-13|Antes de lanzar algo, decide contra qué vas a medir: la familia completa, no solo el producto nuevo.//A veces conviene comerte tus propias ventas antes de que lo haga la competencia.
+neg-i-14|Ningún reparto es la verdad. El último clic premia a quien estaba en la puerta; el primero, a quien presentó.//La única forma de saber si un anuncio sirve es apagarlo en un lugar y comparar.
+neg-i-15|Revisa que antes las dos ciudades se movieran parecido. Si no, la comparación no vale.//Pregunta qué más pasó en esas fechas: una feria, un huracán, una tienda nueva enfrente.
+neg-i-16|Lo valioso no son los tres números, sino los supuestos escritos. Al mes puedes ver cuál se está cumpliendo.//El malo debe doler de verdad. Si solo es 5 % menos, no te estás preparando para nada.
+neg-i-17|Cuidado con premiar un solo número: si pagas por llamadas atendidas, la gente colgará más rápido.//Una buena meta cansa, pero se alcanza. Si nadie cree en ella, no mueve a nadie.
+neg-i-18|No buscan que aciertes, sino ver cómo piensas. Di cada supuesto en voz alta.//Haz la cuenta por dos caminos. Si quedan en el mismo orden de tamaño, vas bien.
+neg-i-19|La mitad de las caídas son un error de datos: una tienda que no mandó su archivo. Revisa eso primero.//Anota lo que ya descartaste. Si mañana sigue alguien más, no empieza de cero.
+neg-a-01|Si te salen tres frases, tienes tres presentaciones. Escoge la que cambie una decisión.//Lo que no apoye esa frase va al final, en un anexo, por si preguntan.
+neg-a-02|Quien decide puede irse a los cinco minutos. Que se vaya sabiendo lo importante.//Si la noticia es mala, también va primero, con lo que propones hacer.
+neg-a-03|Prueba: lee solo tus títulos, uno tras otro. Deben contar la historia completa.//“Ventas por región” es una etiqueta. “El norte creció el doble” es un título.
+neg-a-04|La complicación es lo que hace que escuchen. Sin un cambio o un problema, no hay razón para actuar.//No cuentes cómo trabajaste. A nadie le importa cuántas horas te llevó limpiar.
+neg-a-05|Pregúntate qué le quita el sueño a esa persona. Empieza por ahí.//Ten lista la versión de un minuto. La vas a usar en el elevador más seguido que la de treinta.
+neg-a-06|Incluye siempre “no hacer nada” y cuánto cuesta. A veces es la peor, y nadie lo había dicho.//Di cuál escogerías y por qué. Dejarlo abierto parece prudente y solo pasa el problema.
+neg-a-07|La tasa es lo que podrías ganar con ese dinero en otro lado, más un extra por el riesgo.//Si el resultado cambia de signo por moverla un punto, dilo: la decisión está muy justa.
+neg-a-08|Úsalo para decisiones que se repiten. Para una sola que te puede quebrar, importa más el peor caso.//Las probabilidades son un cálculo tuyo. Escribe de dónde salieron.
+neg-a-09|Dibuja una barra por supuesto, de la que más mueve a la que menos. Se le dice gráfica de tornado.//Dedica tu tiempo a investigar los dos de arriba. Los demás casi no importan.
+neg-a-10|Una sola petición por correo, con fecha y nombre. Si pides tres cosas a cuatro personas, no contesta nadie.//Léelo en el celular antes de mandarlo. Ahí lo van a leer.
+neg-a-11|Inventar una respuesta te puede costar años de confianza. Decir que no sabes no cuesta casi nada.//Y cumple: mándala antes de la hora que dijiste.
+neg-a-12|Empieza por mucho impacto y poco esfuerzo. Una victoria rápida te compra paciencia para lo grande.//Calcula el esfuerzo con quien lo va a hacer, no a ojo.
+neg-a-13|Un glosario con cada métrica, su fórmula y su dueño resuelve más discusiones que cualquier tablero.//Elige una definición aunque no sea perfecta. Peor es tener cinco.
+neg-a-14|Haz preguntas antes de contestar: ¿desde cuándo?, ¿en todas las ciudades?, ¿menos gente o gastan menos?//Dibuja tu estructura y sigue un camino a la vez, en voz alta. Al final, resume en una frase lo que recomiendas.
