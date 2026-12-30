@@ -153,7 +153,7 @@ const dona_=(m,o,R,r,c)=>m.en(pon(o,1,[0,0,1],0),()=>dona(m,[0,0,0],R,r,c,2));
 const T=`hielo|0|#52B7DB|#1F7DB4|#FBFDFF|#A9DAF4,#BFE4F7,#93CDEF|#86C2F3|#E6F4FD|#FFFFFF|hielo|roca
 lava|1|#FF9A45|#EC6530|#F6DCCB|#8A5650,#9A645B,#754640|#F3B49C|#FFE9D3|#FFC46B|basalto|roca
 valle|0|#5CC3B8|#1F8486|#8FD0A0|#D8C6A0,#CDB98F,#E2D3B2|#8ACDEE|#EAF8EF|#FFF3B0|pasto|roca
-trigo|4|#F6E29A|#BFDA88|#F0DE9A|#C79A62,#B98A55,#D3AA74|#9CCFEA|#FFF6DC|#FFE7A0|pasto|marco#B07A4A
+trigo|4|#F2DC8C|#C6D584|#F0DE9A|#C79A62,#B98A55,#D3AA74|#9CCFEA|#FFF6DC|#FFE7A0|pasto|marco#B07A4A
 cueva|0|#8C93C9|#5A619C|#C9CCE8|#8288B4,#9298C2,#727AA8|#A9AEDC|#FBEBDD|#BFF3F0|roca|cristal
 manantial|0|#4CC6D0|#118A9E|#E6F3EE|#C7D6D4,#B4C9C8,#D9E3DF|#86D2E2|#EAFAF7|#FFFFFF|roca|aro#F2B84B
 barras|0|#F2A9C8|#C76A9B|#FFF3F8|#F0B9D0,#EAA6C4,#F6CBDD|#F0B4D0|#FFF0EC|#FFFFFF|losa|aro#E0588F
@@ -196,11 +196,11 @@ const arcoDe=(m,r,w)=>{const c=()=>de(r,w.C),k=w.arco,q=w.ca;const pies=()=>{for
  if(k=='cristal'){const Q=['#6FD8DC','#A9A0F0','#F2A3C4'];for(let i=0;i<=12;i++){const a=i/12*PI;for(let j=0;j<2;j++)cristal(m,[-Math.cos(a)*4,Math.sin(a)*4.2-.2,(j-.5)*.5],.3,1.5+r()*.7,Q[(i+j)%3],[-Math.cos(a)+(r()-.5)*.8,Math.sin(a)+.2+(r()-.5)*.6,(r()-.5)*.8])}pies();return}
  const n=9;for(let i=0;i<=n;i++){const a=i/n*PI,P=[],s=i==0||i==n?1.15:.82+.12*Math.sin(i*7);for(let j=0;j<16;j++){const t=Math.acos(1-2*(j+.5)/16),u=j*2.4+r();P.push([[Math.cos(u)*Math.sin(t),Math.cos(t),Math.sin(u)*Math.sin(t)],s*(.85+r()*.25)])}m.conv(P,[-Math.cos(a)*3.9,Math.sin(a)*4.5-.3,(r()-.5)*.3],c)}pies()};
 /* paisaje por tramos: solo se dibuja lo que está cerca */
-const paisaje=(w,i,niv,largo,curva)=>{const F=ESC[w.e],paso={lava:5.2,nubes:5.4,islas:5.4,ciudad:5.2,red:4.8,coral:5.2,textos:4.8,manantial:5,panal:5,remo:5}[w.e]||4.6,T=Math.max(1,Math.round(36/paso))*paso,cu=Math.ceil((largo+66)/T),lejos=w.l==1||['ciudad','textos','paneles','fabrica','industrias','proyectos','invernaderos','barras','red'].includes(w.e)?6.7:5.2;
- const onda=(z,l)=>[curva(z)*.7+(l?1:-1)*(6.2+Math.sin(z*.11+l)*.8),2.1+Math.sin(z*.23+l*1.7)*1.25+Math.sin(z*.71)*.35,z];
+const paisaje=(w,i,niv,largo,curva)=>{const F=ESC[w.e],paso={lava:5.2,nubes:5.4,islas:5.4,ciudad:5.2,red:4.8,coral:5.2,textos:4.8,manantial:5,panal:5,remo:5}[w.e]||4.6,T=Math.max(1,Math.round(36/paso))*paso,cu=Math.ceil((largo+66)/T),lejos=w.l==1||['ciudad','textos','paneles','fabrica','industrias','proyectos','invernaderos','barras','red'].includes(w.e)?8:7.3;
+ const onda=(z,l)=>[curva(z)*.5+(l?1:-1)*(7.4+Math.sin(z*.11+l)*1.1),2.1+Math.sin(z*.23+l*1.7)*1.25+Math.sin(z*.71)*.35,z];
  return{cu,z:k=>[14-k*T,14-(k+1)*T],hace:k=>{const r=azar(400+i*9+niv*131+k*977),m=new Malla,z0=14-k*T;let n=k*7;
   if(w.e=='ondas'){for(let j=0,z=z0;z>z0-T;z-=3,j++)for(const l of[0,1]){const p=onda(z,l),s=l?1:-1,q=(j+l)%4;cil(m,[p[0],-.6,z],.13,p[1]+.6,'#CFE4F0',1,8);esf(m,p,.36,q==1?'#F0834E':q==3?'#FFFFFF':'#3C8CC4',2,12);tubo(m,p,onda(z-3,l),.1,'#3C8CC4',2,6);if(j%3==l){const d=13+r()*24,e=1+r(),x=curva(z)*.5+s*d;colina(m,r,[x,0,z],2.4*e,1.1*e,'#A9D3E6','#D6ECF4','#F4E6C8');arbol(m,r,[x,.7*e,z],1.1,['#7FB6C8','#8FC0A8'])}}return m}
-  for(let z=z0;z>z0-T+.01;z-=paso)for(const l of[-1,1]){const d=lejos+Math.pow(r(),1.7)*30;F(m,r,curva(z)*.85+l*d,z+(r()-.5)*3.6,(.55+r()*.8)*(1+d*.045),d,l,n++,w.C)}return m}}};
+  for(let z=z0;z>z0-T+.01;z-=paso)for(const l of[-1,1]){const d=lejos+Math.pow(r(),1.5)*34;F(m,r,curva(z)*.5+l*d,z+(r()-.5)*3.6,(.55+r()*.8)*(1+d*.045),d,l,n++,w.C)}return m}}};
 /* ---- estación de práctica: siete islas ---- */
 const PRAC=[['reto',-1.9,0],['rep',2,-1.8],['mis',-2.1,-8.4],['lab',2.05,-10.4],['ent',-2.25,-17.4],['glo',2.3,-19.6],['por',-.2,-27.4]];
 const practica=(m,mov)=>{const r=azar(77),L=['#C9B8EC','#BBA8E4','#D8CBF4'].map(hx);

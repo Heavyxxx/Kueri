@@ -546,7 +546,6 @@ nav{grid-template-columns:repeat(5,1fr)}#bc[hidden]{display:none}
 .hl .mi3{width:52px;height:46px;object-fit:contain}
 .hl .mi3{width:50px;height:50px;object-fit:contain;scale:1.22}
 #bo4{flex-direction:row}#ver4{margin-left:auto}
-#et4 .va{background:var(--boton);color:#fff}#et4 .he{color:var(--gris)}
 
 /* ===== buscador y glosario ===== */
 .irs{display:flex;flex-wrap:wrap;gap:8px}.irl{background:var(--c);color:#fff}.hm .mi3{width:50px;height:50px;object-fit:contain;scale:1.22}#bc small{margin-left:5px;opacity:.62;font-size:13.5px}
@@ -573,3 +572,6 @@ nav button,#tel[data-g="4"] nav button{position:relative;z-index:2;height:66px;g
 nav [aria-current],#tel[data-g="4"] nav [aria-current]{background:none;color:var(--tinta);font-weight:700}nav button svg{transition:transform .45s cubic-bezier(.3,1.3,.4,1),color .25s}nav button[aria-current] svg{color:#fff;transform:translateY(-9.500px) scale(.98)}nav button[aria-current] .re{fill:rgba(255,255,255,.34)}
 @media(prefers-reduced-motion:reduce){#bola,#lomo,nav button svg{transition:none!important}#bola circle{animation:none!important;offset-distance:70%}}
 .sendero .orb_ b{font-size:12.4px}.sendero .orb_ button{z-index:1}
+/* nombres de las lecciones: etiqueta con punta hacia su isla */
+#et4 button{max-width:min(33vw,148px);width:max-content;padding:6px 10px 7px;border-radius:12px;white-space:normal;overflow:visible;text-wrap:balance;text-align:left;font:600 13.5px/1.16 var(--tit);background:rgba(255,255,255,.94);color:var(--tinta);box-shadow:0 4px 10px -5px rgba(23,32,77,.35);transition:background .25s,color .25s}#et4 button:before{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:2px;background:inherit;rotate:45deg}#et4 .de:before{left:-3.5px}#et4 .iz:before{right:-3.5px}#et4 .iz{text-align:right}
+#et4 span{display:inline-block}#et4 .he{background:#FFF1CF;color:#6A4A08}#et4 .va{background:var(--boton);color:#fff}
