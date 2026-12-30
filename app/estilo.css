@@ -303,6 +303,12 @@ nav svg{width:26px;height:14px;opacity:0;transform:translateY(6px);transition:.3
 [data-tema=fogata] #camino,[data-tema=fogata] #clase{--aro:#F2C27C;--boton:#8E4C19;--g1:#B96B2C;--g2:#6B62A0;--a0:#FCFBFE;--linea:color-mix(in srgb,#8E4C19 13%,#fff);--sombra:rgba(142,76,25,.1)}
 [data-tema=puente] #camino,[data-tema=puente] #clase{--aro:#F2C27C;--boton:#2F6B4F;--g1:#458A69;--g2:#C1623C;--a0:#FAFDFE;--linea:color-mix(in srgb,#2F6B4F 13%,#fff);--sombra:rgba(47,107,79,.1)}
 [data-tema=ahuehuete] #camino,[data-tema=ahuehuete] #clase{--aro:#F2C27C;--boton:#3D6B38;--g1:#568A4F;--g2:#C2683F;--a0:#FEFCF6;--linea:color-mix(in srgb,#3D6B38 13%,#fff);--sombra:rgba(61,107,56,.1)}
+[data-tema=muelle] #camino,[data-tema=muelle] #clase{--aro:#F2C27C;--boton:#14635C;--g1:#2C837B;--g2:#C9672F;--a0:#FEFCF6;--linea:color-mix(in srgb,#14635C 13%,#fff);--sombra:rgba(20,99,92,.1)}
+[data-tema=correo] #camino,[data-tema=correo] #clase{--aro:#F2C27C;--boton:#8C2F25;--g1:#B04A3E;--g2:#3E6FB0;--a0:#FEFDF9;--linea:color-mix(in srgb,#8C2F25 13%,#fff);--sombra:rgba(140,47,37,.1)}
+[data-tema=mina] #camino,[data-tema=mina] #clase{--aro:#F2C27C;--boton:#2B4C6B;--g1:#44698C;--g2:#B5742A;--a0:#FDFCFA;--linea:color-mix(in srgb,#2B4C6B 13%,#fff);--sombra:rgba(43,76,107,.1)}
+[data-tema=laberinto] #camino,[data-tema=laberinto] #clase{--aro:#F2C27C;--boton:#8A2F4B;--g1:#AE4C69;--g2:#5E9A62;--a0:#FCFEF8;--linea:color-mix(in srgb,#8A2F4B 13%,#fff);--sombra:rgba(138,47,75,.1)}
+[data-tema=ajedrez] #camino,[data-tema=ajedrez] #clase{--aro:#F2C27C;--boton:#4E3C6A;--g1:#6D5890;--g2:#B3703F;--a0:#FEFCF8;--linea:color-mix(in srgb,#4E3C6A 13%,#fff);--sombra:rgba(78,60,106,.1)}
+[data-tema=telar] #camino,[data-tema=telar] #clase{--aro:#F2C27C;--boton:#843F18;--g1:#A85B2E;--g2:#A3435C;--a0:#FDFBFE;--linea:color-mix(in srgb,#843F18 13%,#fff);--sombra:rgba(132,63,24,.1)}
 [data-tema=reloj] #camino,[data-tema=reloj] #clase{--aro:#F2C27C;--boton:#36448F;--g1:#5463AD;--g2:#B9603F;--a0:#FEFDF9;--linea:color-mix(in srgb,#36448F 13%,#fff);--sombra:rgba(54,68,143,.1)}
 [data-tema=invernadero] #camino,[data-tema=invernadero] #clase{--aro:#F2C27C;--boton:#2C6A44;--g1:#4A8C62;--g2:#C06A2E;--a0:#FBFEFC;--linea:color-mix(in srgb,#2C6A44 13%,#fff);--sombra:rgba(44,106,68,.1)}
 [data-tema=planetario] #camino,[data-tema=planetario] #clase{--aro:#F2C27C;--boton:#453D92;--g1:#6A61B8;--g2:#C0567E;--a0:#FBFAFE;--linea:color-mix(in srgb,#453D92 13%,#fff);--sombra:rgba(69,61,146,.1)}

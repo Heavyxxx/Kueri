@@ -44,8 +44,30 @@ tableros=(an('a-des',0,nube(160,146,.55))+an('a-des',2,nube(362,232,.5,.85))+c_(
  +an('a-lat',1.4,panta(356,298,50,40,''.join(r_(363,306+i*9,w,5,c,2.5) for i,(w,c) in enumerate([(36,'#E8743B'),(26,'#9DA8DE'),(18,'#C9D0F0')]))))
  +P('M60 374Q160 356 256 366T470 358V460H60Z','#8FA0DA')+P('M50 404Q180 386 300 400T480 394V460H50Z','#6E80C6')
  +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(96,388,'#4F9C86'),(110,394,'#3F8571'),(396,384,'#4F9C86'),(412,390,'#3F8571')]))
+# Conseguir datos: una antena que recibe paquetes de todos lados
+caja=lambda x,y,s,c,a=0:f'<g transform="translate({x} {y}) rotate({a}) scale({s})">'+r_(-15,-12,30,24,c,4)+P('M3 -12H11Q15 -12 15 -8V8Q15 12 11 12H3Z','#000',opacity='.1')+r_(-3,-12,6,24,'#fff',0,opacity='.75')+'</g>'
+conseguir=(an('a-des',0,nube(172,150,.55))+an('a-des',2,nube(352,176,.45,.85))+c_(330,132,16,'#FFCF6B')
+ +P('M40 372C112 372 116 292 180 292S248 372 312 372Z','#A8D9CB')+P('M226 372C300 372 304 276 376 276S450 372 516 372Z','#8FCBBB')
+ +P('M226 372L246 292H270L290 372Z','#6C7A94')+P('M258 292H270L290 372H262Z','#56637C')+l_('M234 342H282M240 318H276','#8E9BB3',5)+r_(212,364,92,10,'#56637C',5)
+ +'<g transform="rotate(-34 258 262)">'+P('M176 236A82 82 0 0 0 340 236Z','#F4F8FB')+P('M258 236V318A82 82 0 0 0 340 236Z','#D2DEE8')+'<ellipse cx="258" cy="236" rx="82" ry="17" fill="#B9CAD8"/><ellipse cx="258" cy="237" rx="66" ry="11.500" fill="#93A9BC"/>'+l_('M258 238V190','#6C7A94',6)+c_(258,184,10,'#F08A4B')+'</g>'
+ +an('a-par',0,l_('M196 176A34 34 0 0 1 226 158','#F08A4B',6))+an('a-par',.5,l_('M178 160A60 60 0 0 1 220 134','#F2B64C',6))
+ +an('a-lat',.2,caja(128,232,1,'#5B8FD0',-12))+an('a-lat',.9,caja(156,284,.78,'#F2B64C',10))+an('a-lat',1.6,caja(368,232,.95,'#E5688A',12))+an('a-lat',2.2,caja(338,282,.72,'#46A38F',-8))
+ +P('M60 374Q160 358 256 366T470 360V460H60Z','#5FAE98')+P('M50 404Q180 386 300 400T480 394V460H50Z','#3F917C')
+ +''.join(P(f'M{x} {y}q-9 -16 0 -26q9 10 0 26Z','#2C7463') for x,y in[(96,394),(110,400),(410,388),(424,394)]))
+# Algoritmos: un camino que se divide entre engranes hasta la meta
+def eng(x,y,r,c,c2,n=10):
+  return f'<g transform="translate({x} {y})">'+''.join(f'<rect x="{-r*.17:.1f}" y="{-r*1.22:.1f}" width="{r*.34:.1f}" height="{r*.4:.1f}" rx="{r*.07:.1f}" fill="{c}" transform="rotate({360/n*i:.0f})"/>' for i in range(n))+c_(0,0,r,c)+c_(0,0,round(r*.62,1),c2)+c_(0,0,round(r*.24,1),'#fff')+'</g>'
+algoritmos=(an('a-des',1,nube(180,140,.5))+an('a-des',3,nube(352,206,.42,.85))+c_(158,190,15,'#FFCF6B')
+ +an('a-lat',0,eng(330,176,34,'#F2B64C','#FFE3A6'))+an('a-lat',1.2,eng(382,226,22,'#7F93CF','#D6DEF7',8))+an('a-lat',2,eng(140,262,26,'#5DA9A0','#C9E8E3',9))
+ +P('M40 374C130 374 140 246 226 246S322 374 410 374Z','#E9B9C3')+P('M196 374C280 374 290 288 366 288S440 374 512 374Z','#DDA0AE')
+ +l_('M232 392V352','#FFF6EC',15)+l_('M232 352Q232 330 196 326Q174 322 174 300','#FFF6EC',12)+l_('M232 352Q232 326 270 320Q306 314 302 284','#FFF6EC',12)+l_('M270 320Q246 304 246 270V232','#FFF6EC',11)
+ +l_('M232 386V352Q232 328 268 320Q246 304 246 270V236','#C8506E',4,stroke_dasharray='.1 10')
+ +''.join(c_(x,y,9,c)+c_(x,y,4,'#fff') for x,y,c in[(232,352,'#9C3F57'),(270,320,'#9C3F57'),(174,298,'#B98A95'),(302,282,'#B98A95')])
+ +l_('M246 232V168','#7A5A48',6)+an('a-lat',.5,P('M249 168H298L286 184L298 200H249Z','#F08A4B')+P('M249 184H292L298 200H249Z','#D9713A'))
+ +P('M60 384Q160 366 256 376T470 368V460H60Z','#B5607A')+P('M50 410Q180 392 300 406T480 400V460H50Z','#964860')
+ +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(100,396,'#3F8571'),(114,402,'#4F9C86'),(392,390,'#4F9C86'),(408,396,'#3F8571')]))
 # posiciones: x, y, ancho del planeta; x, y del nombre (en 390 de ancho)
-LUG=[(66,4,278,205,176),(-16,262,244,106,450),(150,404,252,276,600),(-20,560,244,102,750),(152,690,244,274,880)]
+LUG=[(66,4,278,205,176),(-16,262,244,106,450),(150,404,252,276,600),(-20,560,244,102,750),(152,724,244,274,914)]
 LUG2=[(66,4,290,211,176),(4,300,290,149,430)]   # con dos mundos caben más grandes
 GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2','#CDE6DA','#E3DCF5'],es='#D8B46A',mundos=[
  dict(i=15,n='Bases de datos',c='#5F7A1F',r='SQL',t='Diseña dónde y cómo se guardan los datos para que no fallen.',id='bases',pre='bd',nom=['Bases básicas','Bases intermedias','Bases avanzadas'],pide='sql-basico',tema=['talavera','panal','hacienda'],
@@ -53,7 +75,11 @@ GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2
  dict(i=16,n='NoSQL',c='#A2491B',r='Bases de datos',t='Documentos, claves, grafos y otras formas de guardar datos.',id='nosql',pre='nos',nom=['NoSQL básico','NoSQL intermedio','NoSQL avanzado'],pide='bases-basico',tema=['bazar','trajinera','archipielago'],
   svg=planeta('nos',['#FFF9F0','#FBDDC2'],['#E3A574','#B4602C'],['#FBE3CD','#5BA7C4'],nosql)),
  dict(i=17,n='Tableros',c='#4650A0',r='Visualización',t='Convierte datos en una pantalla que ayuda a decidir.',id='tableros',pre='tab',nom=['Tableros básicos','Tableros intermedios','Tableros avanzados'],pide='sql-basico',tema=['reloj','invernadero','planetario'],
-  svg=planeta('tab',['#F8F9FF','#DDE3FA'],['#97A4E0','#4F5CB0'],['#DCE2FA','#F08A4B'],tableros))])]
+  svg=planeta('tab',['#F8F9FF','#DDE3FA'],['#97A4E0','#4F5CB0'],['#DCE2FA','#F08A4B'],tableros)),
+ dict(i=18,n='Conseguir datos',c='#0F7466',r='Python',t='Encuentra, pide y junta los datos que nadie te ha dado.',id='conseguir',pre='con',nom=['Conseguir datos básico','Conseguir datos intermedio','Conseguir datos avanzado'],pide='python-basico',tema=['muelle','correo','mina'],
+  svg=planeta('con',['#F6FFFC','#CFEEE6'],['#6FC2AF','#1E8272'],['#D3F1EA','#F2B64C'],conseguir)),
+ dict(i=19,n='Algoritmos',c='#9C3F57',r='Python',t='Resuelve problemas paso a paso y prepárate para entrevistas.',id='algoritmos',pre='alg',nom=['Algoritmos básicos','Algoritmos intermedios','Algoritmos avanzados'],pide='python-basico',tema=['laberinto','ajedrez','telar'],
+  svg=planeta('alg',['#FFFAFB','#F9DCE3'],['#DE93A6','#A84A64'],['#FBE1E7','#5DA9A0'],algoritmos))])]
 st=lambda x,y,s,c: P(f'M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}Z',c)
 def main():
   h=open(R+'index.html').read();a=open(R+'app/app.js').read();I=json.load(open(R+'contenido/indice.json'));cu=[]

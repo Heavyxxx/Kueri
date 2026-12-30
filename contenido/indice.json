@@ -52,5 +52,11 @@
  {"id": "nosql-avanzado", "pre": "nos-a-", "mundo": 16, "nivel": 2, "nombre": "NoSQL avanzado", "tema": "archipielago", "archivo": "nosql-avanzado.json", "pide": "nosql-intermedio"},
  {"id": "tableros-basico", "pre": "tab-b-", "mundo": 17, "nivel": 0, "nombre": "Tableros básicos", "tema": "reloj", "archivo": "tableros-basico.json", "pide": "sql-basico"},
  {"id": "tableros-intermedio", "pre": "tab-i-", "mundo": 17, "nivel": 1, "nombre": "Tableros intermedios", "tema": "invernadero", "archivo": "tableros-intermedio.json", "pide": "tableros-basico"},
- {"id": "tableros-avanzado", "pre": "tab-a-", "mundo": 17, "nivel": 2, "nombre": "Tableros avanzados", "tema": "planetario", "archivo": "tableros-avanzado.json", "pide": "tableros-intermedio"}
+ {"id": "tableros-avanzado", "pre": "tab-a-", "mundo": 17, "nivel": 2, "nombre": "Tableros avanzados", "tema": "planetario", "archivo": "tableros-avanzado.json", "pide": "tableros-intermedio"},
+ {"id": "conseguir-basico", "pre": "con-b-", "mundo": 18, "nivel": 0, "nombre": "Conseguir datos básico", "tema": "muelle", "archivo": "conseguir-basico.json", "pide": "python-basico"},
+ {"id": "conseguir-intermedio", "pre": "con-i-", "mundo": 18, "nivel": 1, "nombre": "Conseguir datos intermedio", "tema": "correo", "archivo": "conseguir-intermedio.json", "pide": "conseguir-basico"},
+ {"id": "conseguir-avanzado", "pre": "con-a-", "mundo": 18, "nivel": 2, "nombre": "Conseguir datos avanzado", "tema": "mina", "archivo": "conseguir-avanzado.json", "pide": "conseguir-intermedio"},
+ {"id": "algoritmos-basico", "pre": "alg-b-", "mundo": 19, "nivel": 0, "nombre": "Algoritmos básicos", "tema": "laberinto", "archivo": "algoritmos-basico.json", "pide": "python-basico"},
+ {"id": "algoritmos-intermedio", "pre": "alg-i-", "mundo": 19, "nivel": 1, "nombre": "Algoritmos intermedios", "tema": "ajedrez", "archivo": "algoritmos-intermedio.json", "pide": "algoritmos-basico"},
+ {"id": "algoritmos-avanzado", "pre": "alg-a-", "mundo": 19, "nivel": 2, "nombre": "Algoritmos avanzados", "tema": "telar", "archivo": "algoritmos-avanzado.json", "pide": "algoritmos-intermedio"}
 ]}

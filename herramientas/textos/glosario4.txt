@@ -42,3 +42,26 @@ Pareto|regla 80/20|Idea de que pocos elementos explican la mayor parte del resul
 Seguridad por fila|RLS, row level security|Permiso que muestra a cada persona solo sus renglones.|La gerente de Norte ve Norte.
 Streamlit||Biblioteca que convierte un programa de Python en una página interactiva.|`st.metric("Venta", 100)`
 YTD|acumulado del año|Suma desde el 1 de enero hasta la fecha.|En DAX, `TOTALYTD`.
+# 18
+Factor de expansión|expansion factor|A cuántas personas representa cada fila de una encuesta.|Un hogar encuestado representa a 500.
+Kappa de Cohen|Cohen's kappa|Acuerdo entre dos personas quitando el que saldría por suerte.|0 es casualidad y 1 es perfecto.
+Límite de peticiones|rate limit|Cuántas veces puedes pedir algo en cierto tiempo.|60 por minuto.
+OCR|reconocimiento de texto|Convierte una imagen de letras en texto.|Leer recibos escaneados.
+Paginación|pagination|Recibir los resultados por partes, una página a la vez.|100 registros por petición.
+Resolución de entidades|entity resolution|Decidir si dos registros son la misma persona o cosa.|“Café La Rosa” y “Cafetería La Rosa SA”.
+robots.txt||Archivo donde un sitio dice qué no deben visitar los programas.|`Disallow: /cuenta`
+Watermark|punto de control|Marca de hasta dónde se cargaron los datos.|El último id fue 104.
+Webhook||Aviso que un sistema manda a otro cuando pasa algo.|“Se hizo un pago”.
+# 19
+Búsqueda binaria|binary search|Buscar en una lista ordenada partiéndola a la mitad en cada paso.|20 pasos para un millón.
+Caso base|base case|Situación en la que una función recursiva se detiene.|`if n == 0: return 1`
+Dijkstra||Algoritmo que encuentra la ruta más corta en una red con distancias.|Lo que hay dentro de un GPS.
+Filtro de Bloom|Bloom filter|Contesta “seguro que no” o “quizá sí” usando muy poca memoria.|Revisar páginas peligrosas.
+Heap|montículo|Estructura que siempre tiene a la mano el menor elemento.|Para los 10 mejores de un millón.
+Memoización|memoization|Guardar resultados ya calculados para no repetirlos.|`@lru_cache(None)`
+Montecarlo|Monte Carlo|Calcular algo simulándolo muchas veces al azar.|Tirar dos dados diez mil veces.
+Notación O|Big O|Forma de decir cómo crece el trabajo cuando crecen los datos.|O(n²): el doble de datos, cuatro veces más trabajo.
+Pila|stack|El último en entrar es el primero en salir.|El botón de regresar.
+Programación dinámica|dynamic programming|Resolver un problema grande guardando las respuestas de los chicos.|El mínimo de monedas.
+Recursión|recursion|Cuando una función se llama a sí misma con un problema más chico.|Contar archivos en carpetas.
+Voraz|greedy|Algoritmo que toma lo mejor de cada momento sin arrepentirse.|Dar cambio con la moneda más grande.
