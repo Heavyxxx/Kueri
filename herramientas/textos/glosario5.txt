@@ -32,3 +32,42 @@ Ruido blanco|white noise|Lo que ya no tiene ningún patrón que aprender.|Así d
 Serie estacionaria|stationary series|La que no cambia de nivel ni de tamaño con el tiempo.|Los cambios diarios, en vez del precio.
 Suavizado exponencial|exponential smoothing|Promedio donde lo reciente pesa más y lo viejo se olvida poco a poco.|0.3 × hoy + 0.7 × nivel de ayer.
 Tendencia|trend|Hacia dónde va una serie, sin la temporada ni el ruido.|La tienda crece 2 % al mes.
+# 22
+Asignación|assignment problem|Repartir tareas entre personas para que el total sea el mejor posible.|`linear_sum_assignment(horas)`
+Cuello de botella|bottleneck|El recurso que se acaba primero y frena todo lo demás.|El horno, no la harina.
+EOQ|lote económico|Cuánto pedir cada vez para gastar menos entre pedir y guardar.|Raíz de 2 × demanda × pedir / guardar.
+Factible|feasible|Solución que cumple todos los límites, aunque no sea la mejor.|Un turno que respeta los descansos.
+Frontera de Pareto|Pareto front|Opciones donde para mejorar en una cosa hay que ceder en otra.|Envío barato y lento, o caro y rápido.
+Función objetivo|objective function|Lo que quieres hacer lo más grande o lo más chico posible.|2 × bolillos + 5 × conchas.
+Ley de Little|Little's law|Gente en el lugar = gente que llega por hora × horas que se queda.|12 personas, 24 por hora: media hora cada una.
+Óptimo local|local optimum|El mejor de su alrededor, aunque haya algo mejor más lejos.|Una loma que parece montaña.
+Precio sombra|shadow price, dual|Cuánto ganarías con una unidad más de un recurso.|Una hora más de horno vale 40 pesos.
+Programación entera|integer programming|Optimizar cuando algunas decisiones deben ser números enteros o de sí y no.|2 camiones, no 2.6.
+Programación lineal|linear programming|Encontrar la mejor decisión cuando todo se escribe como sumas.|`linprog(c, A_ub=A, b_ub=b)`
+Recocido simulado|simulated annealing|Buscar moviéndose de a poco y aceptando a veces algo peor para no atorarse.|Acomodar horarios difíciles.
+# 23
+Canario|canary release|Lanzar algo nuevo a muy poca gente para ver si falla.|5 % de las visitas.
+Cuantizar|quantization|Guardar los números de un modelo con menos detalle para que pese menos y corra más rápido.|De 32 bits a 8.
+Despliegue en sombra|shadow deployment|El modelo nuevo contesta en secreto y nadie actúa con sus respuestas.|Comparar antes de lanzar.
+Destilar|distillation|Entrenar un modelo chico para que imite a uno grande.|Casi la misma calidad, mucho más barato.
+Hoja del modelo|model card|Una página que dice para qué sirve un modelo, para qué no y con quién se probó.|La etiqueta de un medicamento.
+Percentil 95|p95|El valor que 95 de cada 100 casos no pasan.|“95 de cada 100 esperan menos de esto”.
+Postmortem|reporte sin culpas|Escrito que explica qué falló, por qué y qué se va a cambiar.|Tres tareas con dueño y fecha.
+PSI|population stability index|Número que dice cuánto cambió el reparto de una columna.|Más de 0.25: cambió mucho.
+Registro de modelos|model registry|Lugar donde viven las versiones de un modelo y se sabe cuál está atendiendo.|campeón, retador, retirado.
+Tienda de variables|feature store|Un solo lugar donde se definen y guardan las columnas que usan los modelos.|“Compras de 30 días”, igual para todos.
+# 24
+Área de influencia|buffer|Todo lo que queda a cierta distancia de algo.|500 metros de una estación.
+Coropleta|choropleth|Mapa donde cada zona se pinta según su valor.|Tasa de robos por municipio.
+Falacia ecológica|ecological fallacy|Creer que lo que pasa entre zonas también pasa entre personas.|“Las colonias ricas votan más” no dice quién vota.
+Geocerca|geofence|Zona invisible que avisa cuando alguien entra o sale.|El camión llegó al almacén.
+Geocodificar|geocoding|Convertir una dirección en latitud y longitud.|Av. Juárez 15, Puebla.
+GeoJSON||Archivo de texto que guarda puntos, líneas y zonas con sus datos.|`"coordinates": [-99.13, 19.43]`
+Haversine||Fórmula para medir distancias sobre una esfera.|CDMX a Monterrey: unos 700 km.
+Índice de Moran|Moran's I|Dice si los vecinos se parecen más de lo que tocaría por suerte.|Cerca de 1: altos junto a altos.
+Isócrona|isochrone|Todo lo que alcanzas en cierto tiempo.|A 15 minutos en bici.
+Latitud y longitud|coordenadas|Dos números que ubican cualquier punto de la Tierra.|19.43, −99.13
+NDVI|índice de vegetación|Mide qué tan verde y sana está la vegetación desde un satélite.|(infrarrojo − rojo) / (infrarrojo + rojo)
+PostGIS||Extensión que le enseña mapas a PostgreSQL.|`ST_DWithin(a, b, 3000)`
+Proyección|map projection|Forma de aplanar la Tierra en un mapa.|Mercator agranda lo que está cerca de los polos.
+Unión espacial|spatial join|Juntar tablas según dónde está cada cosa.|Pedidos dentro de cada colonia.

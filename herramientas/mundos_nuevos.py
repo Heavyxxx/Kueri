@@ -83,6 +83,35 @@ series=(an('a-des',1,nube(170,146,.55))+an('a-des',3,nube(364,214,.45,.85))+an('
  +an('a-lat',1,f'<g transform="translate(196 214)">'+c_(0,0,40,'#1F5F88')+c_(0,0,33,'#FFFFFF')+''.join(c_(round(26*math.cos(k*math.pi/2),1),round(26*math.sin(k*math.pi/2),1),2.8,'#8DBCD8') for k in range(4))+l_('M0 0V-19M0 0L13 8','#1F5F88',5)+c_(0,0,4.5,'#E8743B')+'</g>')
  +P('M60 378Q160 360 256 370T470 362V460H60Z','#5FA0C6')+P('M50 406Q180 388 300 402T480 396V460H50Z','#33789F')
  +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(96,392,'#4F9C86'),(110,398,'#3F8571'),(396,388,'#4F9C86'),(412,394,'#3F8571')]))
+# Optimización: tres cerros y una bandera en el más alto, con un camino que sube
+optimo=(an('a-des',0,nube(160,160,.55))+an('a-des',2,nube(372,240,.45,.85))+c_(352,146,20,'#FFCF6B')
+ +P('M30 380L128 268L214 380Z','#E3C48E')+P('M128 268L160 310L132 304L112 316L100 300Z','#FFF8EC')+P('M296 380L392 256L486 380Z','#D9B474')+P('M392 256L424 298L396 292L374 304L362 294Z','#FFF8EC')
+ +P('M128 384L256 160L384 384Z','#C98F3E')+P('M256 160L384 384H256Z','#B57A2A')+P('M256 160L292 223L268 214L254 228L238 214L220 223Z','#FFF8EC')
+ +l_('M196 380Q262 352 214 330T268 296T236 262T262 214','#FFF3D6',8,stroke_dasharray='.1 14')+''.join(c_(x,y,8.5,'#fff')+c_(x,y,5,c) for x,y,c in[(197,378,'#3F8571'),(266,297,'#E8743B'),(238,263,'#3F8571')])
+ +l_('M256 162V112','#6B4A2C',6)+an('a-lat',.4,P('M259 112H308L296 127L308 142H259Z','#E8743B')+P('M259 127H303L308 142H259Z','#CF5E28'))
+ +P('M60 382Q160 364 256 374T470 366V460H60Z','#8FB06A')+P('M50 408Q180 390 300 404T480 398V460H50Z','#6C914B')
+ +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(94,396,'#4F7F3F'),(108,402,'#3F6B32'),(398,390,'#4F7F3F'),(414,396,'#3F6B32')]))
+# Modelos en producción: una pequeña planta con banda, foco verde y engrane
+fabri=(an('a-des',0,nube(150,168,.5))+an('a-des',1.4,nube(330,128,.55))+an('a-des',2.6,nube(378,190,.42,.85))+c_(176,136,17,'#FFCF6B')
+ +P('M40 374C116 374 118 294 184 294S250 374 318 374Z','#BFDEC8')+P('M220 374C296 374 302 280 374 280S448 374 512 374Z','#A6CFB2')
+ +r_(296,196,22,80,'#E9DDC6',3)+r_(296,206,22,9,'#E8743B')+r_(330,212,20,64,'#E9DDC6',3)+r_(330,222,20,8,'#E8743B')
+ +P('M150 268L190 240V268L230 240V268L270 240V268H366V346H150Z','#FBF4E6')+P('M286 268H366V346H286Z','#E9DDC6')+P('M146 262L190 230V268H146ZM190 262L230 230V268H190ZM230 262L270 230V268H230Z','#3F7F58')
+ +''.join(r_(x,284,24,22,'#A9D8E8',4) for x in(166,204,242))+r_(300,290,46,56,'#3F7F58',5)+r_(306,297,34,20,'#BFE6EE',3)
+ +an('a-lat',.3,eng(222,196,24,'#F2B64C','#FFE3A6',9))
+ +r_(112,350,288,16,'#4B5A56',8)+''.join(c_(x,358,5,'#A9B8B2') for x in range(126,396,24))+''.join(an('a-lat',i*.5,r_(x,326,26,24,c,5)+l_(f'M{x+7} 338l5 5l8 -9','#fff',3.5)) for i,(x,c) in enumerate([(124,'#E8743B'),(168,'#5B8FD0'),(352,'#3FA36B')]))
+ +c_(386,322,0,'#fff')+P('M60 384Q160 368 256 378T470 370V460H60Z','#5F9F74')+P('M50 410Q180 394 300 406T480 400V460H50Z','#3F7F58')
+ +''.join(P(f'M{x} {y}q-9 -16 0 -26q9 10 0 26Z','#2C6343') for x,y in[(96,400),(110,406),(404,396),(418,402)]))
+# Mapas: un plano doblado sobre la loma con su marca y una brújula
+marca=lambda x,y,s,c,c2:f'<g transform="translate({x} {y}) scale({s})">'+P('M0 0C-26 -32 -25 -62 0 -62S26 -32 0 0Z',c)+P('M0 0C26 -32 25 -62 0 -62Z',c2)+c_(0,-39,10,'#fff')+'</g>'
+mapas=(an('a-des',0,nube(158,152,.55))+an('a-des',2,nube(366,170,.45,.85))+c_(340,130,16,'#FFCF6B')
+ +P('M40 374C116 374 118 288 184 288S250 374 318 374Z','#EFC6C6')+P('M220 374C296 374 302 276 374 276S448 374 512 374Z','#E3AFB2')
+ +P('M124 238L196 214V346L124 368Z','#FBF4E2')+P('M196 214L268 238V368L196 346Z','#EFE4CB')+P('M268 238L340 214V346L268 368Z','#FBF4E2')+P('M340 214L402 234V362L340 346Z','#EFE4CB')
+ +P('M124 300Q160 276 196 288V346L124 368Z','#BFDDA8')+P('M196 288Q236 300 268 280V368L196 346Z','#A9CC92')+P('M268 280Q306 256 340 262V346L268 368Z','#BFDDA8')+P('M340 262Q376 268 402 254V362L340 346Z','#A9CC92')
+ +l_('M150 226Q170 262 196 254T268 262T340 238T400 250','#8CC7DC',9)+l_('M140 344Q190 304 226 322T300 306T372 276','#D9694A',5,stroke_dasharray='.1 11')
+ +an('a-lat',.2,marca(300,312,1.25,'#C23B4E','#A02C3E'))+an('a-lat',.9,marca(160,330,.7,'#E8A23B','#CF8622'))+an('a-lat',1.6,marca(374,278,.62,'#5B6CC4','#4655A8'))
+ +an('a-lat',1.2,f'<g transform="translate(214 176)">'+c_(0,0,34,'#8A4A56')+c_(0,0,27,'#FFFFFF')+P('M-6 0L0 -21L6 0Z','#C23B4E')+P('M-6 0L0 21L6 0Z','#C9D0DE')+c_(0,0,4,'#8A4A56')+'</g>')
+ +P('M60 384Q160 366 256 376T470 368V460H60Z','#C0707C')+P('M50 410Q180 392 300 406T480 400V460H50Z','#9C4A59')
+ +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(94,396,'#4F9C86'),(108,402,'#3F8571'),(400,392,'#4F9C86'),(416,398,'#3F8571')]))
 # posiciones: x, y, ancho del planeta; x, y del nombre (en 390 de ancho)
 LUG=[(66,4,278,205,176),(-16,262,244,106,450),(150,404,252,276,600),(-20,560,244,102,750),(152,724,244,274,914)]
 LUG2=[(66,4,290,140,176),(4,300,290,149,430)]   # con dos mundos caben más grandes
@@ -100,8 +129,14 @@ GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2
  dict(n='Especialidades',g=7,cielo='#FDF4EE',au=['#E2D3F2','#C9E2F2','#FBE0B4','#CFE8D3','#F8D3D3'],es='#D9A07A',mundos=[
  dict(i=20,n='Experimentos',c='#73439A',r='Estadística',t='Descubre qué causa qué, con pruebas y sin engañarte.',id='causas',pre='cau',nom=['Experimentos básico','Experimentos intermedio','Experimentos avanzado'],pide='estadistica-basico',tema=['balanza','gemelos','cauces'],
   svg=planeta('cau',['#FDFAFF','#E7DBF3'],['#B797D6','#7A4FA2'],['#E8DCF4','#F2B64C'],causas)),
- dict(i=21,n='Series de tiempo',c='#1D6590',r='Python',t='Entiende lo que pasó día a día y pronostica lo que sigue.',id='series',pre='ser',nom=['Series de tiempo básico','Series de tiempo intermedio','Series de tiempo avanzado'],pide='python-basico',tema=['carrusel','estaciones','mareas'],
-  svg=planeta('ser',['#F7FCFF','#D3E8F5'],['#7FB5D6','#2A78A8'],['#D6EAF6','#F08A4B'],series))])]
+ dict(i=21,n='Series de tiempo',dx=-15,c='#1D6590',r='Python',t='Entiende lo que pasó día a día y pronostica lo que sigue.',id='series',pre='ser',nom=['Series de tiempo básico','Series de tiempo intermedio','Series de tiempo avanzado'],pide='python-basico',tema=['carrusel','estaciones','mareas'],
+  svg=planeta('ser',['#F7FCFF','#D3E8F5'],['#7FB5D6','#2A78A8'],['#D6EAF6','#F08A4B'],series)),
+ dict(i=22,n='Optimización',c='#8A5A12',r='Python',t='Encuentra la mejor decisión con lo que tienes.',id='optimizacion',pre='opt',nom=['Optimización básica','Optimización intermedia','Optimización avanzada'],pide='python-basico',tema=['molino','tianguis','patio'],
+  svg=planeta('opt',['#FFFDF6','#F8E7C4'],['#DDB368','#A06A1C'],['#FAEBCB','#46A38F'],optimo)),
+ dict(i=23,n='MLOps',c='#2F6B49',r='Machine learning',t='Pon modelos a trabajar de verdad y cuídalos para que no fallen.',id='produccion',pre='pro',nom=['MLOps básico','MLOps intermedio','MLOps avanzado'],pide='ml-basico',tema=['torre','lanzadera','astillero'],
+  svg=planeta('pro',['#F8FFFA','#D5EFDD'],['#84C09A','#38764F'],['#D8F0E0','#F2A24C'],fabri)),
+ dict(i=24,n='Mapas',c='#96354A',r='Python',t='Responde preguntas donde el lugar lo cambia todo.',id='mapas',pre='map',nom=['Mapas básico','Mapas intermedio','Mapas avanzado'],pide='python-basico',tema=['brujula','mirador','caminos'],
+  svg=planeta('map',['#FFFBFB','#F8DEE0'],['#DB98A2','#A04257'],['#FAE2E4','#5B9FC8'],mapas))])]
 st=lambda x,y,s,c: P(f'M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}Z',c)
 def main():
   h=open(R+'index.html').read();a=open(R+'app/app.js').read();I=json.load(open(R+'contenido/indice.json'));cu=[]
@@ -117,7 +152,7 @@ def main():
     sec+=f'<section class="gal" aria-label="Galaxia {G["n"]}"><div class="mapa" style="aspect-ratio:390/{alto}"><svg class="fondo" aria-hidden="true" viewBox="0 0 390 {alto}"><defs>{f}</defs>{ci}'+(f'<path d="{ca}" fill="none" stroke="#7F78BE" stroke-width="3.50" stroke-linecap="round" stroke-dasharray=".1 11"/>' if len(m)>1 else '')+es+'</svg>'
     for j,(w,(x,y,an_,tx,ty)) in enumerate(zip(m,L)):
       q=lambda v:f'{v/3.9:.2f}cqw'
-      sec+=f'''<button class="mundo" data-i="{w['i']}" aria-label="{w['n']}" style="--c:{w['c']};--n:{j}"><span class="pl" style="left:{q(x)};top:{q(y)};width:{q(an_)}">{w['svg']}</span><span class="tx" style="left:{q(tx)};top:{q(y+an_*.767)}"><b>{w['n']}</b></span></button>\n'''
+      sec+=f'''<button class="mundo" data-i="{w['i']}" aria-label="{w['n']}" style="--c:{w['c']};--n:{j}"><span class="pl" style="left:{q(x)};top:{q(y)};width:{q(an_)}">{w['svg']}</span><span class="tx" style="left:{q(tx+(w.get('dx',0) if len(m)>2 else 0))};top:{q(y+an_*.767)}"><b>{w['n']}</b></span></button>\n'''
       l=[len(json.load(open(R+f"contenido/{w['id']}-{v}.json"))['lecciones'])-1 for v in('basico','intermedio','avanzado')]
       M.append(dict(n=w['n'],c=w['c'],r=w['r'],l=l,t=w['t']));assert len(M)-1==w['i']
       for v,niv in enumerate(('basico','intermedio','avanzado')): nuevo.append(dict(id=f"{w['id']}-{niv}",pre=f"{w['pre']}-{'bia'[v]}-",mundo=w['i'],nivel=v,nombre=w['nom'][v],tema=w['tema'][v],archivo=f"{w['id']}-{niv}.json",pide=w['pide'] if v==0 else f"{w['id']}-{('basico','intermedio')[v-1]}"))

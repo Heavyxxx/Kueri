@@ -64,5 +64,14 @@
  {"id": "causas-avanzado", "pre": "cau-a-", "mundo": 20, "nivel": 2, "nombre": "Experimentos avanzado", "tema": "cauces", "archivo": "causas-avanzado.json", "pide": "causas-intermedio"},
  {"id": "series-basico", "pre": "ser-b-", "mundo": 21, "nivel": 0, "nombre": "Series de tiempo básico", "tema": "carrusel", "archivo": "series-basico.json", "pide": "python-basico"},
  {"id": "series-intermedio", "pre": "ser-i-", "mundo": 21, "nivel": 1, "nombre": "Series de tiempo intermedio", "tema": "estaciones", "archivo": "series-intermedio.json", "pide": "series-basico"},
- {"id": "series-avanzado", "pre": "ser-a-", "mundo": 21, "nivel": 2, "nombre": "Series de tiempo avanzado", "tema": "mareas", "archivo": "series-avanzado.json", "pide": "series-intermedio"}
+ {"id": "series-avanzado", "pre": "ser-a-", "mundo": 21, "nivel": 2, "nombre": "Series de tiempo avanzado", "tema": "mareas", "archivo": "series-avanzado.json", "pide": "series-intermedio"},
+ {"id": "optimizacion-basico", "pre": "opt-b-", "mundo": 22, "nivel": 0, "nombre": "Optimización básica", "tema": "molino", "archivo": "optimizacion-basico.json", "pide": "python-basico"},
+ {"id": "optimizacion-intermedio", "pre": "opt-i-", "mundo": 22, "nivel": 1, "nombre": "Optimización intermedia", "tema": "tianguis", "archivo": "optimizacion-intermedio.json", "pide": "optimizacion-basico"},
+ {"id": "optimizacion-avanzado", "pre": "opt-a-", "mundo": 22, "nivel": 2, "nombre": "Optimización avanzada", "tema": "patio", "archivo": "optimizacion-avanzado.json", "pide": "optimizacion-intermedio"},
+ {"id": "produccion-basico", "pre": "pro-b-", "mundo": 23, "nivel": 0, "nombre": "MLOps básico", "tema": "torre", "archivo": "produccion-basico.json", "pide": "ml-basico"},
+ {"id": "produccion-intermedio", "pre": "pro-i-", "mundo": 23, "nivel": 1, "nombre": "MLOps intermedio", "tema": "lanzadera", "archivo": "produccion-intermedio.json", "pide": "produccion-basico"},
+ {"id": "produccion-avanzado", "pre": "pro-a-", "mundo": 23, "nivel": 2, "nombre": "MLOps avanzado", "tema": "astillero", "archivo": "produccion-avanzado.json", "pide": "produccion-intermedio"},
+ {"id": "mapas-basico", "pre": "map-b-", "mundo": 24, "nivel": 0, "nombre": "Mapas básico", "tema": "brujula", "archivo": "mapas-basico.json", "pide": "python-basico"},
+ {"id": "mapas-intermedio", "pre": "map-i-", "mundo": 24, "nivel": 1, "nombre": "Mapas intermedio", "tema": "mirador", "archivo": "mapas-intermedio.json", "pide": "mapas-basico"},
+ {"id": "mapas-avanzado", "pre": "map-a-", "mundo": 24, "nivel": 2, "nombre": "Mapas avanzado", "tema": "caminos", "archivo": "mapas-avanzado.json", "pide": "mapas-intermedio"}
 ]}
