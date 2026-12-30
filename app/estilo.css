@@ -530,3 +530,22 @@ nav{grid-template-columns:repeat(5,1fr)}#bc[hidden]{display:none}
 .p3.late::after{animation:late3 1s ease-out}@keyframes late3{from{opacity:.95;transform:scale(.9);box-shadow:0 0 0 7px #FFC94D}to{opacity:0;transform:scale(1.75);box-shadow:0 0 0 1px #FFC94D}}
 .est3{position:absolute;left:-20px;top:-20px;width:40px;height:40px;z-index:1200;pointer-events:none}.est3 svg{width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(190,120,10,.35))}
 .cielo3{display:block;width:min(100%,46dvh);margin:0 auto;aspect-ratio:1;touch-action:pan-y;cursor:grab}.nom3{text-align:center;min-height:2.9em;font-size:16px;line-height:1.4;color:var(--gris);margin:-6px 0 14px}.nom3 b{display:block;font:600 19px/1.25 var(--tit);color:var(--tinta)}
+
+/* ===== camino y práctica en 3D ===== */
+#cam3{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}#cam3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline-offset:-4px}
+#camino.en3 .rio{visibility:hidden}#camino.en3>#cam3{z-index:0}#camino.en3 .cab{background:none;pointer-events:none}#camino.en3 .cab button{pointer-events:auto}
+#et4{position:absolute;inset:0;pointer-events:none;overflow:hidden}#et4 button{position:absolute;left:0;top:0;max-width:225px;padding:6px 11px;border-radius:15px;background:rgba(255,255,255,.88);font:600 14px/1.2 var(--tit);color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;touch-action:none}
+#bo4{position:absolute;left:14px;right:14px;display:flex;flex-direction:row-reverse;justify-content:space-between;pointer-events:none}#bo4 button{pointer-events:auto;height:44px;padding:0 15px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(23,32,77,.05),0 8px 18px -8px rgba(23,32,77,.3);display:flex;align-items:center;gap:7px;font:600 15px/1 var(--tit);color:var(--tinta)}#bo4 button[hidden]{display:none}#bo4 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#to4{position:absolute;left:14px;height:44px;display:flex;align-items:center;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.88);font-size:15px;font-weight:500;color:var(--tinta);transition:opacity .5s;pointer-events:none;white-space:nowrap}#to4.no,#cam3[data-m=p]>:is(#to4,#bo4,#et4){opacity:0;visibility:hidden}
+.con3p .luna{display:none}#cam3[data-m=c] .pt{display:none}#cam3 .pt{touch-action:none}#cam3 .pt b{translate:-50% 0;text-align:center}
+#camino.en3 .cab h2{justify-self:center;width:auto;max-width:100%;font-size:clamp(16px,4.7vw,19px)!important;line-height:1.12!important;white-space:normal;text-wrap:balance;padding:8px 13px;border-radius:22px;background:rgba(255,255,255,.72)}
+#cam3 .pt b{text-shadow:0 0 4px #F3EEFF,0 0 9px #F3EEFF,0 0 14px #F3EEFF}#cam3 .pt b i{text-shadow:none}
+#cam3 .pt.lej b i:not(.viva){display:none}
+/* ===== ruta con río de estrellas y buscador con esfera ===== */
+.rio3{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.conrio{background:linear-gradient(#E9EEFF,#F3EEFC 55%,#FBF0EC)}.conrio .hoja{position:relative;z-index:1}.conrio #carr>.segs{background:rgba(255,255,255,.55)}
+.sendero .pl3{flex:none;width:calc(var(--z)*1.02);aspect-ratio:1;object-fit:contain;margin:0 -3%;will-change:transform;filter:drop-shadow(0 14px 14px color-mix(in srgb,var(--c) 26%,transparent))}.conrio .sendero button>span{will-change:transform}.conrio .sendero b{text-shadow:0 0 10px #F1EFFE,0 0 5px #F1EFFE}.conrio .sendero small{text-shadow:0 0 8px #F1EFFE,0 0 4px #F1EFFE;color:#47517B}
+.nv3{position:absolute;left:0;top:0;z-index:2;width:34px;height:52px;pointer-events:none;opacity:0;filter:drop-shadow(0 6px 7px rgba(60,50,130,.3))}.nv3 svg{display:block;width:100%;height:100%;overflow:visible}
+.halla .esf3{position:relative;height:min(108vw,470px,58dvh);margin:0 -18px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.te3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.esf3 button{position:absolute;left:0;top:0;height:40px;padding:0 15px;border-radius:20px;background:#fff;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 30%,#fff),0 8px 16px -8px color-mix(in srgb,var(--c) 60%,transparent);font:600 16px/1 var(--tit);color:color-mix(in srgb,var(--c) 82%,#000);white-space:nowrap;touch-action:none}
+.hl .mi3{width:52px;height:46px;object-fit:contain}
+.hl .mi3{width:50px;height:50px;object-fit:contain;scale:1.22}
+#bo4{flex-direction:row}#ver4{margin-left:auto}
