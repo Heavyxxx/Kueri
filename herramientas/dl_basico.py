@@ -18,7 +18,7 @@ lec('Una neurona',[
 T('Una neurona multiplica cada dato por un peso y suma todo. El peso dice cuánto importa ese dato. Peso negativo: le resta.',graf=rd([2,1],'3 × 0.8 + 2 × −0.5 = 1.4',n=[['horas','fiestas'],['puntos']],w=[[[.8,-.5]]],nw=1,v=[[3,2],[1.4]])),
 Y('Es el producto punto que viste en Matemáticas.','import numpy as np\nx = np.array([3, 2])\nw = np.array([0.8, -0.5])\nprint((x * w).sum())\nprint(x @ w)')],[
 nu('Datos 4 y 1, pesos 0.5 y 2. ¿Qué suma la neurona?',4,'4*.5+1*2','2 más 2.','Multiplica en parejas y suma.'),
-py(w,'x y w ya existen. Muestra la suma pesada con @.','print(x @ w)','x arroba w.','Una neurona en 9 letras.',**A('x = np.array([4, 1])\nw = np.array([0.5, 2.0])','x = np.array([1, 0])\nw = np.array([3.0, 9.0])')),
+py(w,'x y w ya existen. Muestra la suma pesada con @.','print(x @ w)','x arroba w.','El corazón de una neurona, en una línea.',**A('x = np.array([4, 1])\nw = np.array([0.5, 2.0])','x = np.array([1, 0])\nw = np.array([3.0, 9.0])')),
 el('El peso de “fiestas” es −0.5. ¿Qué dice?','Más fiestas bajan los puntos',['Más fiestas bajan los puntos','No importan las fiestas','Más fiestas suben los puntos'],'Fíjate en el signo.','El signo dice hacia dónde y el tamaño cuánto.'),
 el('Un dato tiene peso 0. ¿Qué pasa si lo cambias?','Nada',['Nada','Cambia mucho'],'Cualquier cosa por cero...','La red aprende a ignorar lo que no sirve.'),
 py(p,'¿Qué muestra?','print(x * w)','Multiplica en parejas, todavía sin sumar.','Aún falta el .sum().',antes=NP+'x = np.array([2, 5])\nw = np.array([3, 1])',op=['[6 5]','11','[5 6]']),
@@ -39,7 +39,7 @@ T('Después de sumar, la neurona pasa por una activación. La más usada es ReLU
 T('La sigmoide aplasta cualquier número entre 0 y 1. Sirve para probabilidades.',graf=fu('1/(1+exp(-x))',[-6,6],[-.1,1.1],'Sigmoide'))],[
 nu('relu(−7) = ',0,'0','¿Es negativo?','Apagada.'),
 nu('relu(3.5) = ',3.5,'3.5','¿Es positivo?','Pasa tal cual.'),
-py(w,'Escribe relu(x) con np.maximum(0, x) y muestra relu(z).','def relu(x):\n    return np.maximum(0, x)\nprint(relu(z))','np.maximum(0, x)','La función que hizo posible el deep learning cabe en un renglón.',**A('z = np.array([-2.0, 0.5, 3.0])','z = np.array([-1.0, -9.0])')),
+py(w,'Escribe relu(x) con np.maximum(0, x) y muestra relu(z).','def relu(x):\n    return np.maximum(0, x)\nprint(relu(z))','np.maximum(0, x)','Una función clave para el deep learning, y cabe en un renglón.',**A('z = np.array([-2.0, 0.5, 3.0])','z = np.array([-1.0, -9.0])')),
 el('sigmoide(0) = ','0.5',['0.5','0','1'],'A la mitad de la curva.','Cero quiere decir “ni idea”.'),
 el('Sin activación, 50 capas juntas equivalen a...','Una sola capa',['Una sola capa','50 veces más poder'],'Una recta dentro de otra recta es...','Otra recta. La activación es lo que permite curvas.'),
 py(c,'¿Cuál deja el resultado entre 0 y 1?','def f(x):\n    return 1 / (1 + np.exp(-x))\nprint(f(z).round(2))','Es la fórmula de la sigmoide.','Con −4 casi 0 y con 4 casi 1.',q='def f(x):\n    return 1 / (1 + np.___(-x))\nprint(f(z).round(2))',op=['exp','abs','sum'],**A('z = np.array([-4.0, 0.0, 4.0])','z = np.array([1.0, 2.0])'))])

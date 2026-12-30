@@ -55,7 +55,7 @@ fx('Junta nombre y apellido con un espacio en medio.',NM,'C2','=A2&" "&B2','A2, 
 fx('Escribe primero el apellido, una coma y luego el nombre.',NM,'C2','=B2&", "&A2','B2&", "&A2','Como en las listas de la escuela.',copia='C2:C4',te=['", "']),
 fx('Arregla las ciudades: primera letra mayúscula y las demás minúsculas.',H([['ciudad','arreglada'],['pueBLA',N],['TOLUCA',N],['mérida',N]]),'B2','=NOMPROPIO(A2)','La función es NOMPROPIO.','Trescientas ciudades en un segundo.',copia='B2:B4'),
 fx('Crea la frase: Ana vendió 120. Usa el nombre y la venta.',H([['nombre','venta','frase'],['Ana',120,N],['Leo',95,N]]),'C2','=A2&" vendió "&B2','Pega A2, " vendió " y B2.','Un reporte que se escribe solo.',copia='C2:C3',te=['" vendió "']),
-fx('Revisa que cada código tenga 5 letras. Escribe bien o mal.',H([['código','estado'],['AB123',N],['AB12',N],['XY900',N]]),'B2','=SI(LARGO(A2)=5,"bien","mal")','LARGO(A2) comparado con 5.','Una revisión sencilla que evita muchos errores.',copia='B2:B4',te=['"bien"','"mal"'],otros={'A2':'A1','A3':'ZZ999'}),
+fx('Revisa que cada código tenga 5 caracteres. Escribe bien o mal.',H([['código','estado'],['AB123',N],['AB12',N],['XY900',N]]),'B2','=SI(LARGO(A2)=5,"bien","mal")','LARGO(A2) comparado con 5.','Una revisión sencilla que evita muchos errores.',copia='B2:B4',te=['"bien"','"mal"'],otros={'A2':'A1','A3':'ZZ999'}),
 el('¿Qué da ="5"&"3"?','53',['53','8','Un error'],'El & pega.','Para sumar se usa +. Para pegar, &.')],fn=['MAYUSC','MINUSC','NOMPROPIO','LARGO','SI'])
 lec('Fechas para empezar',[
 I('En Excel puedes restar fechas: el resultado son días. HOY() siempre da la fecha de hoy.',h=H([['pedido','entrega','días'],['2026-03-02','2026-03-09',N]]),en='C2',fx='=B2-A2')],[

@@ -30,7 +30,7 @@ Y('Con mucha gente el ruido casi no estorba.',NQ+'rng = np.random.default_rng(0)
 nu('Promedio de 9 personas: $10,000. Entra una y sube a $11,000. ¿Cuánto gana la nueva?',20000,'11000*10-10000*9','110,000 menos 90,000.','Dos promedios inocentes y ya sabes un sueldo.',u='$'),
 el('Epsilon chico quiere decir...','Más ruido y más privacidad',['Más ruido y más privacidad','Más exactitud'],'Es cuánto se puede filtrar.','Cerca de 1 se considera razonable; 10 es muy poco.'),
 el('Preguntas lo mismo 1,000 veces y promedias. ¿Se va el ruido?','Sí: por eso hay un presupuesto de preguntas',['Sí: por eso hay un presupuesto de preguntas','No'],'¿Qué hace un promedio?','Cada respuesta gasta privacidad.'),
-py(w,'Publica la cuenta con ruido: muestra round(real + ruido).','print(round(real + ruido))','Suma y redondea.','Así publica el censo de Estados Unidos.',**S('real, ruido = 120, -3.4','real, ruido = 50, 2.2')),
+py(w,'Publica la cuenta con ruido: muestra round(real + ruido).','print(round(real + ruido))','Suma y redondea.','Así protegió sus datos el censo de Estados Unidos en 2020.',**S('real, ruido = 120, -3.4','real, ruido = 50, 2.2')),
 el('¿Para cuál tabla estorba más el ruido?','Un pueblo de 40 personas',['Un pueblo de 40 personas','Todo el país'],'±5 en 40, ±5 en millones.','Los grupos chicos pierden exactitud: también es un tema de justicia.'),
 el('Volado antes de contestar: si cae sol, di la verdad; si no, di que sí. ¿Qué protege?','Nadie sabe si tu “sí” fue real',['Nadie sabe si tu “sí” fue real','Nada'],'¿Y el total?','El total se puede calcular: respuesta aleatorizada, de 1965.')])
 

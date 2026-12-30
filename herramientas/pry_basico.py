@@ -69,7 +69,7 @@ lec('Miércoles: el tamaño del problema',[
 Y('Ya limpio. Primero el número grande: ¿cuánto se tira?',LIM+'\nprint(int(df["sobra"].sum()), "panes")\nprint(round(df["sobra"].sum() / df["horneado"].sum() * 100, 1), "%")',archivos={'ventas.csv':V1}),
 T('Un número solo no dice si es mucho. Compáralo.',graf=ba(['esta panadería','lo que ella creía','una muy ordenada'],[15.9,8,5],'Pan que se tira (%, ejemplo)',res=0))],[
 py(w,'¿Qué porcentaje de lo horneado sobró? Con 1 decimal.','print(round(df["sobra"].sum() / df["horneado"].sum() * 100, 1))','sobra entre horneado','Suma arriba, suma abajo y divide al final.',**G()),
-py(w,'¿Cuántos pesos de venta se dejaron de ganar? (sobra × precio, sumado, sin decimales)','print(int((df["sobra"] * df["precio"]).sum()))','(sobra * precio).sum()','A ella le habla más un peso que un porcentaje.',**G()),
+py(w,'A precio de venta, ¿cuánto valía lo que sobró? (sobra × precio, sumado, sin decimales)','print(int((df["sobra"] * df["precio"]).sum()))','(sobra * precio).sum()','A ella le habla más un peso que un porcentaje.',**G()),
 py(w,'¿Cuánto se vendió en total, en pesos? Sin decimales.','print(int((df["vendido"] * df["precio"]).sum()))','(vendido * precio).sum()','Ten este a la mano: con él comparas todo lo demás.',**G()),
 el('El promedio de sobra es 8.1 panes por día y producto. ¿Qué escondes si solo dices eso?','Que hay días de 0 y de 20',['Que hay días de 0 y de 20','Que el promedio está mal sacado','Que los precios no son iguales'],'¿Todos los días son iguales?','Ahí está la historia de mañana.'),
 py(w,'¿Cuántos días-producto se agotaron (sobra 0)?','print(int((df["sobra"] == 0).sum()))','(sobra == 0).sum()','Cuando se agota, no sabes cuántos más querían. Eso también es dinero perdido.',**G()),

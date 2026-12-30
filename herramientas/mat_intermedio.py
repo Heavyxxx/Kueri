@@ -45,7 +45,7 @@ nu('Con [[2, 1], [0, 1]], el punto (3, 2) llega a (x, 2). ¿Cuánto vale x?',8,'
 mo('Mueve k hasta que j llegue al punto (2, 1).','k',[-1,3,.25,0],[['=k','k','',2]],['=k',1.95,2.05],'2',pl('[[1, k], [0, 1]]',k=0,m=[[1,'k'],[0,1]],vec=[v(1,0,'i'),v('k',1,'j',1)],pts=[[2,1,'',2]]),'Inclina el plano hacia la derecha.','Se llama cizalla: como empujar una baraja.',ctl='Valor de k'),
 el('¿Qué hace [[3, 0], [0, 3]]?','Agranda todo al triple',['Agranda todo al triple','Gira','Aplasta'],'i va a (3, 0) y j a (0, 3).','Un zoom.'),
 el('¿Qué punto nunca se mueve con una matriz?','(0, 0)',['(0, 0)','(1, 1)','Todos se mueven'],'Multiplica por ceros.','Por eso los modelos suman b aparte: para poder moverse del origen.'),
-py(w,'Transforma los puntos de P (uno por columna) con A.','print(A @ P)','A @ P','Así giran los objetos en un videojuego.',**N('A = np.array([[2, 1], [0, 1]])\nP = np.array([[1, 3], [0, 2]])','A = np.array([[0, -1], [1, 0]])\nP = np.array([[1, 0], [0, 1]])'))])
+py(w,'Transforma los puntos de P (uno por columna) con A.','print(A @ P)','A @ P','Así se transforman los objetos en un videojuego.',**N('A = np.array([[2, 1], [0, 1]])\nP = np.array([[1, 3], [0, 2]])','A = np.array([[0, -1], [1, 0]])\nP = np.array([[1, 0], [0, 1]])'))])
 G='cos(k*PI/180)';SE='sin(k*PI/180)'
 lec('Girar y estirar',[
 T('Girar un ángulo usa cosenos y senos. A 90 grados, lo que apuntaba a la derecha apunta hacia arriba.',graf=pl('Giro de 30 grados',m=[[.866,-.5],[.5,.866]],vec=[v(.866*2,.5*2,'i'),v(-1,1.732,'j',1)],r=[-5,5,-3.5,3.5]),fo=['[[cos θ, −sen θ], [sen θ, cos θ]]']),
@@ -118,7 +118,7 @@ nu('La derivada de x² es 2x. ¿Cuánto vale en x = 5?',10,'2*5','Pon 5 en 2x.',
 el('¿Cuál es la derivada de 3x²?','6x',['6x','3x','6x²'],'3 por 2x.','El 3 espera afuera.'),
 nu('f(x) = x³. ¿Cuánto vale su derivada en x = 2?',12,'3*2**2','3x², con x = 2.','3 por 4.',si=[[8,'Ese es f(2). Falta derivar.']]),
 el('¿Cuál es la derivada de 100?','0',['0','1','100'],'¿Cambia un número fijo?','Los costos fijos no afectan la decisión de producir uno más.'),
-py(w,'Las potencias están en n y calculas en x: muestra n * x ** (n - 1).','print(n * x ** (n - 1))','n * x ** (n - 1)','La regla, escrita en una línea.',**S('x = 2\nn = 3','x = 5\nn = 2'))])
+py(w,'Muestra la derivada de x elevado a n: n * x ** (n - 1).','print(n * x ** (n - 1))','n * x ** (n - 1)','La regla, escrita en una línea.',**S('x = 2\nn = 3','x = 5\nn = 2'))])
 lec('Derivar una suma',[
 T('Cada parte se deriva por su lado y se suman. La derivada de x² + 3x + 5 es 2x + 3.',tb=tb(['parte','derivada'],[['x²','2x'],['3x','3'],['5','0']],'x² + 3x + 5')),
 T('En un producto o una división hay más reglas. Con sumas, potencias y la regla de la cadena alcanza para casi todo el machine learning.')],[
@@ -187,7 +187,7 @@ T('Descenso de gradiente: calcula la pendiente, da un paso al lado contrario y r
 Y('η, la tasa de aprendizaje, dice qué tan largo es el paso. Mira cómo w se acerca solo al 3.','w = 0\nfor i in range(6):\n    pendiente = 2 * (w - 3)\n    w = w - 0.2 * pendiente\n    print(round(w, 2))')],[
 nu('w = 5, la pendiente es 4 y η = 0.1. ¿Cuál es el nuevo w?',4.6,'5-.1*4','5 menos 0.1 por 4.','Un pasito a la izquierda.'),
 nu('w = 1, la pendiente es −6 y η = 0.5. ¿Cuál es el nuevo w?',4,'1+3','1 menos 0.5 por −6.','Menos por menos: avanzó a la derecha.',si=[[-2,'Restar un negativo es sumar.']]),
-py(b,'Arma el entrenamiento completo.','for i in range(100):\n    g = 2 * (w - 3)\n    w = w - 0.1 * g\nprint(round(w, 2))','Pendiente, paso, repetir. Al final se muestra.','Diez renglones menos y ya es machine learning.',**S('w = 0','w = 10'),bl=['print(round(w, 2))','    w = w - 0.1 * g','    g = 2 * (w - 3)','for i in range(100):','    w = w + 0.1 * g'],lin=True),
+py(b,'Arma el entrenamiento completo.','for i in range(100):\n    g = 2 * (w - 3)\n    w = w - 0.1 * g\nprint(round(w, 2))','Pendiente, paso, repetir. Al final se muestra.','En cuatro renglones está el corazón del machine learning.',**S('w = 0','w = 10'),bl=['print(round(w, 2))','    w = w - 0.1 * g','    g = 2 * (w - 3)','for i in range(100):','    w = w + 0.1 * g'],lin=True),
 el('¿Cuándo conviene parar?','Cuando el error casi ya no baja',['Cuando el error casi ya no baja','Al primer paso','Cuando w es 0'],'¿Vale la pena otro paso?','O cuando empieza a empeorar con datos nuevos.'),
 ok('Ordena una vuelta del entrenamiento.',['Predecir','Medir el error','Calcular el gradiente','Mover los pesos'],'Sin predicción no hay error.','Esta vuelta se repite millones de veces.'),
 el('¿Por qué los pasos se hacen más cortos solos cerca del fondo?','Porque la pendiente se hace pequeña',['Porque la pendiente se hace pequeña','Porque η cambia','Por suerte'],'El paso es η por la pendiente.','Freno automático.')])

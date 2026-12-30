@@ -5,7 +5,7 @@ lec('Qué es un dato sucio',[
 V('Los datos de la vida real llegan sucios. Mira esta lista: hay un espacio de más, una ciudad vacía, una edad con letras, una persona repetida y alguien de 250 años.',H(CL,'Clientes')),
 T('Limpiar no es dejarlo bonito. Es lograr que puedas confiar en la respuesta. Un promedio con una edad de 250 está mal, aunque la cuenta esté bien hecha.',graf=ba(['con el 250','sin el 250'],[80.3,23.7],'Edad promedio'))],[
 ma('Toca las celdas vacías.',H(CL,'Clientes'),'B4 B5','Hay dos, en la columna ciudad.','Lo primero es ver qué falta.'),
-ma('Toca la edad que nadie puede tener.',H(CL,'Clientes'),'C6','¿Alguien ha cumplido más de 200 años?','Seguro era 25, o quizá 50. No lo sabemos, y eso también importa.'),
+ma('Toca la edad que nadie puede tener.',H(CL,'Clientes'),'C6','¿Alguien ha cumplido más de 200 años?','Tal vez era 25, o quizá 50. No lo sabemos, y eso también importa.'),
 ma('Toca la edad que no está escrita como número.',H(CL,'Clientes'),'C3','Está escrita con letras.','Con letras no se puede sumar.'),
 el('Dos filas dicen exactamente lo mismo. ¿Cómo se llama eso?','Un duplicado',['Un duplicado','Un vacío','Un atípico'],'La misma persona dos veces.','Un duplicado infla las cuentas.'),
 el('¿Por qué limpiar antes de analizar?','Porque un dato malo da una respuesta mala',['Porque un dato malo da una respuesta mala','Para que pese menos','Porque Python lo exige'],'¿Qué pasó con el promedio y el 250?','Basura entra, basura sale. Es la frase más repetida del oficio.'),
