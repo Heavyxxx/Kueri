@@ -14,11 +14,10 @@ Ya se puede jugar **SQL** completo (80 lecciones) y **Python** completo (95 lecc
 | `herramientas/` | Donde se escriben y se prueban las lecciones |
 | `sw.js` | Hace que funcione sin internet |
 
-## Candados
-
-Al empezar solo está abierto SQL. Los demás mundos se abren al terminar el nivel que piden (`pide` en `contenido/indice.json`) o al pasar una prueba.
-En **Cielo**, «Abrir todos los mundos» quita los candados después de un aviso y se puede volver a apagar. El avance cuenta igual y no se pierde, aunque un mundo empezado se vuelva a cerrar.
-Para revisar contenido sin jugarlo, abre la página con `?pruebas=1`: aparece «Saltar» y nada cambia tu avance.
+## Memoria y repaso
+Todos los mundos están abiertos; si a un nivel le conviene otro antes, se dice con un aviso. «¿Ya lo sabes? Pasa el reto final» completa un nivel con máximo 2 fallas.
+`app/memoria.js` decide cuándo vuelve cada lección, cambia los datos o los valores de la pregunta (el motor calcula la respuesta) y entrena en el dispositivo un árbol de decisión con las respuestas de la persona.
+Pruebas: `node herramientas/probar_memoria.js` y `python3 herramientas/probar_repaso.py 360 740`.
 
 ## Agregar un nivel
 

@@ -16,7 +16,7 @@ for z in I['niveles']:
     open(lis,'a').write(k+'\n')
 h=lambda f:hashlib.sha1(open('../'+f,'rb').read()).hexdigest()[:8]
 s=open('../index.html').read();A=[]
-for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/pyplot.js','app/aprende.js','app/taller.js','app/redes.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/app.js'):
+for f in('app/estilo.css','app/motor.js','app/python.js','app/pydatos.js','app/pynum.js','app/pyplot.js','app/aprende.js','app/taller.js','app/redes.js','app/graficas.js','app/hoja.js','app/xl.js','app/consola.js','app/terminal.js','app/sonido.js','app/memoria.js','app/app.js'):
   s=re.sub(re.escape(f)+r'(\?v=\w+)?',f+'?v='+h(f),s);A.append(f+'?v='+h(f))
 open('../index.html','w').write(s)
 B=['./','index.html','manifest.webmanifest',*A,'contenido/indice.json','contenido/glosario.json','contenido/guias.json','contenido/practica.json','contenido/misiones.json',*('contenido/'+z['archivo'] for z in I['niveles']),'iconos/icono-180.png','iconos/icono-192.png','iconos/icono-512.png']

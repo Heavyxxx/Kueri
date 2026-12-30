@@ -7,7 +7,7 @@ def mal(*a):
   global fallos;fallos+=1;print('FALLO',*a)
 try:
  with P() as p:
-  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--no-proxy-server']);x=b.new_context(viewport=dict(width=W,height=H),has_touch=True);g=x.new_page();g.on('pageerror',lambda e:mal('js',e));g.set_default_timeout(5000)
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--no-proxy-server']);x=b.new_context(viewport=dict(width=W,height=H),has_touch=True);g=x.new_page();g.add_init_script('window.FIJO=1');g.on('pageerror',lambda e:mal('js',e));g.set_default_timeout(5000)
   sh=lambda k:g.screenshot(path=f'/tmp/j{W}-{k}.png')
   def abre():
     g.goto(U,wait_until='commit');g.wait_for_timeout(700);g.click('#app',position=dict(x=20,y=20));g.wait_for_timeout(200);g.add_style_tag(content='#cz>*,.fin *,.tb td,.dice .car{animation-duration:.01s!important;animation-delay:0s!important}');g.click('#empezar');g.wait_for_timeout(400);g.keyboard.press('Escape');g.wait_for_timeout(1200);g.click('.aqui');g.wait_for_timeout(700)
@@ -138,7 +138,7 @@ try:
   # avance guardado con la versión anterior
   g.evaluate("localStorage['kueri-avance']=JSON.stringify({ya:7,est:{0:3,1:2},rep:[{id:'sql-b-01-1',niv:0,para:'2020-01-01'}],racha:2,dia:''})");abre();g.click('#va');g.wait_for_timeout(500);print('avance anterior:',g.inner_text('#pn'),g.inner_text('#cta'))
   # prueba para saltar de nivel
-  B0=json.load(open('../contenido/'+I[0]['archivo']));g.evaluate("localStorage.removeItem('kueri-avance')");abre();g.locator('#lv button').nth(1).click();g.click('#va');g.wait_for_timeout(300);juega(B0,2);print('prueba:',g.inner_text('.fin h3'),'|',g.inner_text('#cb'));g.click('#cb');g.wait_for_timeout(500);print('  llegó a',g.inner_text('#ct'))
+  B0=json.load(open('../contenido/'+I[1]['archivo']));g.evaluate("localStorage.removeItem('kueri-avance')");abre();g.locator('#lv button').nth(1).click();print('aviso:',g.inner_text('#lc p'));g.click('.yase');g.wait_for_timeout(500);juega(B0,2);print('reto directo:',g.inner_text('.fin h3'),'|',g.inner_text('#cb'));g.click('#cb');g.wait_for_timeout(500);print('  llegó a',g.inner_text('#ct'))
   # modo de pruebas: todo abierto, se puede saltar y no toca el avance
   g.evaluate("localStorage.removeItem('kueri-avance')");U0=U;U=U+'?pruebas=1';abre();g.keyboard.press('Escape');g.wait_for_timeout(400)
   for z in I:
@@ -153,7 +153,7 @@ try:
     g.click('#cx');g.wait_for_timeout(100);g.evaluate("document.getElementById('camino').classList.remove('ver')")
   a=av() if g.evaluate("!!localStorage['kueri-avance']") else dict(n={})
   if any(v['ya'] or v['est'] for v in a['n'].values()):mal('el modo diseño cambió el avance',a)
-  g.locator('nav button').nth(3).click();g.locator('#lb0').scroll_into_view_if_needed();g.wait_for_timeout(300);sh('cielo');g.click('#lb0');g.locator('nav button').nth(0).click();print('candado: bloqueados',g.locator('.mundo[aria-label*=bloqueado]').count());U=U0
+  g.locator('nav button').nth(3).click();g.locator('#guardar').scroll_into_view_if_needed();g.wait_for_timeout(300);sh('cielo');g.locator('nav button').nth(0).click();U=U0
   # sin internet
   g.evaluate("navigator.serviceWorker.ready.then(()=>1)");g.wait_for_timeout(800);sv.terminate();sv.wait();x.set_offline(True);abre();g.click('#va');g.wait_for_timeout(500);print('sin internet:',g.inner_text('#ct'),'|',g.inner_text('#pt'));b.close()
 finally:sv.kill()
