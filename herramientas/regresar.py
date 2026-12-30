@@ -23,8 +23,8 @@ with P() as p:
   def toca(s,k=0,ms=1100): g.locator(s).nth(k).click();g.wait_for_timeout(ms)
   toca('#empezar',ms=3000);ve('mapa','mundos 0 1');f()
   toca('nav button',3);ve('cielo','mundos 3 2');f();g.evaluate("document.querySelector('.vista[data-v=\"3\"] .hoja').scrollTop=9999");g.wait_for_timeout(200);f()
-  num=g.evaluate("[0,1,2,3].map(i=>document.getElementById('g'+i).textContent)");print(num)
-  tot=[0]*4
+  num=g.evaluate("[0,1,2,3,4].map(i=>document.getElementById('g'+i).textContent)");print(num)
+  tot=[0]*5
   for z in json.load(open(R+'/contenido/indice.json'))['niveles']: tot[z['mundo']//5]+=len(json.load(open(R+'/contenido/'+z['archivo']))['lecciones'])-1
   if [int(x.split(' de ')[1].split()[0]) for x in num]!=tot: mal+=1;print('MAL totales',tot)
   at();ve('regresa de cielo al mapa','mundos 0 1')

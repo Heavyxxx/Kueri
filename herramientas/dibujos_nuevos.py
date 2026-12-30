@@ -119,8 +119,56 @@ tel=('<circle cx="100" cy="16" r="7" fill="#FBD98A"/>'+nub(22,16,.65)+P('M0 70Q3
  +P('M40 46Q50 42 62 46Q50 50 40 46Z','#C79A6B')+ln('M62 46Q80 44 95 50','#A3435C',1.6)+r2(22,53,76,3,'#8A5A3C',1.5)
  +''.join(f'<circle cx="{x}" cy="98" r="4.600" fill="{c}"/>'+ln(f'M{x-3} 96.500q3 -2 6 0M{x-3.5} 99q3.500 -2 7 0','#fff',.8) for x,c in[(30,'#A3435C'),(42,'#3F8E88'),(54,'#F2B233')])
  +'<circle cx="84" cy="90" r="2.800" fill="#E8B892"/>'+P('M84 87.200q-4 0 -3.500 5q-2 -6 3.500 -7q5.500 1 3.500 7q.5 -5 -3.500 -5Z','#4A3328')+P('M79 103q0 -10 5 -10t5 10Z','#5B6CC4'))
-TS=dict(muelle=mue,correo=cor,mina=min_,laberinto=lab,ajedrez=aje,telar=tel,reloj=rel,invernadero=inv,planetario=pla,bazar=baz,trajinera=tra,archipielago=arc,talavera=tal,panal=pan,hacienda=hac)
+# balanza en la plaza
+bal=('<circle cx="98" cy="20" r="8" fill="#FBD98A"/>'+nub(26,18,.75)+P('M0 62Q32 48 62 60T120 54V104H0Z','#D9CFE8')+''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x,y,r,c in[(8,68,9,'#8FB98A'),(19,72,7,'#7FAE74'),(112,66,9,'#8FB98A'),(101,71,7,'#7FAE74')])+piso('#E6DCCB','#D3C6B0')
+ +P('M44 92H76V96H44Z','#8C7AA6')+P('M50 86H70V92H50Z','#A594BF')+P('M57.500 30H62.500V86H57.500Z','#B98557')+P('M60 30H62.500V86H60Z','#9E6E45')+'<circle cx="60" cy="27" r="4.200" fill="#F2B233"/>'
+ +'<g transform="rotate(-6 60 34)">'+ln('M26 34H94','#8A5A3C',3.4)+'<circle cx="26" cy="34" r="2.200" fill="#F2B233"/><circle cx="94" cy="34" r="2.200" fill="#F2B233"/></g>'
+ +ln('M26 37.500L15 62M26 37.500L37 62M94 30.500L83 55M94 30.500L105 55','#8C7AA6',1.3)
+ +P('M12 62H40Q37 71 26 71Q15 71 12 62Z','#7A5AA0')+P('M26 62H40Q37 71 26 71Z','#664A8A')+P('M80 55H108Q105 64 94 64Q83 64 80 55Z','#D9794A')+P('M94 55H108Q105 64 94 64Z','#C0653A')
+ +'<circle cx="21" cy="57.500" r="4.500" fill="#5DA9A0"/><circle cx="30.500" cy="57.500" r="4.500" fill="#5DA9A0"/><circle cx="26" cy="50" r="4.500" fill="#4A918A"/><circle cx="90" cy="50.500" r="4.500" fill="#F2B233"/><circle cx="98.500" cy="50.500" r="4.500" fill="#E09A1E"/>'
+ +''.join(f'<circle cx="{x}" cy="90" r="2.200" fill="#E8B892"/><path d="M{x-2.8} 100q0 -8 2.800 -8t2.800 8Z" fill="{c}"/>' for x,c in[(30,'#D9694A'),(37,'#5B6CC4'),(90,'#46A38F')]))
+# jardines gemelos: iguales, menos el riego
+def jar(x,h,c): return P(f'M{x} 78H{x+42}V90H{x}Z','#A6764C')+P(f'M{x} 78H{x+42}V81H{x}Z','#6B4A33')+''.join(ln(f'M{x+6+i*7.5:.1f} 78V{78-h[i]}','#4F8A5B',1.7)+el(x+3.5+i*7.5,78-h[i]*.45,3,1.7,'#6FA36A',transform=f'rotate(25 {x+3.5+i*7.5:.1f} {78-h[i]*.45:.1f})')+f'<circle cx="{x+6+i*7.5:.1f}" cy="{78-h[i]-1.5}" r="{2.2+h[i]*.07:.1f}" fill="{c}"/><circle cx="{x+6+i*7.5:.1f}" cy="{78-h[i]-1.5}" r="1.100" fill="#FFE27A"/>' for i in range(5))
+gem=('<circle cx="60" cy="20" r="9" fill="#FFE0A0"/>'+nub(22,24,.7)+nub(100,20,.6)+P('M0 66Q30 52 60 62T120 56V104H0Z','#CFE3C4')+P('M50 58L60 48L70 58V78H50Z','#F7E3C6')+P('M60 48L70 58V78H60Z','#EBD0A8')+P('M47 59L60 45L73 59L70 61L60 50.500L50 61Z','#B9603F')+P('M56.500 66h7v12h-7Z','#8A5A3C')+piso('#B9D6A8','#A3C592')
+ +jar(6,[12,15,11,14,12],'#E5688A')+jar(72,[24,28,22,27,24],'#E5688A')
+ +P('M97 27q-1 -5 5 -6h9v9h-9q-5 1 -5 -3Z','#5B8FD0')+ln('M97 26L90 32','#5B8FD0',2)+ln('M111 23q5 2 0 6','#4A7AB8',1.6)+ln('M88 34v4M84 37v4M92 38v4M80 41v3','#8CC4E6',1.600)
+ +ln('M60 80V100','#F4E7CF',3).replace('/>',' stroke-dasharray=".1 5"/>')
+ +''.join(f'<circle cx="{x}" cy="90" r="2.200" fill="#E8B892"/><path d="M{x-2.8} 100q0 -8 2.800 -8t2.800 8Z" fill="{c}"/>' for x,c in[(53,'#F2B233'),(67,'#7A5AA0')]))
+# cauces: varios ríos que se juntan
+cau=('<circle cx="24" cy="18" r="8" fill="#FBD98A"/>'+nub(88,16,.7)+P('M0 46L22 22L40 42L60 16L82 42L100 26L120 46V60H0Z','#B9B2D6')+P('M60 16L70 28L64 31L60 27L55 31L50 28ZM22 22L29 30L22 33L15 30ZM100 26L107 33L100 36L94 32Z','#FFFFFF')+P('M60 16L82 42L88 60H60Z','#000',opacity='.05')
+ +P('M0 52Q30 44 60 50T120 48V104H0Z','#C6DDB4')+P('M0 78Q30 72 60 76T120 74V104H0Z','#AECD9C')
+ +ln('M20 48Q30 60 50 68Q60 74 60 104','#7FC3DC',7)+ln('M60 46Q56 56 60 68V104','#7FC3DC',6)+ln('M102 48Q90 62 70 70Q60 76 60 104','#7FC3DC',7)+P('M52 104Q55 84 54 74H66Q65 84 72 104Z','#7FC3DC')+ln('M24 53Q34 62 50 69M97 54Q88 62 72 69M60 78V88M57 92V99M64 90V100','#C9E9F3',1.500)
+ +''.join(P(f'M{x} {y}l5.500 -14l5.500 14Z',c)+P(f'M{x+1} {y-6}l4.500 -12l4.500 12Z',c) for x,y,c in[(6,74,'#5E8F6A'),(16,82,'#4F7F5C'),(98,72,'#5E8F6A'),(106,82,'#4F7F5C'),(34,58,'#6FA077'),(78,57,'#6FA077')])
+ +ln('M40 90Q60 80 80 90','#A6764C',3.400)+ln('M40 86Q60 76 80 86M46 88V83M53 85V80M67 85V80M74 88V83','#B98557',1.500)+f'<circle cx="60" cy="75.500" r="2.200" fill="#E8B892"/><path d="M57.200 85.500q0 -8 2.800 -8t2.800 8Z" fill="#D9694A"/>')
+# carrusel: siempre vuelve al mismo lugar
+cab=lambda x,y,c,s=1:ln(f'M{x} 44V82','#E9C46A',1.500)+f'<g transform="translate({x} {y}) scale({s} 1)">'+P('M-8 0Q-8 -5 -2 -5H3L6 -11L10 -9L9 -6L7 -5Q7 1 4 2H-5Z',c)+ln('M-5 2L-7 8M-2 2L-1 8M3 2L6 7','%s'%c,1.900)+P('M-3 -5.500H3V-2H-3Z','#F2B233')+ln('M-8 -1Q-11 1 -10 5','#F6EBD2',1.600)+'</g>'
+car=('<circle cx="20" cy="20" r="8" fill="#FBD98A"/>'+nub(98,18,.7)+P('M0 66Q30 54 60 64T120 58V104H0Z','#CFE0EE')+''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x,y,r,c in[(6,74,8,'#8FB98A'),(114,72,9,'#8FB98A'),(105,77,6,'#7FAE74')])+piso('#E4DCC9','#D2C7AF')
+ +P('M55 42H65V84H55Z','#F6EBD8')+P('M60 42H65V84H60Z','#E7D5B8')+cab(28,66,'#FFFFFF')+cab(46,72,'#C98A5A')+cab(76,66,'#8FA6D8')+cab(94,72,'#FFFFFF')
+ +P('M14 40Q60 52 106 40L106 46Q60 58 14 46Z','#F2B233')+P('M14 40L60 14L106 40Q60 52 14 40Z','#D8E6F4')+''.join(P(d,'#2F6FA3') for d in('M60 14L29 42.800Q22 41.800 14 40Z','M60 14L60 46Q51 46 44 45Z','M60 14L91 42.800Q84 44 76 45Z'))+'<circle cx="60" cy="12" r="2.600" fill="#F2B233"/>'
+ +''.join(f'<circle cx="{14+i*11.5:.1f}" cy="{45.5+5.2*(1-((i-4)/4)**2):.1f}" r="1.300" fill="#FFFFFF"/>' for i in range(9))+P('M14 83Q60 92 106 83V89Q60 99 14 89Z','#2F6FA3')+P('M14 83Q60 76 106 83Q60 92 14 83Z','#F6EBD8',opacity='.55')
+ +f'<circle cx="112" cy="90" r="2.200" fill="#E8B892"/><path d="M109.200 100q0 -8 2.800 -8t2.800 8Z" fill="#D9694A"/>')
+# estaciones: el mismo árbol cuatro veces
+def arb(x,k):
+  cs=[('#F2A9BE','#F7C6D3'),('#6FA36A','#8DBB7E'),('#E08A3C','#EDA95A'),('#DCE6EE','#F4F8FB')][k];return el(x,88,12,2.4,'#000',opacity='.08')+P(f'M{x-2.2} 88L{x-1.4} 60H{x+1.4}L{x+2.2} 88Z','#8A6B4C')+ln(f'M{x} 70L{x-6} 60M{x} 66L{x+6} 56','#8A6B4C',1.500)+''.join(f'<circle cx="{x+a}" cy="{y}" r="{r}" fill="{cs[b]}"/>' for a,y,r,b in[(-6,56,7.5,0),(6,54,8,0),(0,47,8.5,1),(-2,57,6,1)])
+esc=('<circle cx="42" cy="18" r="8" fill="#FBD98A"/>'+nub(18,24,.6)+nub(98,16,.75)+P('M0 66Q30 54 60 64T120 58V104H0Z','#D5E3EC')
+ +P('M0 84Q15 80 30 83V104H0Z','#D3E6B9')+P('M30 83Q45 80 60 82V104H30Z','#A9CF98')+P('M60 82Q75 80 90 83V104H60Z','#EBCF9A')+P('M90 83Q105 80 120 84V104H90Z','#F1F6FA')
+ +arb(16,0)+arb(45,1)+arb(75,2)+arb(105,3)
+ +''.join(f'<circle cx="{x}" cy="{y}" r="1.300" fill="{c}"/>' for x,y,c in[(7,76,'#F2A9BE'),(24,81,'#F2A9BE'),(66,78,'#E08A3C'),(84,84,'#D9694A'),(70,90,'#E08A3C'),(94,74,'#FFFFFF'),(114,78,'#FFFFFF'),(100,38,'#FFFFFF'),(112,44,'#FFFFFF')])
+ +ln('M4 97H116','#2F6FA3',2.200).replace('/>',' stroke-dasharray=".1 6"/>')+f'<circle cx="54" cy="88" r="2.200" fill="#E8B892"/><path d="M51.200 98q0 -8 2.800 -8t2.800 8Z" fill="#5B6CC4"/>')
+# mareas: la luna sube y baja el agua, y una regla la mide
+mar_=('<circle cx="92" cy="22" r="11" fill="#FFF1C9"/><circle cx="88" cy="19" r="2" fill="#F3DD9F"/><circle cx="96" cy="25" r="2.600" fill="#F3DD9F"/>'+nub(26,18,.7)+P('M0 58L20 44L40 56L58 46L76 58V66H0Z','#A9BCD8')
+ +P('M0 62H120V104H0Z','#A5D3E4')+P('M0 72Q15 66 30 72T60 72T90 72T120 72V104H0Z','#7DBBD6')+P('M0 84Q15 78 30 84T60 84T90 84T120 84V104H0Z','#5BA3C6')+P('M0 96Q15 91 30 96T60 96T90 96T120 96V104H0Z','#4590B6')
+ +P('M76 62L96 54L120 58V104H92Q82 84 76 62Z','#C9B79C')+P('M96 54L120 58V104H104Q94 80 96 54Z','#B3A083')+P('M90 38H106V57H90Z','#FFFFFF')+P('M98 38H106V57H98Z','#E3EAF1')+P('M87 39L98 29L109 39Z','#C9572A')+P('M95 46h6v11h-6Z','#2F6FA3')
+ +P('M30 34H37V92H30Z','#FFFFFF')+P('M34 34H37V92H34Z','#DCE4EC')+''.join(r2(30,38+i*8,7,4,'#D9694A',0) for i in range(6))+P('M29 31H38V35H29Z','#2F6FA3')
+ +ln('M42 74q4 -3 8 0M20 86q4 -3 8 0M60 90q4 -3 8 0','#D6EEF6',1.500)+P('M50 80H70L66 87H54Z','#B9603F')+P('M59 60V79H60.500V60Z','#8A5A3C')+P('M61.500 61L71 77H61.500Z','#FFFFFF')+P('M58 64L51 77H58Z','#F2B233'))
+TS=dict(balanza=bal,gemelos=gem,cauces=cau,carrusel=car,estaciones=esc,mareas=mar_,muelle=mue,correo=cor,mina=min_,laberinto=lab,ajedrez=aje,telar=tel,reloj=rel,invernadero=inv,planetario=pla,bazar=baz,trajinera=tra,archipielago=arc,talavera=tal,panal=pan,hacienda=hac)
 C=dict(
+balanza=(['#9A78BE','#5A3782','#E5D8F0'],['#FFFFFF','#DDCFEA','#FBF8FD'],['#F0E9F6','#D3C6DF','#FCFAFD'],['#FEFCF8','#F7F0E6','#E9DDCB'],'#D6C6AC',['#E3D8F0','#FBE1B6','#F6D3C2'],'#5A3782','#7A54A6','#C0653A'),
+gemelos=(['#D0708C','#92304E','#F7D6DF'],['#FFFFFF','#EFCCD6','#FEF7F9'],['#F9E6EB','#DFC2CA','#FEFAFB'],['#FCFEF9','#EFF6E8','#D6E7CA'],'#BDD6AE',['#D5E8C8','#F8D5DE','#FCE5B0'],'#92304E','#B44D6B','#4F8A5B'),
+cauces=(['#5C9CC0','#1F5878','#CDE3EF'],['#FFFFFF','#C6DCE8','#F5FAFC'],['#E3EFF5','#BFD3DF','#F9FCFD'],['#FCFEF9','#EEF5E8','#D3E4C6'],'#B7D2A6',['#CFE4F0','#DAD5EC','#FBE4B6'],'#1F5878','#35799E','#7A5AA0'),
+carrusel=(['#5B94C6','#1F5585','#CEE0F0'],['#FFFFFF','#C8DAEA','#F5F9FD'],['#E5EEF6','#C1D1E0','#F9FBFD'],['#FEFDF9','#F7F1E4','#E8DCC4'],'#D8C9A8',['#D0E2F2','#FBE4B2','#F7D3C6'],'#1F5585','#3576AC','#C9572A'),
+estaciones=(['#6FA36A','#35682F','#D2E6CF'],['#FFFFFF','#CADFC7','#F6FBF5'],['#E8F3E6','#C5D9C2','#FAFCFA'],['#FEFDFA','#F6F2E6','#E6DCC2'],'#D3C6A2',['#F8D5DE','#D3E8C8','#FBE0B4'],'#35682F','#54904C','#D9793A'),
+mareas=(['#4F92B8','#174F70','#CAE1ED'],['#FFFFFF','#C3DAE7','#F4F9FC'],['#E2EEF5','#BCD1DE','#F8FBFD'],['#FBFDFE','#E8F3F8','#C4E0EB'],'#9FCCDE',['#C5E2EE','#FFF0C4','#F6D5C4'],'#174F70','#2F789E','#C9572A'),
 muelle=(['#3F9A92','#14635C','#C3E6E2'],['#FFFFFF','#C0E0DC','#F3FBFA'],['#DFF1EF','#B9D8D4','#F7FCFB'],['#FEFCF6','#F0F4E8','#CDE6E8'],'#A3D0D6',['#BFE4EA','#FBE0B8','#F6D0BA'],'#14635C','#2C837B','#C9672F'),
 correo=(['#CC6A5C','#8C2F25','#F6D3CD'],['#FFFFFF','#EFCBC5','#FEF7F6'],['#F9E6E3','#DFC1BC','#FEF9F8'],['#FEFDF9','#F6EFE0','#E8DBC0'],'#DAC8A2',['#F6D0C4','#D3E4CC','#FBE5B4'],'#8C2F25','#B04A3E','#3E6FB0'),
 mina=(['#5C82A6','#2B4C6B','#CDDCEA'],['#FFFFFF','#C8D7E5','#F5F9FC'],['#E4ECF4','#C0CFDD','#F9FBFD'],['#FDFCFA','#F2ECE4','#DFD3C5'],'#CDBEAC',['#CADBEA','#F9DFB4','#DAD5F0'],'#2B4C6B','#44698C','#B5742A'),

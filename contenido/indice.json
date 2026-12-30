@@ -58,5 +58,11 @@
  {"id": "conseguir-avanzado", "pre": "con-a-", "mundo": 18, "nivel": 2, "nombre": "Conseguir datos avanzado", "tema": "mina", "archivo": "conseguir-avanzado.json", "pide": "conseguir-intermedio"},
  {"id": "algoritmos-basico", "pre": "alg-b-", "mundo": 19, "nivel": 0, "nombre": "Algoritmos básicos", "tema": "laberinto", "archivo": "algoritmos-basico.json", "pide": "python-basico"},
  {"id": "algoritmos-intermedio", "pre": "alg-i-", "mundo": 19, "nivel": 1, "nombre": "Algoritmos intermedios", "tema": "ajedrez", "archivo": "algoritmos-intermedio.json", "pide": "algoritmos-basico"},
- {"id": "algoritmos-avanzado", "pre": "alg-a-", "mundo": 19, "nivel": 2, "nombre": "Algoritmos avanzados", "tema": "telar", "archivo": "algoritmos-avanzado.json", "pide": "algoritmos-intermedio"}
+ {"id": "algoritmos-avanzado", "pre": "alg-a-", "mundo": 19, "nivel": 2, "nombre": "Algoritmos avanzados", "tema": "telar", "archivo": "algoritmos-avanzado.json", "pide": "algoritmos-intermedio"},
+ {"id": "causas-basico", "pre": "cau-b-", "mundo": 20, "nivel": 0, "nombre": "Experimentos básico", "tema": "balanza", "archivo": "causas-basico.json", "pide": "estadistica-basico"},
+ {"id": "causas-intermedio", "pre": "cau-i-", "mundo": 20, "nivel": 1, "nombre": "Experimentos intermedio", "tema": "gemelos", "archivo": "causas-intermedio.json", "pide": "causas-basico"},
+ {"id": "causas-avanzado", "pre": "cau-a-", "mundo": 20, "nivel": 2, "nombre": "Experimentos avanzado", "tema": "cauces", "archivo": "causas-avanzado.json", "pide": "causas-intermedio"},
+ {"id": "series-basico", "pre": "ser-b-", "mundo": 21, "nivel": 0, "nombre": "Series de tiempo básico", "tema": "carrusel", "archivo": "series-basico.json", "pide": "python-basico"},
+ {"id": "series-intermedio", "pre": "ser-i-", "mundo": 21, "nivel": 1, "nombre": "Series de tiempo intermedio", "tema": "estaciones", "archivo": "series-intermedio.json", "pide": "series-basico"},
+ {"id": "series-avanzado", "pre": "ser-a-", "mundo": 21, "nivel": 2, "nombre": "Series de tiempo avanzado", "tema": "mareas", "archivo": "series-avanzado.json", "pide": "series-intermedio"}
 ]}

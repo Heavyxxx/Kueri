@@ -1,0 +1,34 @@
+# 20
+Bandido multibrazo|multi-armed bandit|Prueba que manda más gente a la opción que va ganando, sin dejar de explorar las otras.|Escoger el mejor título de una nota.
+Bonferroni|Bonferroni correction|Dividir el corte entre el número de comparaciones para no creer en la suerte.|0.05 entre 5 versiones = 0.01.
+Colisionador|collider|Algo que depende de dos cosas a la vez. Filtrar por él inventa una relación entre ellas.|Entre famosos, belleza y talento.
+Contrafactual|counterfactual|Lo que habría pasado si hubieras decidido otra cosa.|Las ventas de mayo sin la campaña.
+Control sintético|synthetic control|Un doble armado con pedacitos de otros lugares que se movían igual.|Un Jalisco hecho de Nuevo León y Puebla.
+CUPED||Usar lo que cada persona hacía antes para quitar ruido y ver cambios más chicos.|Restar el gasto del mes pasado.
+Diferencias en diferencias|DiD|El cambio del grupo tratado menos el cambio del que no lo fue.|(90 − 100) − (85 − 80) = −15.
+Emparejamiento|matching|Comparar a cada persona con otra muy parecida que no recibió lo mismo.|Ana de 30 con Eva de 31.
+Grupo de control|control group|Quienes siguen con lo de siempre, para saber qué habría pasado de todas formas.|El 10 % que no recibe el cupón.
+Grupo de reserva|holdout|Pocas personas que se quedan sin el cambio varios meses para medir el efecto a la larga.|5 % sin la nueva portada.
+Métrica de cuidado|guardrail|Número que vigilas para no romper algo mientras mejoras otro.|Quejas y tiempo de carga.
+Prueba A/A|A/A test|Los dos grupos ven lo mismo, para revisar que tu medición no invente ganadores.|Debe “ganar” solo 5 % de las veces.
+Puntaje de propensión|propensity score|Probabilidad de que alguien reciba el tratamiento según lo que sabes de él.|0.8 para un cliente frecuente.
+Regresión discontinua|regression discontinuity|Comparar a quienes quedaron justo a los lados de una raya.|Beca desde 80: comparar 79 con 80.
+Reparto chueco|SRM, sample ratio mismatch|Cuando los grupos no quedan del tamaño que pediste, señal de un error.|Pediste mitad y mitad y llegaron 10,000 y 9,400.
+Variable instrumental|instrumental variable|Un empujón al azar que cambia lo que la gente hace y nada más.|Una invitación sorteada.
+# 21
+Autocorrelación|ACF|Qué tanto se parece una serie a sí misma unos pasos atrás.|Un pico en 7 quiere decir semana.
+Backtesting|prueba hacia atrás|Hacer como si estuvieras en el pasado, pronosticar y medir, varias veces.|Pararse en marzo y pronosticar abril.
+CAGR|crecimiento anual compuesto|Un solo porcentaje que resume cuánto creció algo por año.|(80 / 50) a la 1/3, menos 1.
+Croston||Método para lo que casi no se vende: cuántas piezas y cada cuándo.|Refacciones raras.
+CUSUM|suma acumulada|Va juntando desvíos pequeños hasta que avisa que algo cambió.|Un proceso que se movió poquito.
+Demanda censurada|censored demand|Venta que no ves porque no había producto.|Cero ventas por estar agotado.
+Holt y Winters|Holt-Winters, ETS|Suavizado que lleva nivel, tendencia y temporada al mismo tiempo.|Ventas diarias con fines de semana altos.
+Pérdida pinball|quantile loss|Error que castiga distinto quedarse corto y pasarse.|Que falte cuesta 200 y que sobre, 50.
+Pronóstico ingenuo|naive forecast|Decir que mañana será igual que hoy. El rival mínimo a vencer.|Hoy 52, mañana 52.
+Promedio móvil|moving average|Promedio de los últimos días, calculado una y otra vez.|`s.rolling(7).mean()`
+Remuestreo|resample|Juntar datos por día, semana o mes.|`s.resample("MS").sum()`
+Rezago|lag|El valor de unos pasos atrás, usado como columna.|`s.shift(7)`
+Ruido blanco|white noise|Lo que ya no tiene ningún patrón que aprender.|Así deben verse los errores de un buen modelo.
+Serie estacionaria|stationary series|La que no cambia de nivel ni de tamaño con el tiempo.|Los cambios diarios, en vez del precio.
+Suavizado exponencial|exponential smoothing|Promedio donde lo reciente pesa más y lo viejo se olvida poco a poco.|0.3 × hoy + 0.7 × nivel de ayer.
+Tendencia|trend|Hacia dónde va una serie, sin la temporada ni el ruido.|La tienda crece 2 % al mes.

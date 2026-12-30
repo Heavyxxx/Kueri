@@ -66,9 +66,26 @@ algoritmos=(an('a-des',1,nube(180,140,.5))+an('a-des',3,nube(352,206,.42,.85))+c
  +l_('M246 232V168','#7A5A48',6)+an('a-lat',.5,P('M249 168H298L286 184L298 200H249Z','#F08A4B')+P('M249 184H292L298 200H249Z','#D9713A'))
  +P('M60 384Q160 366 256 376T470 368V460H60Z','#B5607A')+P('M50 410Q180 392 300 406T480 400V460H50Z','#964860')
  +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(100,396,'#3F8571'),(114,402,'#4F9C86'),(392,390,'#4F9C86'),(408,396,'#3F8571')]))
+# Causas y experimentos: dos matraces iguales, uno con el cambio, y la moneda que decide
+def mata(x,y,c,c2,b): return P(f'M{x-15} {y-92}H{x+15}V{y-54}L{x+46} {y-8}Q{x+50} {y} {x+40} {y}H{x-40}Q{x-50} {y} {x-46} {y-8}L{x-15} {y-54}Z','#FFFFFF',opacity='.88')+P(f'M{x-29} {y-34}H{x+29}L{x+44} {y-9}Q{x+47} {y-4} {x+39} {y-4}H{x-39}Q{x-47} {y-4} {x-44} {y-9}Z',c)+P(f'M{x+4} {y-34}H{x+29}L{x+44} {y-9}Q{x+47} {y-4} {x+39} {y-4}H{x+12}Z',c2)+r_(x-19,y-100,38,10,'#9D86BE',5)+l_(f'M{x-8} {y-84}V{y-60}','#E6DCF2',4)+''.join(c_(x+a,y-h,r,b) for a,h,r in((-12,18,4.5),(8,24,3.5),(18,12,3)))
+causas=(an('a-des',0,nube(150,158,.55))+an('a-des',2,nube(368,186,.5,.85))+c_(346,138,16,'#FFCF6B')
+ +P('M40 374C116 374 116 278 184 278S250 374 318 374Z','#D9CBEA')+P('M216 374C292 374 300 268 374 268S448 374 512 374Z','#C6B3DE')
+ +an('a-lat',.3,f'<g transform="translate(256 150)">'+c_(0,0,30,'#E09A1E')+c_(-3,-2,27,'#F8C557')+c_(-3,-2,19,'#F2B233')+l_('M-9 -2H3M-3 -8V4','#FFF3CF',5)+'</g>')
+ +l_('M232 178Q196 190 184 226','#7A4A9C',5,stroke_dasharray='.1 11')+l_('M280 178Q316 190 328 226','#7A4A9C',5,stroke_dasharray='.1 11')
+ +r_(116,350,280,14,'#7D5C45',6)+r_(136,362,14,40,'#6A4C38')+r_(362,362,14,40,'#6A4C38')+mata(184,350,'#BFD4EE','#A9C2E2','#FFFFFF')+mata(328,350,'#F0906A','#E07A52','#FFE0D2')
+ +P('M60 384Q160 366 256 376T470 368V460H60Z','#8E6BB4')+P('M50 410Q180 392 300 406T480 400V460H50Z','#6E4A96')
+ +''.join(P(f'M{x} {y}q-9 -16 0 -26q9 10 0 26Z','#3F8571') for x,y in[(98,398),(112,404),(408,394),(422,400)]))
+# Series de tiempo: un reloj de sol en lo alto y una línea que sube y baja
+series=(an('a-des',1,nube(170,146,.55))+an('a-des',3,nube(364,214,.45,.85))+an('a-lat',.2,c_(330,152,24,'#FFCF6B')+''.join(l_(f'M{330+33*math.cos(a):.1f} {152+33*math.sin(a):.1f}L{330+42*math.cos(a):.1f} {152+42*math.sin(a):.1f}','#FFCF6B',5) for a in [k*math.pi/4 for k in range(8)]))
+ +P('M40 374C96 374 98 306 144 306S192 330 226 298S280 226 318 250S380 296 412 262S470 240 512 236V460H40Z','#BFDCEE')
+ +l_('M66 350C104 350 108 306 146 306S192 330 226 298S280 226 318 250S378 296 412 262','#2A78A8',8)+''.join(c_(x,y,10,'#fff')+c_(x,y,6.5,c) for x,y,c in[(146,306,'#E8743B'),(226,298,'#2A78A8'),(306,244,'#E8743B'),(384,281,'#2A78A8')])
+ +''.join(r_(x,y,12,390-y,c,4,opacity='.55') for x,y,c in[(140,326,'#8DBCD8'),(220,318,'#8DBCD8'),(300,266,'#8DBCD8'),(378,302,'#8DBCD8')])
+ +an('a-lat',1,f'<g transform="translate(196 214)">'+c_(0,0,40,'#1F5F88')+c_(0,0,33,'#FFFFFF')+''.join(c_(round(26*math.cos(k*math.pi/2),1),round(26*math.sin(k*math.pi/2),1),2.8,'#8DBCD8') for k in range(4))+l_('M0 0V-19M0 0L13 8','#1F5F88',5)+c_(0,0,4.5,'#E8743B')+'</g>')
+ +P('M60 378Q160 360 256 370T470 362V460H60Z','#5FA0C6')+P('M50 406Q180 388 300 402T480 396V460H50Z','#33789F')
+ +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(96,392,'#4F9C86'),(110,398,'#3F8571'),(396,388,'#4F9C86'),(412,394,'#3F8571')]))
 # posiciones: x, y, ancho del planeta; x, y del nombre (en 390 de ancho)
 LUG=[(66,4,278,205,176),(-16,262,244,106,450),(150,404,252,276,600),(-20,560,244,102,750),(152,724,244,274,914)]
-LUG2=[(66,4,290,211,176),(4,300,290,149,430)]   # con dos mundos caben más grandes
+LUG2=[(66,4,290,140,176),(4,300,290,149,430)]   # con dos mundos caben más grandes
 GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2','#CDE6DA','#E3DCF5'],es='#D8B46A',mundos=[
  dict(i=15,n='Bases de datos',c='#5F7A1F',r='SQL',t='Diseña dónde y cómo se guardan los datos para que no fallen.',id='bases',pre='bd',nom=['Bases básicas','Bases intermedias','Bases avanzadas'],pide='sql-basico',tema=['talavera','panal','hacienda'],
   svg=planeta('bas',['#FCFDF0','#E2EDBE'],['#A9BF62','#5F7A1F'],['#E6EFC4','#F0A63C'],bases)),
@@ -79,7 +96,12 @@ GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2
  dict(i=18,n='Conseguir datos',c='#0F7466',r='Python',t='Encuentra, pide y junta los datos que nadie te ha dado.',id='conseguir',pre='con',nom=['Conseguir datos básico','Conseguir datos intermedio','Conseguir datos avanzado'],pide='python-basico',tema=['muelle','correo','mina'],
   svg=planeta('con',['#F6FFFC','#CFEEE6'],['#6FC2AF','#1E8272'],['#D3F1EA','#F2B64C'],conseguir)),
  dict(i=19,n='Algoritmos',c='#9C3F57',r='Python',t='Resuelve problemas paso a paso y prepárate para entrevistas.',id='algoritmos',pre='alg',nom=['Algoritmos básicos','Algoritmos intermedios','Algoritmos avanzados'],pide='python-basico',tema=['laberinto','ajedrez','telar'],
-  svg=planeta('alg',['#FFFAFB','#F9DCE3'],['#DE93A6','#A84A64'],['#FBE1E7','#5DA9A0'],algoritmos))])]
+  svg=planeta('alg',['#FFFAFB','#F9DCE3'],['#DE93A6','#A84A64'],['#FBE1E7','#5DA9A0'],algoritmos))]),
+ dict(n='Especialidades',g=7,cielo='#FDF4EE',au=['#E2D3F2','#C9E2F2','#FBE0B4','#CFE8D3','#F8D3D3'],es='#D9A07A',mundos=[
+ dict(i=20,n='Experimentos',c='#73439A',r='Estadística',t='Descubre qué causa qué, con pruebas y sin engañarte.',id='causas',pre='cau',nom=['Experimentos básico','Experimentos intermedio','Experimentos avanzado'],pide='estadistica-basico',tema=['balanza','gemelos','cauces'],
+  svg=planeta('cau',['#FDFAFF','#E7DBF3'],['#B797D6','#7A4FA2'],['#E8DCF4','#F2B64C'],causas)),
+ dict(i=21,n='Series de tiempo',c='#1D6590',r='Python',t='Entiende lo que pasó día a día y pronostica lo que sigue.',id='series',pre='ser',nom=['Series de tiempo básico','Series de tiempo intermedio','Series de tiempo avanzado'],pide='python-basico',tema=['carrusel','estaciones','mareas'],
+  svg=planeta('ser',['#F7FCFF','#D3E8F5'],['#7FB5D6','#2A78A8'],['#D6EAF6','#F08A4B'],series))])]
 st=lambda x,y,s,c: P(f'M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}Z',c)
 def main():
   h=open(R+'index.html').read();a=open(R+'app/app.js').read();I=json.load(open(R+'contenido/indice.json'));cu=[]
@@ -88,7 +110,7 @@ def main():
     m=[x for x in G['mundos'] if all(os.path.exists(R+f"contenido/{x['id']}-{v}.json") for v in('basico','intermedio','avanzado'))]
     if not m: continue
     GN.append(G['n']);L=LUG2 if len(m)==2 else LUG[:len(m)];alto=round(L[-1][1]+L[-1][2]*.767+70);cen=[(x+w/2,y+w*.383) for x,y,w,_,_ in L];ca=f'M{cen[0][0]:.0f} {cen[0][1]:.0f}'
-    for (x0,y0),(x1,y1) in zip(cen,cen[1:]): ca+=f'Q{(x0+x1)/2+(40 if x1<x0 else -40):.0f} {(y0+y1)/2:.0f} {x1:.0f} {y1:.0f}'
+    for (x0,y0),(x1,y1) in zip(cen,cen[1:]): ca+=f'Q{(x0+x1)/2+(150 if len(m)==2 else 40)*(1 if x1<x0 else -1):.0f} {(y0+y1)/2:.0f} {x1:.0f} {y1:.0f}'
     f=''.join(f'<radialGradient id="au{k+3}{j}"><stop offset="0" stop-color="{c}"/><stop offset=".5" stop-color="{c}" stop-opacity=".55"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>' for j,c in enumerate(G['au'][:len(m)]))
     ci=''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{w*.8:.0f}" fill="url(#au{k+3}{j})"/>' for j,((x,y),(_,_,w,_,_)) in enumerate(zip(cen,L)))
     es=''.join(f'<g class="a-par" style="animation-delay:-{j*.6:.1f}s;animation-duration:3s">{st(x,y,s,c)}</g>' for j,(x,y,s,c) in enumerate([(28,40,8,'#FFB020'),(366,232,7,'#FF7A45'),(372,60,6,'#2DAE77'),(20,176,6,'#E8569D'),(238,226,5,'#5B3DF5'),(24,420,6,'#5B9FE8'),(374,470,7,'#FFB020'),(20,690,6,'#2DAE77'),(376,640,6,'#5B3DF5')]) if y<alto-30)
