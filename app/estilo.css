@@ -518,3 +518,14 @@ nav{grid-template-columns:repeat(5,1fr)}#bc[hidden]{display:none}
 #lugar.tres.tres:not(.solo):not([data-m=""]){background:none;transition:opacity .2s,visibility .2s;touch-action:pan-y}#lugar.tres .arte{visibility:hidden}#lugar.tres .arte *{animation:none!important}#lugar.tres .txt{animation:sube .6s .12s cubic-bezier(.2,.85,.25,1) both}
 #pas3{display:none}#lugar.tres #pas3{display:block}#pas3 button{position:absolute;top:27%;left:12px;color:var(--tinta)}#pas3 button+button{left:auto;right:12px}
 @media(max-height:680px){.cb3 p{font-size:15px;margin-top:3px}#ay3{display:none}}
+/* entrar y salir de un planeta atravesando el cristal */
+#camino.cristal{transition:none;opacity:1;animation:cristal .95s cubic-bezier(.6,.02,.25,1) both}@keyframes cristal{0%,18%{clip-path:circle(0 at var(--ox,50%) var(--oy,30%))}100%{clip-path:circle(150% at var(--ox,50%) var(--oy,30%))}}
+#camino.fuera{visibility:visible;opacity:1;transition:none;pointer-events:none;animation:fuera_ .6s cubic-bezier(.5,0,.3,1) both}@keyframes fuera_{from{clip-path:circle(130% at var(--ox,50%) var(--oy,30%))}to{clip-path:circle(0 at var(--ox,50%) var(--oy,30%))}}
+/* los planetas ganan vida con tu avance: pálidos, con aro de avance y, al terminar, dorados */
+.p3::before,.p3::after{content:'';position:absolute;inset:14.5%;border-radius:50%;pointer-events:none;opacity:0}
+.p3.pal :is(img,svg){filter:saturate(.5) brightness(1.07)}
+.p3.va_::before{opacity:1;inset:13.500%;background:conic-gradient(var(--c) var(--v),rgba(255,255,255,.75) 0);-webkit-mask:radial-gradient(closest-side,transparent 92%,#000 93.5%);mask:radial-gradient(closest-side,transparent 92%,#000 93.5%)}
+.p3.fin_::before{opacity:1;inset:7%;background:radial-gradient(closest-side,rgba(255,190,50,1) 76%,rgba(255,206,100,.55) 84%,transparent)}
+.p3.late::after{animation:late3 1s ease-out}@keyframes late3{from{opacity:.95;transform:scale(.9);box-shadow:0 0 0 7px #FFC94D}to{opacity:0;transform:scale(1.75);box-shadow:0 0 0 1px #FFC94D}}
+.est3{position:absolute;left:-20px;top:-20px;width:40px;height:40px;z-index:1200;pointer-events:none}.est3 svg{width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(190,120,10,.35))}
+.cielo3{display:block;width:calc(100% + 24px);margin:0 -12px;aspect-ratio:1;touch-action:pan-y;cursor:grab}.nom3{text-align:center;min-height:2.9em;font-size:16px;line-height:1.4;color:var(--gris);margin:-6px 0 14px}.nom3 b{display:block;font:600 19px/1.25 var(--tit);color:var(--tinta)}
