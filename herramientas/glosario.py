@@ -1,4 +1,4 @@
-"""Junta textos/glosario*.txt en contenido/glosario.json.  Renglón: término|otros nombres|definición|ejemplo ; «# n» cambia de mundo (15 = general)."""
+"""Junta textos/glosario*.txt en contenido/glosario.json.  Renglón: término|otros nombres|definición|ejemplo ; «# n» cambia de mundo (99 = general)."""
 import json,glob,unicodedata,sys
 q=lambda s:unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()
 o=[];v={};c=None
@@ -13,4 +13,6 @@ for f in sorted(glob.glob('textos/glosario*.txt')):
     o.append([p[0],p[1],p[2],p[3],c])
 o.sort(key=lambda x:(not q(x[0]).lstrip('#.')[0].isalpha(),q(x[0]).lstrip('#.')))
 json.dump(o,open('../contenido/glosario.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
-print('glosario',len(o),'términos',[sum(x[4]==k for x in o) for k in range(16)])
+print('glosario',len(o),'términos',[sum(x[4]==k for x in o) for k in range(18)])
+import re
+a=open('../app/app.js',encoding='utf-8').read();open('../app/app.js','w',encoding='utf-8').write(re.sub(r"'\d+ términos'",f"'{len(o)} términos'",a))

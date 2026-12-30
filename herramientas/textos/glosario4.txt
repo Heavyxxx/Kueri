@@ -1,0 +1,44 @@
+# 15
+Anomalía de actualización|update anomaly|Error que aparece cuando un dato está repetido y solo se corrige en algunas filas.|El teléfono de Ana está en tres filas y cambias dos.
+Borrado en cascada|cascade delete|Regla que borra también las filas que dependen de la que quitas.|Al borrar el carrito se van sus renglones.
+Borrado suave|soft delete|Marcar una fila como dada de baja en vez de quitarla.|La columna `baja` guarda la fecha.
+CHECK|restricción de valor|Regla de una columna que rechaza lo que no cumple una condición.|`precio REAL CHECK (precio > 0)`
+Bloqueo mutuo|deadlock|Dos transacciones se esperan una a la otra y ninguna avanza.|La base cancela a una para que la otra siga.
+Dimensión lenta|SCD, slowly changing dimension|Dato de contexto que cambia de vez en cuando y del que se guarda la historia.|La ciudad de Ana antes y después de mudarse.
+Diagrama entidad relación|ERD|Dibujo de las tablas y de cómo se conectan.|Una línea une clientes con pedidos.
+Formas normales|normal forms|Reglas para que cada dato viva en un solo lugar.|Primera, segunda y tercera forma.
+Índice compuesto|composite index|Índice de varias columnas, útil de izquierda a derecha.|`(cliente_id, fecha)`
+Integridad referencial|referential integrity|Garantía de que nadie apunta a una fila que no existe.|No hay pedidos de un cliente borrado.
+Migración de base|migration|Archivo con un cambio a la base, guardado en orden y en Git.|`002_agregar_correo.sql`
+Problema N+1|N+1 problem|Hacer una consulta por cada fila en vez de una sola para todas.|101 consultas para mostrar 100 pedidos.
+RPO|punto objetivo de recuperación|Cuántos datos aceptas perder si algo falla.|15 minutos.
+RTO|tiempo objetivo de recuperación|Cuánto puedes tardar en volver a funcionar.|Una hora.
+Tabla puente|junction table|Tabla en medio que une dos cosas con relación de muchos a muchos.|`inscripciones` une alumnos y materias.
+UNIQUE|valor único|Regla que prohíbe repetir un valor en una columna.|Dos usuarios no comparten correo.
+# 16
+Base de documentos|document database|Guarda cada cosa como un documento con sus propios campos.|MongoDB.
+Clave y valor|key-value|Base que da un valor a partir de una clave exacta.|Redis: `carrito:ana`
+Columnas anchas|wide-column|Base que guarda filas ordenadas dentro de particiones, para escribir sin parar.|Cassandra.
+Consistencia eventual|eventual consistency|Las copias coinciden un momento después, no de inmediato.|El contador muestra 10 y luego 11.
+Desplazamiento|offset|Número del último evento que leyó cada lector de una bitácora.|El análisis va en el 980.
+Espera exponencial|exponential backoff|Reintentar esperando cada vez el doble.|1, 2, 4 y 8 segundos.
+Hash consistente|consistent hashing|Forma de repartir datos que mueve pocos al agregar una máquina.|Un anillo con tramos.
+Índice invertido|inverted index|Lista de documentos en los que aparece cada palabra.|“pan” → documentos 1 y 2.
+Invalidar|cache invalidation|Borrar un dato de la caché porque ya cambió.|Al subir el precio se borra su clave.
+Llave de partición|partition key|Dato que decide en qué máquina vive cada fila.|El id del cliente.
+Punto caliente|hotspot|Máquina que recibe casi todo el trabajo por un mal reparto.|Repartir por fecha carga la de hoy.
+Quórum|quorum|Mayoría de copias que debe responder para confiar en el dato.|2 de 3.
+Teorema CAP|CAP theorem|Durante un corte de red hay que elegir entre ser exacto o seguir contestando.|El banco prefiere ser exacto.
+# 17
+CALCULATE|DAX CALCULATE|Función de Power BI que calcula una medida cambiando sus filtros.|`CALCULATE([Venta], ALL(tiendas))`
+Capa semántica|semantic layer|Lugar único donde viven las definiciones de los indicadores.|Todos los tableros leen la misma venta.
+Columna calculada|calculated column|Valor que se calcula una vez por renglón y se guarda.|El mes de una fecha.
+Contexto de filtro|filter context|Los filtros que se aplican a cada número de la pantalla.|Centro y marzo.
+Fatiga de alertas|alert fatigue|Dejar de hacer caso a los avisos porque llegan demasiados.|40 correos al día que nadie abre.
+Gráfica de control|control chart|Línea con límites que separan lo normal de lo raro.|Promedio más o menos 2 desviaciones.
+Medida|measure|Cálculo que se hace al momento, según lo que se esté filtrando.|El cumplimiento de la tienda elegida.
+Métrica de vanidad|vanity metric|Número que se ve bien y no ayuda a decidir.|Seguidores en redes.
+Pareto|regla 80/20|Idea de que pocos elementos explican la mayor parte del resultado.|5 % de los clientes hace 65 % de la venta.
+Seguridad por fila|RLS, row level security|Permiso que muestra a cada persona solo sus renglones.|La gerente de Norte ve Norte.
+Streamlit||Biblioteca que convierte un programa de Python en una página interactiva.|`st.metric("Venta", 100)`
+YTD|acumulado del año|Suma desde el 1 de enero hasta la fecha.|En DAX, `TOTALYTD`.

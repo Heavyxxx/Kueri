@@ -7,7 +7,7 @@ def mal(*a):
   global fallos;fallos+=1;print('FALLO',*a)
 try:
  with P() as p:
-  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--no-proxy-server']);x=b.new_context(viewport=dict(width=W,height=H),has_touch=True);g=x.new_page();g.add_init_script('window.FIJO=1');g.on('pageerror',lambda e:mal('js',e));g.set_default_timeout(5000)
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--no-proxy-server']);x=b.new_context(viewport=dict(width=W,height=H),has_touch=True);g=x.new_page();g.add_init_script('window.FIJO=1');g.on('pageerror',lambda e:mal('js',e,(e.stack or '')[:300]));g.set_default_timeout(5000)
   sh=lambda k:g.screenshot(path=f'/tmp/j{W}-{k}.png')
   def abre():
     g.goto(U,wait_until='commit');g.wait_for_timeout(700);g.click('#app',position=dict(x=20,y=20));g.wait_for_timeout(200);g.add_style_tag(content='#cz>*,.fin *,.tb td,.dice .car{animation-duration:.01s!important;animation-delay:0s!important}');g.click('#empezar');g.wait_for_timeout(400);g.keyboard.press('Escape');g.wait_for_timeout(1200);g.click('.aqui');g.wait_for_timeout(700)
@@ -17,7 +17,7 @@ try:
       g.wait_for_timeout(25)
       if g.locator('.fin').count():return k
       mix=C.get('motor')=='mix';i=g.evaluate("document.querySelector('#cz').dataset.e||''") if mix or C.get('motor') in('est','xl','git') else '';eX=next((e for e in EJ if e['id']==i),None) if mix and i else None
-      if C.get('motor') in('est','xl','git') or mix and not(eX and eX.get('mo')=='py'):
+      if C.get('motor') in('est','xl','git') or mix and not(eX and eX.get('mo') in('py','sql')):
         an=g.evaluate("document.querySelector('#cz').scrollWidth>document.querySelector('#cz').clientWidth+1")
         if an: mal('ancho',i or g.inner_text('#cz h3')[:40])
         fu=g.evaluate("[...document.querySelectorAll('.gd svg')].flatMap(s=>{const b=s.getBoundingClientRect(),t=[...s.querySelectorAll('text')].map(x=>[x.textContent,x.getBoundingClientRect()]),r=[];t.forEach(([a,p],i)=>{if(p.left<b.left-9||p.right>b.right+9)r.push('fuera: '+a);t.slice(i+1).forEach(([c,q])=>{if(Math.min(p.right,q.right)-Math.max(p.left,q.left)>2&&Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top)>5)r.push('encima: '+a+' / '+c)})});return r})")
@@ -106,7 +106,7 @@ try:
           i=next(i for i in S if i not in u and r.startswith(e['bl'][i]) and (not py or r[len(e['bl'][i]):][:1] in('','\n')));u.add(i);g.locator('#pi .hielo').nth(i).click();r=r[len(e['bl'][i]):].lstrip('\n') if py else r[len(e['bl'][i]):].strip()
       elif 'op' in e:
         for o in e['op']:
-          ok=n1(e['q'].replace('___',o))==n1(e['sol']) if e['tipo']=='completar' else (o==(e.get('fijo') or g.evaluate('x=>KPY.prog(x,x.sol).sale.trimEnd()',e))) if C.get('motor')=='py' or eX else g.evaluate("([x,o,d])=>{if(x.fijo)return x.fijo==o;const s=KSQL.exec(x.sol,d);return ({filas:''+s.filas.length,columnas:''+s.cols.length,valores:s.filas.map(f=>f[0]).join(', '),titulos:s.cols.join(', ')})[x.mide]==o}",[e,o,C.get('datos')])
+          ok=n1(e['q'].replace('___',o))==n1(e['sol']) if e['tipo']=='completar' else (o==(e.get('fijo') or g.evaluate('x=>KPY.prog(x,x.sol).sale.trimEnd()',e))) if C.get('motor')=='py' or eX and eX.get('mo')=='py' else g.evaluate("([x,o,d])=>{if(x.fijo)return x.fijo==o;const s=KSQL.exec(x.sol,d);return ({filas:''+s.filas.length,columnas:''+s.cols.length,valores:s.filas.map(f=>f[0]).join(', '),titulos:s.cols.join(', ')})[x.mide]==o}",[e,o,C.get('datos')])
           if ok:g.locator('#pi .hielo').nth(g.locator('#pi .hielo').all_text_contents().index(o)).click();break
       else:g.fill('#ta',e['sol'])
       if foto and e['id'] in foto:g.wait_for_timeout(250);sh(e['id'])

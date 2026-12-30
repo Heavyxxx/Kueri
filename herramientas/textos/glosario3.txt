@@ -128,7 +128,7 @@ Datos abiertos|open data|Datos publicados para que cualquiera los use.|Los del I
 Ultrafalso|deepfake|Imagen, audio o video creado con IA que hace parecer que alguien dijo o hizo algo.|
 Patrón oscuro|dark pattern|Diseño que te empuja a aceptar algo que no querías.|Esconder el botón de rechazar.
 Huella de carbono de la IA|carbon footprint|Emisiones por la energía que se usa al entrenar y usar modelos.|
-# 15
+# 99
 Ciencia de datos|data science|Disciplina que combina estadística, programación y conocimiento de un tema para aprender de los datos y predecir.|
 Análisis de datos|data analysis|Examinar datos para responder preguntas y apoyar decisiones.|
 Analista de datos|data analyst|Responde preguntas de una organización con datos y las comunica con claridad.|

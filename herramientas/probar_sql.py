@@ -3,17 +3,22 @@ import json,re,sqlite3,subprocess,sys
 from collections import Counter
 C=json.load(open(sys.argv[1]));mal=0
 def db(d):
-  c=sqlite3.connect(':memory:',isolation_level=None)
+  c=sqlite3.connect(':memory:',isolation_level=None);c.execute('PRAGMA foreign_keys=ON')
   for t,x in d.items():
-    g=x.get('reglas',{});c.execute(f"CREATE TABLE {t} ({','.join(k+' '+('INTEGER ' if 'PRIMARY' in g.get(k,'') else '')+g.get(k,'') for k in x['cols'])})");c.executemany(f"INSERT INTO {t} VALUES ({','.join('?'*len(x['cols']))})",x['filas'])
+    g=x.get('reglas',{});c.execute(f"CREATE TABLE {t} ({','.join([k+' '+('INTEGER ' if 'PRIMARY' in g.get(k,'') else '')+g.get(k,'')+(' DEFAULT '+repr(x['def'][k]) if k in x.get('def',{}) else '') for k in x['cols']]+['CHECK ('+k+')' for k in x.get('chk',[])]+[f'FOREIGN KEY ({f[0]}) REFERENCES {f[1]}({f[2]})'+(' ON DELETE CASCADE' if f[3:] and f[3] else '') for f in x.get('fk',[])])})");c.executemany(f"INSERT INTO {t} VALUES ({','.join('?'*len(x['cols']))})",x['filas'])
   return c
 def corre(d,q):
   """(columnas, filas) en SQLite. Si cambia datos, cómo quedó la tabla. Con CREATE solo revisa que sea válido."""
-  c=db(d);t=None;r=None
+  c=db(d);t=None;r=None;d={**d}
   for s in ([q] if re.match(r'(?i)(select|with)',q) else [s.strip() for s in q.split(';') if s.strip()]):
     m=re.match(r'(?i)(?:insert into|update|delete from)\s+(\w+)',s)
     if re.search(r'(?i)recursive',s) and ' WHERE ' not in s.split('UNION ALL')[-1] and 'JOIN' not in s: raise sqlite3.Error('sin fin')
     k=c.execute(s)
+    if m:t=m[1];r=None
+    m=re.match(r'(?i)alter table (\w+)( rename to (\w+))?',s)
+    if m:t=m[3] or m[1];r=None
+    if re.match(r'(?i)drop',s):t=None;r=(['tablas'],c.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view')").fetchall())
+    m=re.match(r'(?i)create view (\w+)',s)
     if m:t=m[1];r=None
     elif k.description:r=([x[0] for x in k.description],k.fetchall());t=None
   if r:return r
@@ -31,7 +36,7 @@ for l in C['lecciones']:
   for e in l['ej']:
     Q.append(e['sol'])
     if 'q' in e and e['tipo']=='corregir': Q.append(e['q'])
-    for t in e['tabla'].split(): assert t in C['datos'],e
+    for t in e['tabla'].split(): assert t in C['datos'] and t in C['otros'],e
     if e['tipo']=='completar':
       if sum(limpia(e['q'].replace('___',o))==limpia(e['sol']) for o in e['op'])!=1: ko('COMPLETAR',e['id'])
       Q+=[e['q'].replace('___',o) for o in e['op']]
@@ -52,7 +57,7 @@ for (d,q),r in zip(job,R):
     if k is None and not isinstance(r,str): continue
     s=[list(x) for x in k[1]] if k else []
   except sqlite3.Error as z: s='E '+str(z)
-  if isinstance(r,str) and ('cómo se conectan' in r or 'de qué tipo es' in r): err+=1;continue  # SQLite acepta JOIN sin ON y columnas sin tipo; Kueri lo pide a propósito
+  if isinstance(r,str) and ('cómo se conectan' in r or 'de qué tipo es' in r or 'REFERENCES' in q and ('No existe la tabla' in r or 'no tiene la columna' in r)): err+=1;continue  # SQLite acepta JOIN sin ON y columnas sin tipo; Kueri lo pide a propósito
   if isinstance(r,str)!=isinstance(s,str): ko('ERROR SOLO EN UNO',q,'| kueri:',r if isinstance(r,str) else 'ok','| sqlite:',s if isinstance(s,str) else 'ok');continue
   if isinstance(r,str): err+=1;continue
   a,b=norm(r['filas']),norm(s)

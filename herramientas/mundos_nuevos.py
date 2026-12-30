@@ -1,0 +1,84 @@
+"""Galaxias 4 en adelante: dibuja sus planetas, los pone en index.html y registra sus niveles.  Uso: python3 mundos_nuevos.py
+Un mundo aparece solo cuando sus tres paquetes existen en contenido/."""
+import json,os,re,math
+R=os.path.dirname(os.path.abspath(__file__))+'/../'
+r_=lambda x,y,w,h,c,q=0,**k: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{q}" fill="{c}"'+''.join(f' {a.replace("_","-")}="{b}"' for a,b in k.items())+'/>'
+P=lambda d,c,**k: f'<path d="{d}" fill="{c}"'+''.join(f' {a.replace("_","-")}="{b}"' for a,b in k.items())+'/>'
+l_=lambda d,c,w,**k: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"'+''.join(f' {a.replace("_","-")}="{b}"' for a,b in k.items())+'/>'
+c_=lambda x,y,r,c: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
+an=lambda k,d,s: f'<g class="{k}" style="animation-delay:-{d}s">{s}</g>'
+nube=lambda x,y,s,o=1: f'<g transform="translate({x} {y}) scale({s})" fill="#fff" opacity="{o}"><circle cx="-20" r="15"/><circle cy="-9" r="21"/><circle cx="23" r="16"/><rect x="-35" y="-2" width="74" height="18" rx="9"/></g>'
+def planeta(id,cielo,borde,aro,escena):
+  return f'''<svg aria-hidden="true" viewBox="16 72 480 368" style="animation-delay:-{len(id)*.7:.1f}s"><defs><linearGradient id="s{id}" x2="0" y2="1"><stop offset="0" stop-color="{cielo[0]}"/><stop offset="1" stop-color="{cielo[1]}"/></linearGradient><radialGradient id="r{id}"><stop offset="0" stop-color="{borde[0]}" stop-opacity="0"/><stop offset=".78" stop-color="{borde[0]}" stop-opacity=".08"/><stop offset=".93" stop-color="{borde[0]}" stop-opacity=".5"/><stop offset="1" stop-color="{borde[1]}"/></radialGradient></defs><g transform="rotate(-12 256 306)"><path d="M26 306A230 48 0 0 1 486 306" fill="none" stroke="{aro[0]}" stroke-width="10" stroke-linecap="round"/></g><circle cx="256" cy="256" r="176" fill="url(#s{id})"/><clipPath id="w{id}"><circle cx="256" cy="256" r="175"/></clipPath><g clip-path="url(#w{id})">{escena}</g><circle cx="256" cy="256" r="176" fill="url(#r{id})"/><path d="M122 196A150 150 0 0 1 214 112" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".88"/><circle cx="108" cy="228" r="7" fill="#fff" opacity=".88"/><g transform="rotate(-12 256 306)"><path d="M26 306A230 48 0 0 0 486 306" fill="none" stroke="{aro[1]}" stroke-width="11" stroke-linecap="round"/></g></svg>'''
+# Bases de datos: tres muebles de gavetas unidos entre sí, en un valle claro
+def mueble(x,y,w,cs,h=34):
+  n=len(cs);o=r_(x-6,y-10,w+12,12,'#6D5A3B',5)+r_(x,y,w,n*h+8,'#8A7350',4)+P(f'M{x+w*.72} {y}H{x+w}V{y+n*h+8}H{x+w*.72}Z','#755F3F')
+  for i,c in enumerate(cs):
+    yy=y+6+i*h;o+=r_(x+6,yy,w-12,h-5,c,5)+P(f'M{x+w*.72} {yy}H{x+w-11}Q{x+w-6} {yy} {x+w-6} {yy+5}V{yy+h-10}Q{x+w-6} {yy+h-5} {x+w-11} {yy+h-5}H{x+w*.72}Z','#000',opacity='.09')+r_(x+w/2-10,yy+h/2-6,20,6,'#fff',3,opacity='.92')
+  return o
+bases=(c_(352,150,24,'#FFCF6B')+an('a-des',0,nube(168,160,.62))+an('a-des',2,nube(330,196,.42,.8))
+ +P('M40 372C110 372 112 268 176 268S246 372 312 372Z','#CBDCA0')+P('M230 372C300 372 304 252 372 252S446 372 512 372Z','#B9CF8C')
+ +mueble(204,176,104,['#E58A5E','#F2B64C','#5DA9A0','#F6EBD2','#7F93CF'],36)
+ +mueble(112,268,72,['#F6EBD2','#5DA9A0','#E58A5E'],30)+mueble(330,262,74,['#F2B64C','#7F93CF','#F6EBD2'],32)
+ +l_('M148 252C150 214 176 204 196 204','#5F7A1F',5,stroke_dasharray='.1 11')+l_('M316 200C346 202 366 218 367 246','#5F7A1F',5,stroke_dasharray='.1 11')+c_(148,254,7,'#5F7A1F')+c_(367,248,7,'#5F7A1F')
+ +an('a-lat',.4,'<g fill="none" stroke="#FFB020" stroke-width="9" stroke-linecap="round"><circle cx="256" cy="130" r="13"/><path d="M269 130H304M292 130V142M303 130V140"/></g>')
+ +P('M60 372Q160 356 256 366T470 358V460H60Z','#93B565')+P('M50 402Q180 384 300 398T480 392V460H50Z','#6F9445')
+ +''.join(P(f'M{x} {y}q-9 -16 0 -26q9 10 0 26Z','#4F7330') for x,y in[(96,392),(108,398),(420,386),(408,392)]))
+# NoSQL: islas flotantes, cada una con una forma distinta de guardar
+def isla(x,y,w,c='#C98A5A'): return P(f'M{x-w} {y}Q{x-w*.5} {y+w*.62} {x} {y+w*.95}Q{x+w*.5} {y+w*.62} {x+w} {y}Z',c)+P(f'M{x} {y+w*.95}Q{x+w*.5} {y+w*.62} {x+w} {y}H{x+w*.2}Z','#000',opacity='.1')+f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{w*.2:.0f}" fill="#7FBF8E"/>'
+hoja=lambda x,y,c: f'<g transform="translate({x} {y}) rotate(-6)">'+r_(-27,-66,54,68,'#fff',6)+P('M12 -66H21Q27 -66 27 -60V-52Z',c)+''.join(r_(-19,-54+i*13,w,6,c,3,opacity='.75') for i,w in enumerate((22,36,30,16)))+'</g>'
+nosql=(an('a-des',1,nube(180,140,.55))+an('a-des',3,nube(356,330,.6,.85))+an('a-des',0,nube(120,340,.7,.8))+c_(150,196,17,'#FFC46B')
+ +an('a-lat',0,isla(256,250,66)+hoja(236,246,'#D9713A')+hoja(276,252,'#4C93B0'))
+ +an('a-lat',.8,isla(148,304,50,'#B97B52')+''.join(r_(118,266+i*13-8,26,10,'#5B6CC4',4)+r_(148,266+i*13-8,34,10,'#F2B64C',4) for i in range(3)))
+ +an('a-lat',1.6,isla(364,206,52,'#B97B52')+l_('M338 178L364 146L392 176L364 196ZM364 146V196','#8A4B2C',4)+c_(338,178,11,'#D9713A')+c_(364,144,13,'#5B6CC4')+c_(392,176,11,'#46A38F')+c_(364,197,9,'#F2B64C'))
+ +an('a-lat',2.2,isla(330,362,46)+r_(302,322,14,38,'#46A38F',4)+r_(320,304,14,56,'#5B6CC4',4)+r_(338,330,14,30,'#F2B64C',4)+r_(356,314,8,46,'#D9713A',4)))
+# Tableros: una sala de mando con su pantalla sobre una loma, y dos pantallas chicas flotando
+panta=lambda x,y,w,h,inner:r_(x-5,y-5,w+10,h+10,'#4C5488',12)+r_(x,y,w,h,'#FFFFFF',8)+inner
+tableros=(an('a-des',0,nube(160,146,.55))+an('a-des',2,nube(362,232,.5,.85))+c_(352,142,18,'#FFCF6B')
+ +P('M40 372C116 372 118 282 184 282S250 372 320 372Z','#C6CFF0')+P('M226 372C300 372 302 268 372 268S446 372 512 372Z','#B2BDE8')
+ +r_(246,308,20,52,'#6B73AB')+r_(214,352,84,12,'#4C5488',6)
+ +panta(168,176,176,124,r_(168,176,176,22,'#E9ECFA',8)+c_(182,187,4,'#E5688A')+c_(195,187,4,'#F2B64C')+c_(208,187,4,'#5DA9A0')
+  +''.join(r_(180+i*17,286-a,11,a,c,3) for i,(a,c) in enumerate([(28,'#C9D0F0'),(44,'#C9D0F0'),(36,'#C9D0F0'),(66,'#E8743B')]))
+  +l_('M260 262L280 244L298 252L330 218','#3E8F88',6)+c_(330,218,7,'#3E8F88')+r_(260,276,70,8,'#E3E7F7',4)+r_(260,276,46,8,'#5B6CC4',4))
+ +an('a-lat',.6,panta(104,232,52,44,l_('M112 262A18 18 0 0 1 148 262','#E3E7F7',7)+l_('M112 262A18 18 0 0 1 137 245','#46A38F',7)+c_(130,262,4,'#4C5488')))
+ +an('a-lat',1.4,panta(356,298,50,40,''.join(r_(363,306+i*9,w,5,c,2.5) for i,(w,c) in enumerate([(36,'#E8743B'),(26,'#9DA8DE'),(18,'#C9D0F0')]))))
+ +P('M60 374Q160 356 256 366T470 358V460H60Z','#8FA0DA')+P('M50 404Q180 386 300 400T480 394V460H50Z','#6E80C6')
+ +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(96,388,'#4F9C86'),(110,394,'#3F8571'),(396,384,'#4F9C86'),(412,390,'#3F8571')]))
+# posiciones: x, y, ancho del planeta; x, y del nombre (en 390 de ancho)
+LUG=[(66,4,278,205,176),(-16,262,244,106,450),(150,404,252,276,600),(-20,560,244,102,750),(152,690,244,274,880)]
+LUG2=[(66,4,290,211,176),(4,300,290,149,430)]   # con dos mundos caben más grandes
+GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2','#CDE6DA','#E3DCF5'],es='#D8B46A',mundos=[
+ dict(i=15,n='Bases de datos',c='#5F7A1F',r='SQL',t='Diseña dónde y cómo se guardan los datos para que no fallen.',id='bases',pre='bd',nom=['Bases básicas','Bases intermedias','Bases avanzadas'],pide='sql-basico',tema=['talavera','panal','hacienda'],
+  svg=planeta('bas',['#FCFDF0','#E2EDBE'],['#A9BF62','#5F7A1F'],['#E6EFC4','#F0A63C'],bases)),
+ dict(i=16,n='NoSQL',c='#A2491B',r='Bases de datos',t='Documentos, claves, grafos y otras formas de guardar datos.',id='nosql',pre='nos',nom=['NoSQL básico','NoSQL intermedio','NoSQL avanzado'],pide='bases-basico',tema=['bazar','trajinera','archipielago'],
+  svg=planeta('nos',['#FFF9F0','#FBDDC2'],['#E3A574','#B4602C'],['#FBE3CD','#5BA7C4'],nosql)),
+ dict(i=17,n='Tableros',c='#4650A0',r='Visualización',t='Convierte datos en una pantalla que ayuda a decidir.',id='tableros',pre='tab',nom=['Tableros básicos','Tableros intermedios','Tableros avanzados'],pide='sql-basico',tema=['reloj','invernadero','planetario'],
+  svg=planeta('tab',['#F8F9FF','#DDE3FA'],['#97A4E0','#4F5CB0'],['#DCE2FA','#F08A4B'],tableros))])]
+st=lambda x,y,s,c: P(f'M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}Z',c)
+def main():
+  h=open(R+'index.html').read();a=open(R+'app/app.js').read();I=json.load(open(R+'contenido/indice.json'));cu=[]
+  viejo=[z for z in I['niveles'] if z['mundo']<15];nuevo=[];sec='';M=json.loads(re.search(r'const M=(\[.*?\]),GN=',a).group(1))[:15];GN=['Fundamentos','Análisis','Avanzado']
+  for k,G in enumerate(GAL):
+    m=[x for x in G['mundos'] if all(os.path.exists(R+f"contenido/{x['id']}-{v}.json") for v in('basico','intermedio','avanzado'))]
+    if not m: continue
+    GN.append(G['n']);L=LUG2 if len(m)==2 else LUG[:len(m)];alto=round(L[-1][1]+L[-1][2]*.767+70);cen=[(x+w/2,y+w*.383) for x,y,w,_,_ in L];ca=f'M{cen[0][0]:.0f} {cen[0][1]:.0f}'
+    for (x0,y0),(x1,y1) in zip(cen,cen[1:]): ca+=f'Q{(x0+x1)/2+(40 if x1<x0 else -40):.0f} {(y0+y1)/2:.0f} {x1:.0f} {y1:.0f}'
+    f=''.join(f'<radialGradient id="au{k+3}{j}"><stop offset="0" stop-color="{c}"/><stop offset=".5" stop-color="{c}" stop-opacity=".55"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>' for j,c in enumerate(G['au'][:len(m)]))
+    ci=''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{w*.8:.0f}" fill="url(#au{k+3}{j})"/>' for j,((x,y),(_,_,w,_,_)) in enumerate(zip(cen,L)))
+    es=''.join(f'<g class="a-par" style="animation-delay:-{j*.6:.1f}s;animation-duration:3s">{st(x,y,s,c)}</g>' for j,(x,y,s,c) in enumerate([(28,40,8,'#FFB020'),(366,232,7,'#FF7A45'),(372,60,6,'#2DAE77'),(20,176,6,'#E8569D'),(238,226,5,'#5B3DF5'),(24,420,6,'#5B9FE8'),(374,470,7,'#FFB020'),(20,690,6,'#2DAE77'),(376,640,6,'#5B3DF5')]) if y<alto-30)
+    sec+=f'<section class="gal" aria-label="Galaxia {G["n"]}"><div class="mapa" style="aspect-ratio:390/{alto}"><svg class="fondo" aria-hidden="true" viewBox="0 0 390 {alto}"><defs>{f}</defs>{ci}'+(f'<path d="{ca}" fill="none" stroke="#7F78BE" stroke-width="3.50" stroke-linecap="round" stroke-dasharray=".1 11"/>' if len(m)>1 else '')+es+'</svg>'
+    for j,(w,(x,y,an_,tx,ty)) in enumerate(zip(m,L)):
+      q=lambda v:f'{v/3.9:.2f}cqw'
+      sec+=f'''<button class="mundo" data-i="{w['i']}" aria-label="{w['n']}" style="--c:{w['c']};--n:{j}"><span class="pl" style="left:{q(x)};top:{q(y)};width:{q(an_)}">{w['svg']}</span><span class="tx" style="left:{q(tx)};top:{q(y+an_*.767)}"><b>{w['n']}</b></span></button>\n'''
+      l=[len(json.load(open(R+f"contenido/{w['id']}-{v}.json"))['lecciones'])-1 for v in('basico','intermedio','avanzado')]
+      M.append(dict(n=w['n'],c=w['c'],r=w['r'],l=l,t=w['t']));assert len(M)-1==w['i']
+      for v,niv in enumerate(('basico','intermedio','avanzado')): nuevo.append(dict(id=f"{w['id']}-{niv}",pre=f"{w['pre']}-{'bia'[v]}-",mundo=w['i'],nivel=v,nombre=w['nom'][v],tema=w['tema'][v],archivo=f"{w['id']}-{niv}.json",pide=w['pide'] if v==0 else f"{w['id']}-{('basico','intermedio')[v-1]}"))
+    sec+='</div></section>'
+  h=re.sub(r'<!--NUEVAS-->.*?<!--/NUEVAS-->','',h,flags=re.S);i=h.index('<div class="vista" data-v="1"');j=h.rindex('</section>',0,i)+10
+  h=h[:j]+'<!--NUEVAS-->'+sec+'<!--/NUEVAS-->'+h[j:]
+  I['niveles']=viejo+nuevo;n=sum(sum(x['l']) for x in M);e=sum(len(l['ej']) for z in I['niveles'] for l in json.load(open(R+'contenido/'+z['archivo']))['lecciones'])
+  # los números de la portada salen de contar el contenido
+  i=h.index('class="nums"');k=h.index('preguntas',i);b=h[i:k];v=iter([str(len(M)),f'+{n//100*100:,}',f'+{e//100*100:,}']);nb=re.sub(r'<b>[^<]*</b>',lambda _:f'<b>{next(v)}</b>',b);assert next(v,None) is None;h=h[:i]+nb+h[k:]
+  a=re.sub(r'const M=\[.*?\],GN=\[.*?\]',lambda _:'const M='+json.dumps(M,ensure_ascii=False)+',GN='+json.dumps(GN,ensure_ascii=False),a,count=1,flags=re.S)
+  open(R+'index.html','w').write(h);open(R+'app/app.js','w').write(a);open(R+'contenido/indice.json','w').write('{"niveles": [\n '+',\n '.join(json.dumps(z,ensure_ascii=False) for z in I['niveles'])+'\n]}\n');print(len(M),'mundos',n,'lecciones',e,'ejercicios')
+if __name__=='__main__': main()

@@ -43,5 +43,14 @@
  {"id": "ia-avanzado", "pre": "ia-a-", "mundo": 13, "nivel": 2, "nombre": "IA generativa avanzada", "tema": "volcan", "archivo": "ia-avanzado.json", "pide": "ia-intermedio"},
  {"id": "etica-basico", "pre": "eti-b-", "mundo": 14, "nivel": 0, "nombre": "Ética básica", "tema": "fogata", "archivo": "etica-basico.json", "pide": "sql-basico"},
  {"id": "etica-intermedio", "pre": "eti-i-", "mundo": 14, "nivel": 1, "nombre": "Ética intermedia", "tema": "puente", "archivo": "etica-intermedio.json", "pide": "etica-basico"},
- {"id": "etica-avanzado", "pre": "eti-a-", "mundo": 14, "nivel": 2, "nombre": "Ética avanzada", "tema": "ahuehuete", "archivo": "etica-avanzado.json", "pide": "etica-intermedio"}
+ {"id": "etica-avanzado", "pre": "eti-a-", "mundo": 14, "nivel": 2, "nombre": "Ética avanzada", "tema": "ahuehuete", "archivo": "etica-avanzado.json", "pide": "etica-intermedio"},
+ {"id": "bases-basico", "pre": "bd-b-", "mundo": 15, "nivel": 0, "nombre": "Bases básicas", "tema": "talavera", "archivo": "bases-basico.json", "pide": "sql-basico"},
+ {"id": "bases-intermedio", "pre": "bd-i-", "mundo": 15, "nivel": 1, "nombre": "Bases intermedias", "tema": "panal", "archivo": "bases-intermedio.json", "pide": "bases-basico"},
+ {"id": "bases-avanzado", "pre": "bd-a-", "mundo": 15, "nivel": 2, "nombre": "Bases avanzadas", "tema": "hacienda", "archivo": "bases-avanzado.json", "pide": "bases-intermedio"},
+ {"id": "nosql-basico", "pre": "nos-b-", "mundo": 16, "nivel": 0, "nombre": "NoSQL básico", "tema": "bazar", "archivo": "nosql-basico.json", "pide": "bases-basico"},
+ {"id": "nosql-intermedio", "pre": "nos-i-", "mundo": 16, "nivel": 1, "nombre": "NoSQL intermedio", "tema": "trajinera", "archivo": "nosql-intermedio.json", "pide": "nosql-basico"},
+ {"id": "nosql-avanzado", "pre": "nos-a-", "mundo": 16, "nivel": 2, "nombre": "NoSQL avanzado", "tema": "archipielago", "archivo": "nosql-avanzado.json", "pide": "nosql-intermedio"},
+ {"id": "tableros-basico", "pre": "tab-b-", "mundo": 17, "nivel": 0, "nombre": "Tableros básicos", "tema": "reloj", "archivo": "tableros-basico.json", "pide": "sql-basico"},
+ {"id": "tableros-intermedio", "pre": "tab-i-", "mundo": 17, "nivel": 1, "nombre": "Tableros intermedios", "tema": "invernadero", "archivo": "tableros-intermedio.json", "pide": "tableros-basico"},
+ {"id": "tableros-avanzado", "pre": "tab-a-", "mundo": 17, "nivel": 2, "nombre": "Tableros avanzados", "tema": "planetario", "archivo": "tableros-avanzado.json", "pide": "tableros-intermedio"}
 ]}

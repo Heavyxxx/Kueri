@@ -23,8 +23,8 @@ with P() as p:
   def toca(s,k=0,ms=1100): g.locator(s).nth(k).click();g.wait_for_timeout(ms)
   toca('#empezar',ms=3000);ve('mapa','mundos 0 1');f()
   toca('nav button',3);ve('cielo','mundos 3 2');f();g.evaluate("document.querySelector('.vista[data-v=\"3\"] .hoja').scrollTop=9999");g.wait_for_timeout(200);f()
-  num=g.evaluate("[0,1,2].map(i=>document.getElementById('g'+i).textContent)");print(num)
-  tot=[0,0,0]
+  num=g.evaluate("[0,1,2,3].map(i=>document.getElementById('g'+i).textContent)");print(num)
+  tot=[0]*4
   for z in json.load(open(R+'/contenido/indice.json'))['niveles']: tot[z['mundo']//5]+=len(json.load(open(R+'/contenido/'+z['archivo']))['lecciones'])-1
   if [int(x.split(' de ')[1].split()[0]) for x in num]!=tot: mal+=1;print('MAL totales',tot)
   at();ve('regresa de cielo al mapa','mundos 0 1')
@@ -42,7 +42,7 @@ with P() as p:
   g.wait_for_timeout(1500);f();at();ve('regresa del final','mundos 0 camino 2')
   at();ve('regresa al mapa','mundos 0 1')
   at();ve('avisa antes de salir','mundos 0 aviso 0');f()
-  g.locator('#tit').click();g.wait_for_timeout(400);ve('siguió en el juego','mundos 0 1')
+  g.locator('#tit').click();g.wait_for_timeout(400);ve('todas las galaxias','mundos 0 2');f();at();ve('cierra las galaxias','mundos 0 1')
   toca('nav button',2);g.locator('.pt').nth(0).click();g.wait_for_timeout(900);f();at();at();ve('práctica y regreso doble','mundos 0 1')
   toca('nav button',1);toca('#tren button',1,1000);toca('#va');at();ve('ruta, mundo, camino y regreso','mundos 1 2')
   toca('#tren button',0,1000);toca('#sale');ve('cerrar con la X empareja','mundos 1 2')

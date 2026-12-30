@@ -37,3 +37,7 @@ python3 jugar.py 390 844     # juega todos los niveles en un navegador
 ## Avance
 
 Se guarda en el dispositivo de cada persona. Si borra los datos del navegador, se pierde.
+
+## Galaxias nuevas
+`herramientas/mundos_nuevos.py` dibuja los planetas de la cuarta galaxia en adelante, los pone en `index.html`, registra sus niveles y cuenta los números de la portada. Un mundo aparece solo cuando sus tres paquetes existen.
+`dibujos_nuevos.py` tiene los paisajes de sus caminos y `fondo.py` agrega las explicaciones de «Entender mejor» desde `textos/fondo*.txt`.

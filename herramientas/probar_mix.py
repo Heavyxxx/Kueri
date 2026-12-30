@@ -1,14 +1,14 @@
 """Niveles que mezclan código, tablas y gráficas: separa cada parte y la revisa con su propia prueba."""
 import json,sys,subprocess,tempfile,re
 C=json.load(open(sys.argv[1]));mal=0;ids=set();tot={}
-for m,pr in(('py','probar_py.py'),('est','probar_est.py'),('xl','probar_xl.py')):
+for m,pr in(('py','probar_py.py'),('est','probar_est.py'),('xl','probar_xl.py'),('sql','probar_sql.py')):
   L=[]
   for l in C['lecciones']:
     x=dict(id=l['id'],nombre=l['nombre'],intro=[i for i in l['intro'] if i.get('mo')==m],ej=[e for e in l['ej'] if e.get('mo')==m and e['tipo']!='marcar'])
     if x['intro'] or x['ej']: L.append(x)
   for e in(e for x in L for e in x['ej']): ids.add(e['id'])
   if not L: continue
-  f=tempfile.NamedTemporaryFile('w',suffix='.json',delete=False);json.dump(dict(motor=m,teclas=C.get('teclas'),lecciones=L),f);f.close()
+  f=tempfile.NamedTemporaryFile('w',suffix='.json',delete=False);json.dump(dict(motor=m,teclas=C.get('teclas'),datos=C.get('datos'),otros=C.get('otros'),lecciones=L),f);f.close()
   p=subprocess.run([sys.executable,pr,f.name],capture_output=True,text=True);o=[x for x in p.stdout.strip().split('\n') if 'workbook-note' not in x]
   tot[m]=o[-1]
   if p.returncode: mal+=1;print('\n'.join(o)[-9000:],p.stderr[-1500:])
