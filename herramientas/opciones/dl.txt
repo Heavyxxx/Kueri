@@ -1,0 +1,180 @@
+dl-b-1-3|El programador, con ejemplos
+dl-b-1-6|Que es muy difícil
+dl-b-3-5|La dobla un poco
+dl-b-4-4|0.1
+dl-b-5-3|1.0
+dl-b-5-6|Árbol de decisión
+dl-b-6-3|Más vueltas de entrenar
+dl-b-7-4|Guardan muchos más datos que las otras
+dl-b-8-1|Una suma de dos números
+dl-b-8-5|Quitar la activación de todas
+dl-b-8-6|El programador, con una lista
+dl-b-9-4|Empeoró un poco
+dl-b-9-6|Da igual, porque aciertan lo mismo las dos
+dl-b-10-1|Hacia arriba: lo sumas
+dl-b-10-4|Aprende mejor y termina mucho más rápido
+dl-b-12-1|10 pesos por km y 3 de banderazo
+dl-b-12-5|Paso
+dl-b-12-6|Quitar el año
+dl-b-13-1|Aprende mucho más rápido
+dl-b-13-3|rng.normal(size=(2, 4)) * 0.5
+dl-b-13-6|Sí, siempre, desde cero
+dl-b-16-6|Da un error de formas
+dl-b-17-5|for i in range(10):
+dl-b-18-6|Para que la red aprenda más rápido
+dl-b-19-6|Una red mucho más rápida
+dl-b-20-3|El programa marca error
+dl-b-20-4|La pérdida sube cada vez más
+dl-b-21-2|CrossEntropyLossMSE
+dl-b-21-6|Se aplica una vez y aprende mejor
+dl-b-22-1|20
+dl-b-22-4|Funciona, porque son tres
+dl-b-22-6|Mediana
+dl-b-23-3|Para que sea más difícil
+dl-b-23-6|El número de épocas
+dl-b-24-3|Memorizó: menos neuronas o más datos
+dl-b-24-4|Calcula los aciertos del examen
+dl-b-jefe-2|BCEWithLogits
+dl-b-jefe-5|Está bien así, 64% ya es suficiente
+dl-i-1-5|Funciona igual que con nn.ModuleList
+dl-i-2-6|Es un error de la versión de PyTorch
+dl-i-3-1|SGD con lr = 10
+dl-i-3-2|PyTorch lo congeló solo
+dl-i-5-1|Aprende más rápido
+dl-i-5-2|No, pone puros ceros al inicio
+dl-i-5-5|No, nunca: la red no aprendería
+dl-i-6-2|Porque nunca se apaga para nadie
+dl-i-6-3|Ya aprendió todo lo suyo
+dl-i-6-5|Después de step y antes de backward
+dl-i-7-1|Al final de toda la red
+dl-i-7-2|Puros ceros en su lugar
+dl-i-7-4|Todas las redes juntas
+dl-i-7-6|Perfecto: con menos es más exacto
+dl-i-8-3|Sí: siempre mejora el examen final
+dl-i-8-6|Sí: ahí ayuda más
+dl-i-9-2|Bagging
+dl-i-9-4|Aprende mejor y no memoriza
+dl-i-10-4|Se ajusta sola y sigue
+dl-i-10-5|La fecha y el nombre de quien entrenó el modelo
+dl-i-10-6|Que pese demasiado
+dl-i-11-1|0, porque apenas empieza
+dl-i-11-3|El modelo es buenísimo
+dl-i-11-5|Está bien: las formas coinciden
+dl-i-12-4|Es la misma foto de siempre
+dl-i-13-1|En las cuatro esquinas
+dl-i-13-6|Cambia por completo
+dl-i-14-2|Los dibuja un experto
+dl-i-14-3|Colores fuertes
+dl-i-14-5|Oscurece toda la foto
+dl-i-15-6|La foto original, pero más grande
+dl-i-16-5|Se quedan igual
+dl-i-17-4|Repite todo lo que se dijo ahí
+dl-i-17-5|Que la red aprenda más rápido
+dl-i-18-5|En la primera convolución
+dl-i-18-6|Sí lo aplana, junto con todo
+dl-i-19-2|Unos cien, por si acaso
+dl-i-19-5|“No sé”, porque nunca vio una igual
+dl-i-20-1|Sí: siempre ayuda tener más fotos
+dl-i-20-2|Sí: así aprende más
+dl-i-20-4|Sí: así son más fotos para medir
+dl-i-20-6|500 versiones
+dl-i-21-1|Entrenar una desde cero, con más vueltas
+dl-i-21-4|Borrar todo y entrenar otra vez desde el inicio
+dl-i-21-6|Cuántas personas lo han descargado ya
+dl-i-22-1|Da puros ceros
+dl-i-22-4|Sí: PyTorch rellena lo que falta
+dl-i-23-1|Es más listo de lo normal
+dl-i-23-2|Dejarlo así, porque acierta mucho
+dl-i-23-4|Entrenándola otra vez con más épocas
+dl-i-23-5|Solo el 94%, para no meterle dudas
+dl-i-24-1|Se inventa un número nuevo
+dl-i-24-3|Para que el archivo pese un poco más
+dl-i-24-4|Sí, porque 4 es mayor
+dl-i-24-6|La ignora y sigue leyendo
+dl-i-25-2|(8, 64, 20)
+dl-i-25-5|Un diccionario de sinónimos que ya trae
+dl-i-25-6|Al total de la venta de cada día
+dl-i-26-2|Sí: tienen comas distintas
+dl-i-26-4|No: un cero no cambia nada
+dl-i-26-6|Contra nada, es la única
+dl-i-27-1|El error de la red
+dl-i-27-2|Sí: cada palabra tiene los suyos
+dl-i-27-5|Fotos sueltas y logotipos chicos
+dl-i-27-6|Tienen muchísimos más pesos que otras
+dl-i-28-2|La memoria se borra
+dl-i-28-3|Subir a 1: guardar todo lo anterior
+dl-i-28-5|No, ya no se usan en ninguna parte desde que salió la atención
+dl-i-28-6|Cabe perfecto, son 128
+dl-i-29-5|Sí: al azar es más justo
+dl-i-jefe-2|Los aciertos de todo el examen
+dl-i-jefe-6|Entrenar muchas más épocas con las mismas fotos
+dl-a-1-4|Usa mucha menos memoria y no necesita tarjeta gráfica
+dl-a-1-6||A la palabra “no”
+dl-a-2-5|Las escribe quien programa el modelo a mano
+dl-a-3-3|Crece hasta que la red explota
+dl-a-4-2|8 frases, 10 cabezas, 1 palabra, 8 números
+dl-a-4-3|Sí: sobra un número y ya
+dl-a-4-5|El programador
+dl-a-5-1|Por el azar al entrenar
+dl-a-5-2|Funciona igual que siempre
+dl-a-5-4|Sí: también se pierde
+dl-a-6-1|Porque el 0 marca un error
+dl-a-6-2|A la que sigue
+dl-a-6-4|Sí: siempre se debe tapar el futuro
+dl-a-7-2|En la red chica de al lado
+dl-a-7-4|Por completo: es otro invento
+dl-a-8-1|Busca en internet una frase parecida
+dl-a-8-2|Porque ya sabe hablar español
+dl-a-8-5|Siempre “b”, por ser la primera
+dl-a-9-4|Elige una al azar
+dl-a-9-6|Usar solamente 9 palabras
+dl-a-10-1|El nombre de su clase
+dl-a-11-4|Para borrar las caras con lentes
+dl-a-11-6|Escribe el texto que va dentro de la foto
+dl-a-12-1|Falso: porque de verdad lo es
+dl-a-12-2|Sí: aprende mucho más rápido
+dl-a-12-3|Éxito total
+dl-a-12-4|Se descompuso
+dl-a-12-6|Es una broma, si luego lo aclaro
+dl-a-13-3|Busca fotos parecidas en internet
+dl-a-13-5|Porque se equivoca
+dl-a-13-6|Es más rápida de generar
+dl-a-14-2|No se puede: siempre hay que entrenar con fotos antes
+dl-a-14-4|Lee el nombre y la fecha de cada archivo guardado
+dl-a-14-6|Nada malo, solo palabras
+dl-a-15-4|A los dos les importa igual
+dl-a-15-5|Solo sirven en esa misma red
+dl-a-16-2|Días al azar
+dl-a-16-4|Contra otra red más grande
+dl-a-16-5|2,000 redes, una para cada tienda, y se comparan
+dl-a-17-3|Contar 5 perros, porque el modelo vio cinco cajas
+dl-a-17-5|Clasificar cada punto de la foto
+dl-a-17-6|50,000 de una vez, para no repetir
+dl-a-18-3|Es excelente, ya casi es perfecta
+dl-a-18-5|Hacer que la red sea más bonita
+dl-a-18-6|El modelo solo, si acierta
+dl-a-19-2|3, 8 y 12
+dl-a-19-3|K-means con dos grupos de sonidos
+dl-a-19-4|Pedirles que hablen más fuerte
+dl-a-19-6|Hablan demasiado rápido para la red
+dl-a-20-3|Borrarle a la red las capas que sobran
+dl-a-20-4|Que la foto era de una silla
+dl-a-20-5|Publicarla así, porque ya pesa menos
+dl-a-20-6|El modelo más grande que haya, pero en la nube
+dl-a-21-2|Borra los datos de la memoria
+dl-a-21-4|Está perfecta, sobra espacio
+dl-a-21-5|En ningún lado, hay que pagar
+dl-a-22-2|Algo imposible fuera del cine
+dl-a-22-3|Agregándole muchas más capas a la red
+dl-a-22-4|Que en la estática sí había una imagen escondida
+dl-a-22-6|Publicarlo en redes
+dl-a-23-1|La red ya envejeció
+dl-a-23-4|Tirarlas, porque ya se corrigieron
+dl-a-23-5|Mejora los aciertos
+dl-a-24-2|Es un avance impresionante
+dl-a-24-3|Comparación correcta
+dl-a-24-4|No hay problema, todos hacen eso
+dl-a-24-5|Cuando es tendencia en las redes
+dl-a-jefe-1|¿Qué red neuronal vamos a usar?
+dl-a-jefe-2|Una red nueva, desde cero y muy grande
+dl-a-jefe-6|Ignorarlo, porque es uno solo entre muchos

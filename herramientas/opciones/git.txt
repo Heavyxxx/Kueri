@@ -1,0 +1,57 @@
+git-b-1-5|La terminal está rota
+git-b-4-6|La manda a la papelera un mes
+git-b-5-6|cat
+git-b-7-6|Para hacer gráficas con los datos del archivo
+git-b-9-3|Una copia de todo lo que hay en tu disco
+git-b-9-6|Sí, GitHub es la versión nueva de Git con más cosas
+git-b-10-6|Varios cambios de hoy
+git-b-12-6|Solo cuando termines el proyecto completo
+git-b-13-6|rm *.txt, para que no estorben
+git-b-14-6|El archivo tiene un virus
+git-b-17-1|Reiniciar la terminal y probar otra vez
+git-b-17-5|Falta escribir git init en la carpeta del proyecto
+git-b-19-4|Varios cambios que hice el lunes
+git-b-19-5|Siempre en main, para no perderla
+git-b-20-6|Que se ocupa el doble de espacio
+git-i-2-5|Uno que cambiaste ayer mismo
+git-i-3-5|Baja la rama nueva de GitHub
+git-i-3-6|Una por cada archivo que tenga el proyecto
+git-i-5-5|total,470
+git-i-5-6|Trabajando sin ramas y solo de noche
+git-i-6-6|Escribir tu contraseña dentro de un archivo
+git-i-8-6|Una rama que alguien borró por error
+git-i-9-5|40 proyectos empezados y a medias
+git-i-9-6|cambios · más cambios · final · final 2
+git-i-10-5|Git stash
+git-i-11-5|La rama idea no existe
+git-i-12-5|Borraría la rama que hizo Leo
+git-i-13-5|Subir todo junto una vez al mes
+git-i-14-3|Que la rama no existe en tu computadora
+git-i-14-6|cosas-de-ana-lunes
+git-i-15-6|Que Git la borre por ser muy vieja
+git-i-16-6|rm es más seguro que git rm
+git-i-18-1|Escribir “no sirve” en los comentarios
+git-i-18-4|Para guardar los datos y las gráficas del equipo
+git-i-18-5|Error urgente, ayuda por favor cuanto antes
+git-i-19-2|Git se equivocó al comparar los archivos
+git-i-19-3|10 MB
+git-i-19-6|Adivinar los pasos leyendo todo el código
+git-i-20-6|Dejarlo roto hasta que él regrese
+git-a-1-5|Cuando el commit tiene archivos CSV
+git-a-1-6|No, reset --hard borra todo sin regreso
+git-a-2-6|Para borrar las líneas que ya no sirven
+git-a-3-6|Para ausencias de 5 minutos
+git-a-4-4|Hacerlo siempre, cada hora, en main
+git-a-4-5|rebase borra los archivos viejos y merge los guarda
+git-a-5-6|Para que el modelo corra más rápido
+git-a-6-6|Borra enero.csv de todas las subcarpetas
+git-a-7-6|Cuando solo hay que mover archivos
+git-a-8-3|El 7 de cada mes
+git-a-8-4|Guarda las contraseñas de todo el equipo en un lugar público
+git-a-9-6|Una rama que ya uniste con main
+git-a-10-5|Se une a main automáticamente
+git-a-11-4|Una que nadie más puede ver
+git-a-11-5|Para que la revisión sea un poco más lenta
+git-a-14-5|Borra las variables al terminar
+git-a-14-6|En la primera línea del guion, comentada
+git-a-15-6|Volver a empezar el canal desde el inicio

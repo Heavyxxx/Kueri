@@ -1,0 +1,62 @@
+opt-b-9-6|Da error, no se puede
+opt-b-10-1|Que Python falló y hay que reiniciar
+opt-b-10-4|Borro los 40 y empiezo desde cero
+opt-b-11-1|Más choferes de noche
+opt-b-11-4|Le digo que obedezca al modelo
+opt-b-11-6|La matriz de límites completa
+opt-b-jefe-1|El azúcar y el hielo que se gastan
+opt-b-jefe-6|El precio de venta por litro
+opt-b-jefe-7|Le digo que el modelo es el que manda
+opt-i-1-2|Cuando hay números enteros
+opt-i-1-6|linprog siempre redondea solo
+opt-i-2-1|Tal cual, sin cambiar nada
+opt-i-2-5|Nunca entrará, porque el maíz es muy caro
+opt-i-2-6|Más dinero para gastar en total
+opt-i-3-4|Es mejor, porque deja más libertad al modelo
+opt-i-5-5|Nada, porque el modelo ya es óptimo
+opt-i-5-6|En b_ub, junto con la gente que se necesita
+opt-i-6-5|Pido 316 y que me abran una caja
+opt-i-6-6|Pido 500 siempre, por el descuento
+opt-i-7-3|Sube cerca de 5 %
+opt-i-7-5|200 exactos
+opt-i-7-6|Le creo, porque él conoce su ruta
+opt-i-8-5|Tres, una por caja
+opt-i-8-6|Que mejor sea el 100 %
+opt-i-9-3|Que está perfecta
+opt-i-9-5|Los litros de gasolina
+opt-i-10-1|Sí, porque ya no hay nada arriba
+opt-i-10-4|Para que tarde más tiempo
+opt-i-10-6|Siempre, porque es más moderno que linprog
+opt-i-11-1|E sobra, porque tarda menos
+opt-i-11-5|El promedio entre el costo y los días de entrega
+opt-i-11-6|Quien programó el modelo completo
+opt-i-jefe-6|Comparando a ojo con lo que gasto hoy
+opt-i-jefe-7|Busco un chofer que entre más temprano
+opt-a-1-1|Porque así el cálculo tiene menos números
+opt-a-1-5|Un tazón, como todos los costos
+opt-a-2-3|Sí, porque ya son dos y no una
+opt-a-2-4|Que encontró la mejor de todas
+opt-a-2-6|Escoger el color del empaque de un producto
+opt-a-3-3|Sí, porque sube lo mismo que baja el precio
+opt-a-3-6|Que los hoteles son de lujo y pueden cobrar más
+opt-a-4-1|Sí, porque siempre gana con cualquier cantidad
+opt-a-4-6|Del reporte que manda cada plataforma de anuncios
+opt-a-5-2|Porque resolver doce veces tarda demasiado
+opt-a-5-5|Lo sigo igual hasta diciembre
+opt-a-5-6|Porque guardar cosas es caro
+opt-a-6-5|La segunda, porque en promedio gana más
+opt-a-6-6|Regresión con dos variables
+opt-a-7-4|Para que la simulación use menos memoria al correr
+opt-a-7-5|Que tenga miles de repeticiones
+opt-a-8-4|Sí, los dos son un error de 10
+opt-a-8-5|5 %, lo que dice el error
+opt-a-8-6|Veo cuál tiene la R² más alta en los datos de prueba
+opt-a-9-4|Para gastar el presupuesto
+opt-a-9-6|Para ordenar listas de clientes muy largas
+opt-a-10-4|Mido el costo con más decimales
+opt-a-10-6|Para nada, si no se puede mover el precio
+opt-a-11-2|Lo dejo correr y al final cambio el turno a mano
+opt-a-11-3|Que esperen las 3 horas, porque es la óptima
+opt-a-11-5|Automatizar todo desde el primer lunes
+opt-a-jefe-6|No, porque el horno ya está lleno
+opt-a-jefe-7|Que se acostumbren, porque cada plan es el óptimo

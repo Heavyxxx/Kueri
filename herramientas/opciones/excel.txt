@@ -1,0 +1,69 @@
+xl-b-4-6|El promedio sube
+xl-b-5-6|CONTAR.0
+xl-b-7-2|$B3
+xl-b-11-6|Escribirlos despacio y con cuidado
+xl-b-12-6|Las que dicen exactamente T*
+xl-b-13-5|El filtro está mal puesto
+xl-b-13-6|Se borraron las notas de algunos renglones
+xl-b-14-2|El archivo se dañó al guardar
+xl-b-14-4|Borrar la fórmula
+xl-b-14-6|Da el doble de lo que debería dar
+xl-b-15-6|Un pastel por cada mes del año
+xl-b-16-5|lunes, lunes, lunes…
+xl-b-17-4|Igual que al principio
+xl-b-19-5|No, porque se ve vacía
+xl-b-22-6|Excel se quedó en el año 1900
+xl-b-23-2|Un pastel grande
+xl-b-23-3|Columnas
+xl-b-23-6|Gráfica de las ventas por mes
+xl-b-24-6|Nada, porque la fórmula está bien
+xl-b-25-6|Una de dispersión con cada gasto
+xl-i-1-2|Cuántos datos hay en la tabla completa
+xl-i-1-6|Que la celda tenga el mismo formato y color
+xl-i-3-5|Es mucho más corta de escribir
+xl-i-4-2|Que la hoja se vuelve muy lenta
+xl-i-4-5|SUMA no acepta números con decimales
+xl-i-7-6|Otra letra
+xl-i-9-6|Da la fecha de hoy y ya se queda fija
+xl-i-11-5|=SUMA(D2:D847)*1
+xl-i-11-6|Más memoria en la compu
+xl-i-12-4|Sí, en cuanto cambias algo
+xl-i-12-6|Estar en orden alfabético y con colores
+xl-i-13-3|Que esa persona vendió cero pesos
+xl-i-14-2|Una nota al pie
+xl-i-14-5|Uno distinto para cada columna del reporte
+xl-i-14-6|Dejarlo igual, porque los demás sí lo ven
+xl-i-16-3|Excel la ordena solo antes de buscar
+xl-i-17-3|Toma la segunda
+xl-i-17-4|Hay demasiadas condiciones
+xl-i-17-6|CAMBIAR con las 40 parejas adentro
+xl-i-18-6|Borra las columnas de al lado
+xl-i-19-6|Sumarle 24 a mano
+xl-i-20-6|Porque es más corto que escribir el mes
+xl-i-21-5|MAYUSC en las dos
+xl-i-24-4|En orden alfabético
+xl-i-25-6|Que pese poco y que tenga los colores de la empresa
+xl-a-1-5|Hay demasiadas filas en la hoja
+xl-a-3-6|Si la lista tiene más de 10 filas
+xl-a-4-3|Funciona aunque no haya internet
+xl-a-4-6|Ordena una lista de la A a la Z
+xl-a-5-6|En C hay una celda con texto
+xl-a-6-6|Hacer respaldos automáticos de la hoja
+xl-a-8-3|Insertar, Imagen, Lista
+xl-a-8-4|Hace que nadie más pueda abrir el archivo
+xl-a-9-1|Doce fórmulas BUSCARV
+xl-a-9-3|Ordenar las filas de A a Z
+xl-a-9-4|Repartirlas en 5 hojas
+xl-a-9-5|La medida ocupa más espacio en la hoja
+xl-a-9-6|Cuando la tabla tiene más de 100 filas
+xl-a-10-5|Un pastel de ventas y otro de metas
+xl-a-11-5|Toma solo la primera de las dos
+xl-a-13-5|Que el banco te suba un poco la tasa de interés
+xl-a-14-5|La función TIR, que a veces falla
+xl-a-15-6|Guardar muchos contactos en una sola hoja
+xl-a-17-5|El total no se puede contar en Excel
+xl-a-19-3|Mandarle una foto en lugar del archivo
+xl-a-19-4|El nombre tan largo del archivo
+xl-a-19-5|Una función que suma muchas hojas a la vez
+xl-a-20-6|Usé SUMAPRODUCTO y ORDENARPOR para calcular la ganancia
+xl-a-jefe-7|Hacerlos más rápido

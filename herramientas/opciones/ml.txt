@@ -1,0 +1,185 @@
+ml-b-1-1|Solo las preguntas
+ml-b-1-4|Sí, siempre que da un número
+ml-b-1-6|Sí, un cliente es igual en todos lados
+ml-b-2-5|Los metros del lugar
+ml-b-3-2|Agrupamiento
+ml-b-3-3|Agrupamiento
+ml-b-3-5|Solo regresión, porque son números
+ml-b-4-4|Sí, porque 97% ya es casi perfecto
+ml-b-4-5|Que ya es un modelo perfecto
+ml-b-4-6|Porque casi siempre es el mejor de todos
+ml-b-5-6|Los datos de entrenar
+ml-b-6-4|Bien, se dobla un poco
+ml-b-7-5|Que el modelo está descompuesto
+ml-b-7-6|Sí, porque el peso salió positivo y grande
+ml-b-8-4|Sí, más datos siempre ayudan
+ml-b-8-5|Mejora de verdad, porque trae más información
+ml-b-9-3|Sí, 500 de error ya es demasiado
+ml-b-9-4|El tonto es el mejor
+ml-b-9-6|El error sale más grande
+ml-b-10-5|Le quito el signo: es un 0.4 bastante bueno
+ml-b-10-6|Que el modelo es excelente
+ml-b-11-3|Ninguno, porque para eso se apartaron esos datos
+ml-b-11-4|Entrenas con todo revuelto
+ml-b-12-4|Para que el modelo acierte más
+ml-b-12-6|Sí, siempre debe apartarse el 20%
+ml-b-13-1|Muy mal en las dos partes
+ml-b-13-2|Sí, bajó un punto
+ml-b-13-4|Lo publico, porque ya no puede mejorar
+ml-b-13-5|Un modelo mucho más complicado
+ml-b-14-4|A un modelo sobreajustado
+ml-b-14-5|Mucho, con más datos siempre aprende
+ml-b-15-3|Porque son más rápidos
+ml-b-15-4|Aprender, porque guarda todo
+ml-b-15-6|La respuesta correcta
+ml-b-16-6|Sí, porque 1.0 quiere decir sin ninguna duda
+ml-b-17-4|50%, porque solo mira a un vecino
+ml-b-17-5|Metadatos
+ml-b-17-6|La más chica, porque siempre es más exacta
+ml-b-19-1|Vuelve seguro
+ml-b-19-2|Vuelve seguro
+ml-b-19-4|Que casi nunca se equivoca
+ml-b-19-6|Usa siempre la primera columna de la tabla
+ml-b-20-3|Es el promedio de todos los gastos
+ml-b-21-3|Máximo 20 niveles en el árbol
+ml-b-21-6|Es lento
+ml-b-22-3|Siempre, porque es la medida más completa de todas
+ml-b-22-6|¿Cuánto cuesta usarla al mes?
+ml-b-23-5|Dejar pasar uno que otro spam
+ml-b-24-4|Exactitud
+ml-b-24-6|Dice “no” a casi todos
+ml-b-25-6|Siempre es 0.5, porque es la mitad
+ml-b-26-3|Más quejas, más probabilidad de que vuelva
+ml-b-26-5|Sí, siempre los separa bien
+ml-b-27-2|La temperatura que traía
+ml-b-27-3|Se perdieron algunos datos al dividir
+ml-b-27-4|No, porque son renglones distintos
+ml-b-28-1|Porque con números el modelo entrena más lento
+ml-b-28-6|El modelo la aprende solo en ese momento
+ml-b-29-1|Que los dos tarden lo mismo
+ml-b-29-3|Siempre el de 91.5%, porque gana
+ml-b-29-4|El de 18, porque acertó más
+ml-b-29-5|Ya es excelente
+ml-b-jefe-5|Centro tiene departamentos más grandes que los de Sur
+ml-b-jefe-6|Sí, porque baja el error
+ml-b-jefe-7|Subajuste
+ml-i-2-6|Sí, porque ya aprendió cinco veces
+ml-i-3-5|Sí, revolver siempre es mejor
+ml-i-3-6|Que cada parte tenga el mismo número de fotos
+ml-i-4-5|Me quedo con 3, que fue el ganador
+ml-i-4-6|Probarlas todas, aunque tarde
+ml-i-5-3|Se volvió más fácil
+ml-i-5-5|Sí, eso no pasa por suerte
+ml-i-6-4|Sí, porque cien ven más que uno
+ml-i-6-5|A cada uno le cambian la respuesta
+ml-i-6-6|Aciertos en los datos nuevos
+ml-i-7-6|200 mil o más
+ml-i-8-1|meses
+ml-i-8-6|Porque ninguna de las dos importa
+ml-i-9-5|Una buena señal
+ml-i-10-3|4.1
+ml-i-11-2|Más árboles, y que sean más profundos
+ml-i-12-4|Sí, porque el error quedó en cero y no hay nada mejor
+ml-i-12-6|Salen 90 columnas nuevas
+ml-i-13-4|Todos los pesos quedan en cero
+ml-i-13-6|Porque sin escalar el programa marca un error y no entrena
+ml-i-14-5|0.5, que es lo normal
+ml-i-15-1|Bastante regular
+ml-i-15-6|Que el modelo es malísimo y no hay arreglo
+ml-i-16-5|La exactitud contando a todos los clientes
+ml-i-17-3|Suben los dos al mismo tiempo
+ml-i-17-5|Que hacían falta más copias de los fraudes
+ml-i-19-3|Rellena mejor que el promedio
+ml-i-19-5|Borrar a todas esas personas
+ml-i-20-4|Borrarla, porque es texto y no sirve
+ml-i-22-2|Que todo corre mucho más rápido en cada vuelta
+ml-i-22-5|Se detiene y muestra un error en pantalla
+ml-i-23-1|Clima previsto para ese día
+ml-i-23-2|Subirlo ya a producción
+ml-i-24-4|Sí, porque tiene un número mayor
+ml-i-26-3|Sí, porque la inercia más baja es la mejor
+ml-i-27-1|Vienen diario y gastan poco
+ml-i-27-6|Una gráfica más bonita de los cuatro
+ml-i-28-2|Es el grupo más pequeño
+ml-i-29-5|Una parte de los renglones
+ml-i-29-6|Rellenar los vacíos de una tabla
+ml-i-30-4|Sí, porque el orden cambia
+ml-i-30-6|La guarda completa en disco
+ml-i-31-5|Borrando la que salga menos
+ml-i-31-6|Lee solo los primeros 1,000 textos
+ml-i-32-4|Porque se equivoca más que los otros modelos
+ml-i-32-5|Seguro “mal”, porque dice frío
+ml-i-33-1|Porque así el modelo entrena más rápido
+ml-i-33-6|La calle se hace mucho más ancha
+ml-i-jefe-1|Meses que lleva de cliente
+ml-i-jefe-6|El bosque, porque siempre gana
+ml-a-1-1|Kilómetros recorridos
+ml-a-1-2|Sí, 20 mil es poco
+ml-a-1-3|Los más baratos
+ml-a-1-5|Una red neuronal muy chica
+ml-a-2-4|Dejarlo, puede ser un taxi
+ml-a-2-5|Copiar esos 3 muchas veces para emparejar
+ml-a-3-4|Restarle 23 a cada hora
+ml-a-3-6|El modelo mejora, porque tiene más pistas
+ml-a-4-1|Que sobran datos al centro
+ml-a-4-5|Porque hay un error en Python
+ml-a-5-2|Sí, igual que antes de usar log
+ml-a-5-5|Notas de 0 a 10
+ml-a-6-1|La exactitud total del modelo
+ml-a-6-5|El mismo modelo dura años
+ml-a-6-6|Borrar las quejas para que no estorben
+ml-a-7-5|El de $50, es más probable
+ml-a-8-2|Cuando solo quieres ordenar una lista
+ml-a-8-6|Multiplicando todas las probabilidades por un número
+ml-a-9-5|Que el código postal sea un número tan grande
+ml-a-9-6|Su puntaje fue 0.37 y el corte está en 0.50
+ml-a-10-1|Desde unos 40 metros
+ml-a-10-4|Que tarda mucho en correr
+ml-a-10-5|Que la dosis no importa nada
+ml-a-10-6|El oscuro, por si acaso
+ml-a-11-2|Porque se borraron por error
+ml-a-11-4|La columna sale mucho más lenta
+ml-a-12-2|Ve un día del futuro
+ml-a-12-4|Sí, si los tres meses son buenos
+ml-a-13-3|Sí, porque el error es la mitad
+ml-a-13-4|Que hay que esperar 2 días más
+ml-a-13-6|Usar muchos más árboles
+ml-a-14-4|Que necesita menos datos para entrenar
+ml-a-15-4|Justo el número del centro del rango
+ml-a-15-6|Que es perfecto, porque casi nunca falla
+ml-a-16-5|Lo más caro
+ml-a-16-6|La hora en que se registró
+ml-a-17-2|Usuarios, son más
+ml-a-17-4|Que faltan bolsas en el almacén
+ml-a-18-1|Las veces que la oyó, en promedio
+ml-a-18-6|Que los ceros ocupan mucha memoria
+ml-a-19-4|No, porque dos puntos no son casi nada
+ml-a-19-5|El algoritmo, que está mal programado por dentro
+ml-a-19-6|La tasa de acierto con datos de hace un año
+ml-a-20-4|Sí, significan lo mismo
+ml-a-20-5|Contesta más, pero se equivoca más
+ml-a-21-2|La mediana es más rápida de calcular
+ml-a-21-6|Sí, por eso se busca
+ml-a-22-3|Sí, porque es el mejor de la lista
+ml-a-22-5|Para que nadie se queje de que fue injusto
+ml-a-22-6|Sí, los datos son muy claros
+ml-a-23-2|El modelo se da cuenta solo y los escala él
+ml-a-23-3|Sí, un modelo son solo números
+ml-a-24-3|En vivo, siempre
+ml-a-24-6|Muestra el error completo al cliente
+ml-a-25-3|Los aciertos de esta semana contra los de la pasada
+ml-a-25-5|Sí, la gente dejó de contestar eso
+ml-a-25-6|Cambió la cantidad de mensajes que llegan al día
+ml-a-26-2|Más columnas de los clientes que sí aprobaste
+ml-a-26-3|Siempre: más datos es mejor
+ml-a-27-3|Sí, porque el modelo ya no la puede ver
+ml-a-27-4|A ser más justo que antes
+ml-a-27-6|Quitar de los datos a ese grupo para que no estorbe
+ml-a-28-1|El MAE bajó de 5.1 a 3.4 panes
+ml-a-28-3|Sí, se probó con muchos datos
+ml-a-28-4|El código completo del modelo
+ml-a-29-2|El Titanic, pero con un modelo más avanzado
+ml-a-29-4|Que digas que todo quedó perfecto
+ml-a-29-5|Sí, porque los datos eran públicos
+ml-a-29-6|Cuando ya no se puede mejorar nada
+ml-a-jefe-7|Buena idea: así la clínica no pierde dinero cuando alguien no llega

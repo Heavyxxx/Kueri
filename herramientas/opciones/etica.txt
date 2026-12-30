@@ -1,0 +1,147 @@
+eti-b-1-1|Sí: le va a ahorrar dinero a su familia
+eti-b-1-2|Es verdad, son números exactos
+eti-b-1-3|¿Qué modelo da más exactitud?
+eti-b-1-6|Si alguien de la empresa se va a dar cuenta
+eti-b-2-6|Sí, porque el nombre no aparece en ningún lado
+eti-b-3-1|Está bien: ya tenían tu correo
+eti-b-3-2|Es normal: así ayudan a la gente a pensarlo
+eti-b-3-3|Buen diseño
+eti-b-3-4|Si lo firman, el permiso ya vale
+eti-b-3-5|Que ella acepte, porque son sus propios datos
+eti-b-4-1|Aceptar, porque la app es gratis
+eti-b-4-2|Buena idea: guardar cuesta muy poco
+eti-b-4-5|Todo, por si se ofrece
+eti-b-5-2|Cancelación
+eti-b-5-5|Se borra todo, porque la persona lo pidió así
+eti-b-5-6|En un correo, si preguntan
+eti-b-6-1|Está bien si no lo publica
+eti-b-6-2|Es práctico: se confía en ellos
+eti-b-6-5|Darle todo, ya trabaja aquí
+eti-b-6-6|No pasa nada en tan poquito
+eti-b-7-1|Kueri2026! con tu ciudad
+eti-b-7-2|Pagar rápido, porque solo son quince pesos
+eti-b-7-3|Dárselo, porque ya sabe mi nombre
+eti-b-7-6|No pasa nada, no trae tu dirección
+eti-b-8-1|Usarlo una sola vez
+eti-b-8-2|Descargar todo de noche, cuando hay menos gente
+eti-b-8-3|Nadie, todos tienen
+eti-b-8-5|Usarlos igual, porque son oficiales
+eti-b-9-4|Siempre: la diferencia ya lo demuestra
+eti-b-9-5|Cierto: una máquina no opina
+eti-b-9-6|Los ingenieros con más experiencia
+eti-b-10-1|B sí es el triple de A
+eti-b-10-2|Va a ser su mejor año
+eti-b-10-5|¿Dónde lo compro y cuánto cuesta?
+eti-b-11-1|Es un detalle técnico, ya lo mejorarán
+eti-b-11-3|Correcto, si uno es honrado
+eti-b-11-4|El recorrido completo de cada teléfono
+eti-b-11-5|Instalarlas unos meses y ver si suben las calificaciones
+eti-b-12-1|A darte lo que te hace más feliz
+eti-b-12-2|Los clics que diste en el día
+eti-b-12-3|Que casi todos piensan como yo
+eti-b-12-4|Excelente idea para crear el hábito
+eti-b-12-5|Compartirlo con una duda
+eti-b-12-6|Nada, así están hechas todas
+eti-b-13-1|Transferirle, es su voz
+eti-b-13-2|Sí, si todos saben que es broma
+eti-b-13-3|Compartirla, por si es cierta
+eti-b-13-4|No decir nada
+eti-b-13-5|Tiene razón: ya no se sabe nada
+eti-b-14-1|Borrarla y dejar una nota
+eti-b-14-2|Hacerlo, y si alguien se queja lo corrijo
+eti-b-14-3|Tiene razón, así es esto
+eti-b-14-4|Hacerlo, porque la culpa sería de él
+eti-b-14-6|Una copia de los datos, por si acaso
+eti-b-jefe-7|Decir “crecimos 200%”, que es cierto
+eti-i-1-1|Llaves primarias dobles
+eti-i-1-3|Es seguro, porque nadie sabe qué placa es cada código
+eti-i-1-4|38 años, código postal 68050
+eti-i-1-5|Sí, porque un hash no se puede revertir
+eti-i-2-2|Dejarla, es un solo dato
+eti-i-2-3|Están protegidas, porque son seis
+eti-i-2-5|Privacidad de las personas
+eti-i-3-2|Menos ruido y más exactitud
+eti-i-3-3|No: el ruido cambia cada vez y nunca se quita
+eti-i-3-5|Todos los estados del país
+eti-i-3-6|Nada, porque casi todos dicen sí
+eti-i-4-1|El promedio de cada columna
+eti-i-4-2|Es casualidad, se puede publicar igual
+eti-i-4-4|50%, porque son inventados
+eti-i-5-1|Sí, sin duda: a quien paga le presta igual
+eti-i-5-4|Buscar un modelo que cumpla todas
+eti-i-5-5|Dar un aviso de más a alguien sano
+eti-i-5-6|Quien programó el modelo, porque lo conoce mejor
+eti-i-6-2|Quitarlas del examen para que mejore
+eti-i-6-4|Es inaceptable: nunca se baja el acierto
+eti-i-6-5|Un poco de exactitud y nada más
+eti-i-6-6|Ya no es mi problema, porque el modelo sí es justo
+eti-i-7-1|“La variable 14 pesó 0.23 en el resultado”
+eti-i-7-2|Decirle que vuelva a intentar si se muda
+eti-i-7-4|La red, si acierta más
+eti-i-7-6|Que lo vuelva a intentar dentro de un año
+eti-i-8-2|El sistema opina primero y ella lo confirma
+eti-i-8-4|Preguntándoles cada semana si están poniendo atención
+eti-i-8-5|Con una palomita verde muy grande
+eti-i-8-6|Las que ordenan una lista de canciones
+eti-i-9-1|Copia de seguridad
+eti-i-9-4|Sí: los mensajes nunca salen del teléfono
+eti-i-9-5|Confiar en todos, son hospitales
+eti-i-9-6|Una tabla de ventas que es solo de mi empresa
+eti-i-10-2|Solo importa la ley mexicana
+eti-i-10-3|Usarla, porque las leyes casi no cambian
+eti-i-10-4|Sí: si es legal, está bien
+eti-i-10-6|Solo el vendedor que lo hizo
+eti-i-11-4|Se ignora, porque casi nunca pasa
+eti-i-11-5|Cuando llegue la primera queja de una persona
+eti-i-12-2|Esperar unas semanas para no asustar
+eti-i-12-3|“Su privacidad es muy importante para nosotros”, y nada más
+eti-i-12-4|Dejas todo más seguro
+eti-i-12-6|Despedirla, para dar el ejemplo
+eti-i-13-1|El correo de la doctora
+eti-i-13-2|Que sí: funcionará muy parecido
+eti-i-13-4|Una vez, cuando se termina el modelo
+eti-i-14-1|Todo y para siempre, porque es para salvar vidas
+eti-i-14-2|Avisar a la familia de forma automática, sin preguntarle a nadie
+eti-i-14-3|Que gane quien lleva más años ahí
+eti-i-14-5|Es cierto: si no les importa a ellos, a nosotros tampoco
+eti-i-14-6|Defenderla, porque era legal
+eti-i-jefe-1|Qué modelo van a usar
+eti-i-jefe-3|Es un buen criterio: premia el esfuerzo
+eti-i-jefe-5|Decirle que lo decidió el sistema
+eti-i-jefe-7|Está bien: ahorra tiempo y el modelo es más parejo
+eti-a-1-1|Es más rápido que revisar a todos los grupos
+eti-a-1-5|Hacerlo a escondidas y publicarlo sin nombre
+eti-a-1-6|Con un titular fuerte que todos compartan
+eti-a-2-4|Sí: una de las dos partes está usando mal los datos
+eti-a-2-5|No afecta, porque el modelo no ve el grupo
+eti-a-3-1|Sí: con el mismo ingreso, es justo
+eti-a-3-2|Es imposible, alguien hizo mal la cuenta
+eti-a-3-4|Es neutral: aplica igual para todos
+eti-a-3-5|Todas las que hagan más exacto al modelo final
+eti-a-4-1|Nada, si no sale su nombre
+eti-a-4-4|Entrenar muchas más épocas, para que aprenda bien
+eti-a-4-5|Es culpa de quien hizo esa pregunta
+eti-a-4-6|A cualquiera del equipo, con la base real
+eti-a-5-2|Nada más: con la tabla principal basta
+eti-a-5-4|Preguntándole al modelo si ya olvidó
+eti-a-5-5|Callarlo, porque nadie va a preguntar por ellos
+eti-a-5-6|Verlo hasta que alguien lo pida
+eti-a-6-2|Nada especial, si la persona ya sabía a qué iba
+eti-a-6-3|Usarlos, porque están en internet
+eti-a-6-4|Publicar y agradecerles al final
+eti-a-6-5|Siempre se justifica si es mejor
+eti-a-7-2|Con muchos más datos, pero sacados del mismo lugar
+eti-a-7-3|Descubres más temas nuevos
+eti-a-7-5|Que ese grupo no paga
+eti-a-7-6|Solo que siga acertando igual de bien
+eti-a-8-1|Solo directivos, porque son quienes responden por la empresa
+eti-a-8-2|Que todos los proyectos son excelentes
+eti-a-8-5|Cuando el sistema ya está hecho
+eti-a-9-1|“Seré siempre ético, honesto y muy responsable”
+eti-a-9-2|Digo que nunca me ha tocado tomar una así
+eti-a-9-4|Exhibirlo para que no se repita
+eti-a-9-5|No sirvió de nada: se hizo lo que ellos querían
+eti-a-jefe-1|¿Cuántos pacientes hay en el hospital?
+eti-a-jefe-2|Buena idea: el gasto es un número exacto
+eti-a-jefe-5|Lanzarlo en todo el país y corregir sobre la marcha
+eti-a-jefe-7|Explicarle que ahora es obligatorio para todos

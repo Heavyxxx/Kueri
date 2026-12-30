@@ -1,0 +1,84 @@
+txt-b-2-3|Sí, siempre es el primer paso|Da igual, no cambia el resultado
+txt-b-2-5|Alguien lo escribió en francés|Se borró una parte del archivo
+txt-b-3-4|El número 2 o bien el 4|Exactamente el número 24
+txt-b-3-5|Para que la búsqueda sea mucho más rápida|Para avisar que el texto trae números
+txt-b-4-5|El punto final está fallando|Le faltó la r al principio
+txt-b-4-6|Las ignoro, son poquitas|Les pongo 0 pesos
+txt-b-5-2|Nada, porque es una palabra vacía|Se analiza más rápido y mejor
+txt-b-5-6|Una nube enorme de colores|Una lista con las 500
+txt-b-6-1|La que corta las terminaciones|Las dos lo entienden igual
+txt-b-6-4|Que tarda demasiado en correr|Ninguno, así debe quedar siempre
+txt-b-6-6|Sí, siempre se limpia el texto antes|Solo los verbos, que cambian más
+txt-b-7-3|Lo quito, porque está mal escrito|Digo que es un comentario neutral
+txt-b-7-4|Si el resultado se parece a lo que creía|Por la cantidad de palabras de la lista
+txt-b-8-2|Lo dejo, porque casi siempre acierta|Quito la regla de precio por completo
+txt-b-8-5|Desde el primer día, para ir a la moda|Nunca, porque las reglas no fallan
+txt-b-8-6|Más temas, con nombres más bonitos|Nada, porque sí quedó clasificada
+txt-b-9-4|Que son frases distintas y está bien|Que les faltan signos y mayúsculas
+txt-b-9-6|Es un problema gravísimo del producto|Es una casualidad, pasa todo el tiempo
+txt-b-10-4|Ordeno los renglones por su letra|Lo dejo así y que se entienda
+txt-b-10-5|Le creo, porque ya lo leyó una computadora especial|Lo tiro y pido que manden otro escaneo
+txt-b-11-3|Sí, porque no dice su nombre|Sí, porque no dice su correo
+txt-b-11-4|Que sea rápido y conteste en español|Nada, las quejas no son delicadas
+txt-b-11-6|Sigo analizando, no me toca|Lo clasifico en el tema “otro”
+txt-b-jefe-7|“Análisis de 800 comentarios de clientes con minería de texto”|Una nube con las 100 palabras más mencionadas por los clientes
+txt-i-1-5|Sí, son 600 millones de números completos|Sí, y Python borra las columnas que sobran
+txt-i-2-3|Un error, porque no puede calcular nada|“No sé”, y te pide más texto
+txt-i-2-5|Los invento, para que salgan parejos|Los compro ya hechos en internet
+txt-i-2-6|Nada, porque es la misma gente y el mismo idioma|Mejora: los correos traen más palabras
+txt-i-3-3|Precisión alta, para no molestar a nadie|Las dos en 50 %, para que sea parejo
+txt-i-3-6|Sí, acertó en todos|Sí, es el mejor tema
+txt-i-4-3|Sí, porque acierta casi siempre con ese nombre|Sí, y le subo el peso para que ayude más
+txt-i-4-4|Nada, porque la gente enojada escribe más|Que los textos no traigan faltas de ortografía
+txt-i-4-6|Cambio a un modelo más grande|Borro esos 10 de la prueba
+txt-i-5-4|Quien tenga tiempo libre|El modelo que ya entrené
+txt-i-5-5|Me quedo solo con la que lleva más tiempo aquí|Lo decido con una moneda y sigo adelante
+txt-i-5-6|Que explique bonito cada una de sus respuestas|Nada, porque ya leyó todo internet
+txt-i-6-1|Sí, porque el método los encontró en los datos|Sí, y si pido 9 encuentra uno más
+txt-i-6-4|Le pongo “clientes amables” al grupo|Borro a todos los que caen ahí
+txt-i-6-5|Los que diga la fórmula, aunque no se entiendan|100, para no perderme ningún tema chiquito
+txt-i-7-1|Está antes en orden alfabético|El otro traía faltas de ortografía
+txt-i-7-5|Le cambio el nombre a todos los productos|Nada, el cliente debe buscar mejor
+txt-i-7-6|Solo BM25, por ser rápido|Solo embeddings, por ser nuevos
+txt-i-8-2|Quito el té de la lista de productos|Lo dejo, pasa muy pocas veces
+txt-i-8-5|Le creo, porque el modelo sabe más nombres|La borro cada vez que aparezca
+txt-i-9-3|Lo mando así, porque lo demás del resumen está bien|Le pido que lo resuma otra vez
+txt-i-9-5|¿Cuántas palabras quiere?|¿Qué tipo de letra le gusta?
+txt-i-10-4|Le creo a las estrellas, son un número|Lo borro para no ensuciar
+txt-i-10-5|Sí, porque son miles y miles de comentarios|Sí, si quito los que tienen groserías
+txt-i-11-3|La pongo en la lista de malas palabras|La quito, porque confunde
+txt-i-11-6|Los borro, porque son muy poquitos|Los marco como error de captura
+txt-i-jefe-1|El modelo más grande|El saludo del robot
+txt-i-jefe-6|Les digo que aguanten unas semanas|Apago el modelo mientras tanto
+txt-i-jefe-7|Nada, porque ya aprendió a clasificar mensajes|Lo sabrá solo, porque es inteligente
+txt-a-1-3|Sí, el método falló y hay que cambiarlo|Sí, hay que meterlos a la fuerza en uno
+txt-a-1-4|Con números, para no equivocarme|Con el comentario más largo del grupo
+txt-a-1-6|Los dejo, el método sabe más|Borro el más chico
+txt-a-2-3|Etiqueto los 20, para eso salieron|Ninguno, ya sé qué dirían
+txt-a-2-4|Ninguno, porque los etiquetó una persona|Son muy fáciles: sale mejor de lo que es
+txt-a-3-2|Sí, porque creció más que cualquier otra|Sí, crecer desde 0 es infinito
+txt-a-3-4|Sí, porque se repite cada semana|Prohíbo la palabra “domingo”
+txt-a-3-6|Espero a juntar 100 para estar completamente seguro|Hago una gráfica y la guardo para el reporte del mes
+txt-a-4-3|97 % de las veces, como cada campo|Casi nunca, menos de 1 de cada 10
+txt-a-4-5|Nada, porque es solo texto dentro del archivo|El documento se borra solo al leerlo
+txt-a-5-4|Que no pasó nada, porque el texto es el mismo|Que cambió todo de la página 2 a la 9
+txt-a-5-5|El programa, porque leyó los dos completos|Quien mandó la versión nueva
+txt-a-6-2|Quedo conforme, 8 % es muy bueno|Apago todo y vuelvo a empezar
+txt-a-6-5|Comprar discos para guardarlas|Entrenar el modelo de voz
+txt-a-6-6|Excelente, así se sabe quién atiende con más ganas a la gente|Que también se use para calificar a los clientes que llaman
+txt-a-7-3|La bloqueo, porque el detector casi siempre acierta en esto|La denuncio con la red social para que ellos decidan
+txt-a-7-4|Sí, porque ahí está prácticamente todo el mundo|Sí, si junto suficientes comentarios
+txt-a-7-6|Se vale, porque está público|Se vale, si quito los nombres
+txt-a-8-2|Algo correcto, porque es una palabra ofensiva para muchos|Nada, porque solo es un error de escritura del modelo
+txt-a-8-4|Prohíbo que se escriban números en los comentarios|Nada, porque así ya nadie lo entiende
+txt-a-8-5|Volver a publicarlo hasta que ya no se lo borren|Nada, porque la plataforma pone las reglas
+txt-a-8-6|Que revisen más rápido para salir antes|Nada, porque sabían a qué entraban
+txt-a-9-2|“40 % de los clientes está contento”|“100 % de quienes opinan…”
+txt-a-9-5|Lo dejo así, siempre hay un “otros” grande|Lo quito de la gráfica para que no estorbe
+txt-a-10-2|El diccionario completo de los dos idiomas a la vez|Nada, porque es un solo error entre miles
+txt-a-10-4|No, nada: hay que entrenar todo desde cero otra vez|Perfecto, exactamente igual que en inglés
+txt-a-11-3|La gente ya escribe peor|El modelo se cansó de clasificar
+txt-a-11-4|No comparo nunca más con los meses de antes|Lo dibujo igual y no digo nada
+txt-a-11-6|Confío, porque ellos conocen su producto|Espero a ver si alguien se queja
+txt-a-jefe-6|Seguro que sí, porque los números de los dos se mueven juntos|No, porque una correlación nunca dice nada de las causas
+txt-a-jefe-7|“Analizamos 12,000 reseñas de todos los hoteles con embeddings y HDBSCAN, y salieron 60 temas distintos”|Un tablero con los 60 temas, para que ella explore y decida sola cuál le parece más importante

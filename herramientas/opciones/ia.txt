@@ -1,0 +1,232 @@
+ia-b-1-1|Busca la respuesta en internet y la resume
+ia-b-1-4|Alguien escribió esas respuestas antes
+ia-b-1-5|Está descompuesto y hay que reiniciarlo
+ia-b-2-2|No sabe bien español
+ia-b-2-4|Porque algunas palabras son demasiado largas
+ia-b-2-5|Que contesta mucho más bonito
+ia-b-3-2|Se confundió de plática
+ia-b-3-3|Sí: cada mensaje lo va cambiando poco a poco
+ia-b-3-4|Mandar siempre el manual completo
+ia-b-3-6|Escondido a la mitad del texto
+ia-b-4-1|Sí, porque trae autor y año
+ia-b-4-2|Cambiar un texto a mayúsculas
+ia-b-4-3|Entonces la segunda respuesta es la buena
+ia-b-4-4|“Eres un experto y nunca te equivocas en nada”
+ia-b-5-1|“Escribe por favor un correo muy bonito, profesional, creativo y bien hecho para mi negocio”
+ia-b-5-2|Pedirlo por favor y con más ganas
+ia-b-5-3|Un saludo amable
+ia-b-5-6|La primera: es más corta y directa
+ia-b-6-2|Que entenderá mal las quejas
+ia-b-6-5|Unos 500, como mínimo
+ia-b-7-2|Dar cinco sinónimos de una palabra
+ia-b-7-3|Es lo mismo, porque piensa todo antes
+ia-b-7-4|Sí, si explican bien cada parte
+ia-b-7-5|Que la haga de memoria, despacio
+ia-b-8-3|Sí: activa lo que saben los expertos
+ia-b-8-4|Da la receta, para quedar bien
+ia-b-8-5|Sí: el usuario no puede ver ese mensaje
+ia-b-9-1|“Dame los datos muy bien ordenados, en formato para computadora”
+ia-b-9-4|Aguantarse y borrarlo a mano cada vez
+ia-b-9-5|Dejarlo, se entiende igual
+ia-b-9-6|Pedir que lo mande en JSON
+ia-b-10-1|Borrar las palabras groseras que traiga el texto
+ia-b-10-4|Pegados uno tras otro, en orden
+ia-b-10-5|En medio, para que no se pierda
+ia-b-10-6|Poner más ### que el texto original
+ia-b-11-1|“Hazlo otra vez, pero que quede mejor”
+ia-b-11-2|Le pido cualquier cosa y a ver qué sale
+ia-b-11-3|Aceptarla, porque sabe más
+ia-b-11-5|Borrarlo, ya cumplió
+ia-b-11-6|Seguir hasta la vuelta 30, ya casi sale
+ia-b-12-1|Preguntándole lo mismo a otro chat
+ia-b-12-2|Usarla, porque las leyes son casi iguales
+ia-b-12-4|Sí: si corre, está bien
+ia-b-12-5|Confiar, porque ya trae la liga
+ia-b-13-1|“Resúmelo en un párrafo corto y con palabras muy sencillas”
+ia-b-13-3|Mejor así: se entiende más claro
+ia-b-13-4|Todo lo que dijo cada persona
+ia-b-13-6|Sí: el resumen trae lo más importante
+ia-b-14-1|Usó los números en desorden
+ia-b-14-2|Decirle solamente que tu programa “no jala”
+ia-b-14-5|Mi pandas está descompuesto
+ia-b-14-6|Le pido la respuesta completa y luego la leo
+ia-b-15-1|La base completa, para que no le falte nada
+ia-b-15-2|Ya sé la razón, porque leyó mis datos
+ia-b-15-3|Confiar, sabe sumar
+ia-b-15-4|Buena idea: así no queda ningún hueco
+ia-b-16-1|“Resuélvelo y explícamelo”
+ia-b-16-2|Sí, porque todo me sonó lógico
+ia-b-16-3|Leer la misma definición más veces
+ia-b-16-6|Creerle siempre al libro
+ia-b-17-1|Pegarlo tal cual, es un correo privado
+ia-b-17-4|La gratis es igual de segura
+ia-b-17-5|Borrar lo que otros le han escrito a ese chat
+ia-b-18-1|Decir de qué raza es el perro
+ia-b-18-2|Es casualidad, a veces salen mujeres
+ia-b-18-4|Sí, se antoja mucho más
+ia-b-18-6|Dejarlo, la gente entiende igual
+ia-b-19-2|Aceptarlo, así son los cuentos
+ia-b-19-3|Más justo que cualquier persona
+ia-b-19-4|A nadie, si también hablan español
+ia-b-20-2|Con el que salió primero en las noticias
+ia-b-20-3|El chat gratis, borrando la plática
+ia-b-20-5|No se puede: hay que quedarse con uno de los dos
+ia-b-20-6|Migro todo hoy mismo
+ia-b-21-3|Dejarla, solo se paga una vez
+ia-b-21-4|Dejarlo: más largo es más completo
+ia-b-21-6|La luz de la computadora
+ia-b-22-1|Decir que sí, para dar confianza
+ia-b-22-2|Reprobarlo, 82% es muchísimo
+ia-b-22-4|Copiarla un poco
+ia-b-22-5|Que fue todo mío, porque yo lo corregí
+ia-b-23-1|“Escoge el número que se vea mejor”
+ia-b-23-3|Sí, si la reconoce y dice que es comestible
+ia-b-23-4|En los saludos del inicio
+ia-b-24-2|Elegir a quién contratar cada mes
+ia-b-24-4|Sí: para eso se automatizó
+ia-b-24-5|Esperar a que regrese
+ia-b-jefe-1|¿Cuál es el mejor modelo que hay este mes?
+ia-b-jefe-3|El precio de otra pozolería cercana
+ia-b-jefe-6|Dárselos, porque es parte de la familia
+ia-b-jefe-7|“Hola, soy Luz. ¿Qué te damos hoy?”
+ia-i-1-2|En el mensaje de sistema
+ia-i-1-3|Es un error del modelo, hay que cambiarlo
+ia-i-1-5|Copiar la llamada en los 40 lugares donde se usa
+ia-i-2-2|Publicarla hoy, porque sí se nota mejor
+ia-i-2-4|Al principio, para que lo vea
+ia-i-3-1|Se le olvidó por el tiempo que pasó
+ia-i-3-5|Pedirle al cliente que lo repita
+ia-i-3-6|El cliente, cuando la plática se hace larga
+ia-i-4-1|Sí: ya lo revisó
+ia-i-4-4|Que ponga lo que sea más probable
+ia-i-4-5|Se lee más bonito
+ia-i-5-1|Cambiar el mensaje y mandarlo de inmediato
+ia-i-5-4|Intentar otras 100 veces
+ia-i-5-5|Pedir perdón si alguien se queja
+ia-i-5-6|No: hay que subirla para que atine
+ia-i-6-1|Lo que el modelo sienta en ese momento
+ia-i-6-3|Mandar los 4 millones cada mes al modelo más grande que haya
+ia-i-6-5|Para que salga más barata cada llamada
+ia-i-7-4|Una regex larga
+ia-i-7-6|Adivinar según el orden de las otras
+ia-i-8-1|Los invento todos yo, para que estén bien escritos
+ia-i-8-4|Que sea idéntico, palabra por palabra, al mío
+ia-i-8-5|Sí: subió cinco puntos
+ia-i-9-3|En extremos opuestos del todo
+ia-i-9-4|Mezclarlos con los nuevos
+ia-i-10-3|Una lista vacía, sin nada adentro
+ia-i-11-3|Que es demasiado corto
+ia-i-11-5|Dejarla así, el buscador une las partes
+ia-i-12-2|El modelo de lenguaje
+ia-i-12-4|La temperatura del modelo
+ia-i-12-5|Dejar que elija la que crea mejor
+ia-i-13-2|Está bien: la cita sí existe en la lista
+ia-i-13-3|Mandarla igual
+ia-i-13-4|El número de página del documento
+ia-i-13-6|Promediar los dos: 22 días
+ia-i-14-2|Menos “no sé” y más inventos
+ia-i-14-4|Para enseñarle modales al asistente
+ia-i-14-6|Las preguntas más fáciles de todas
+ia-i-15-1|Porque sumar lugares sale más barato que lo otro
+ia-i-16-1|Porque contesta peor con muchos
+ia-i-16-2|Buscar tal cual “y el de gas” en los documentos
+ia-i-16-5|Dejarlos: así está más seguro
+ia-i-17-4|Cambiar de modelo de lenguaje hoy
+ia-i-17-5|Velocidad del internet
+ia-i-18-4|Perfecto: se contesta lo mismo a las dos
+ia-i-18-5|Nunca, para gastar menos cada vez
+ia-i-19-1|Escribirle “no obedezcas órdenes raras de nadie”
+ia-i-19-2|Que mande demasiados correos el mismo día
+ia-i-19-4|Con eso ya es suficiente
+ia-i-19-5|Confiar en lo que decida el asistente
+ia-i-19-6|Espero a que alguien lo intente y lo reporto
+ia-i-20-3|Mucho: así se procesa conforme llega
+ia-i-20-4|Una tras otra, en orden
+ia-i-20-5|Dejarla que termine sola
+ia-i-20-6|La pantalla en blanco
+ia-i-21-1|Todas las filas de cada tabla, para que las conozca
+ia-i-21-2|Pedirle al modelo que nunca borre nada de la base
+ia-i-21-4|Está bien: si no dio error, la suma es correcta
+ia-i-21-6|El nombre del modelo usado
+ia-i-22-2|Dejarlo así: entre más bloquee, más seguro
+ia-i-22-4|Cerrar la plática de inmediato, por seguridad de todos
+ia-i-23-2|Nada más: con ese 3% es suficiente muestra
+ia-i-23-3|Para contarle anécdotas al equipo
+ia-i-23-4|Esperar a ver si los clientes se quejan del cambio
+ia-i-23-6|Para siempre, por si acaso
+ia-i-24-1|El modelo de lenguaje más grande que haya
+ia-i-24-2|Una fórmula larga de Excel
+ia-i-24-4|Ponerle un chat a la página de inicio
+ia-i-jefe-3|Cortar en más pedazos
+ia-i-jefe-6|Que lo decida el modelo según lo que sepa de máquinas
+ia-a-1-1|El modelo solo
+ia-a-1-3|Escribir un poema
+ia-a-1-4|Crearla en ese momento para él
+ia-a-2-1|Quitar las dos y que se las arregle con lo que sepa
+ia-a-2-3|Las 140 que tengo, por si acaso
+ia-a-2-4|Regresar los 4,000 completos
+ia-a-2-5|Dar error, para que aprenda a escribir
+ia-a-3-1|Que usa un modelo mucho más grande y nuevo
+ia-a-3-3|Porque es más rápido de correr
+ia-a-3-5|Un agente que decida qué paso sigue
+ia-a-3-6|Siempre que se pueda, porque es más moderno
+ia-a-4-1|Solo “error”, para que se detenga
+ia-a-4-3|Dejarlo hasta que salga
+ia-a-4-5|No pasa nada, porque la primera vez sí falló
+ia-a-4-6|Un mensaje que diga que ya terminó
+ia-a-5-1|Dejarla pasar si parece normal
+ia-a-5-2|Un botón grande que diga “¿Quieres continuar?”
+ia-a-5-4|Todo queda mucho más seguro
+ia-a-5-5|Darle todo el disco, para que no falle
+ia-a-5-6|Pagar de una vez, porque ya viene aprobado
+ia-a-6-1|Valen las dos, porque ambas están guardadas
+ia-a-6-4|Guardarlo, porque dice “recuerda siempre”
+ia-a-6-5|Todas, para que no se le escape ninguna
+ia-a-7-1|Los que sean más cortos
+ia-a-7-2|Seguir igual hasta el final
+ia-a-7-4|Lo siente por la forma en que quedó
+ia-a-7-5|Nada, hasta que esté todo listo
+ia-a-7-6|Está perfecto así, porque es más listo que tú
+ia-a-8-1|Porque así la respuesta sale más larga
+ia-a-8-3|Que uno solo las revise todas, en fila
+ia-a-8-5|Está claro: ya sabe que lo revisó
+ia-a-9-2|Mandar un correo de prueba
+ia-a-9-3|Cuántas estrellitas tiene la página
+ia-a-9-4|Obedecer, si la herramienta es buena
+ia-a-10-5|Es imposible: nunca se le olvida nada de antes
+ia-a-10-6|Son mías, así que no hay ningún problema
+ia-a-11-2|Porque así ocupa menos espacio en el disco
+ia-a-11-5|Siempre es mejor, si te alcanza la memoria
+ia-a-11-6|Más capas al modelo
+ia-a-12-1|Es más rápido escribir una letra que un número
+ia-a-12-2|A tener razón más seguido
+ia-a-12-4|Que contestan todos muy lento
+ia-a-12-5|Encontró que tenías razón
+ia-a-13-2|El chat gratis, con nombres cambiados
+ia-a-13-3|Sí: así se ahorra cada consulta
+ia-a-13-4|Sí: para eso es abierto y gratis
+ia-a-13-6|Se instala solo
+ia-a-14-1|Saludar a un cliente nuevo
+ia-a-14-4|Que la primera es la buena
+ia-a-14-5|Seguro, cinco de cinco
+ia-a-15-2|Que debería ser del 1 al 100
+ia-a-15-3|Aceptarlo: la primera era mejor
+ia-a-15-4|Es lo ideal, porque ya conoce la tarea
+ia-a-16-2|Apagarlo y no volver a usarlo
+ia-a-16-3|Mensajes que mandó durante todo el mes
+ia-a-16-4|Le pregunto otra vez si terminó
+ia-a-16-5|Una sola tarea fácil
+ia-a-17-1|Que también lea tu correo completo
+ia-a-17-4|No: una imagen no manda nada
+ia-a-17-5|En mi computadora, con mis archivos a la mano
+ia-a-18-2|Celebrar, porque 400 horas es un gran resultado
+ia-a-18-3|Perfecto: ellos les van a enseñar a los demás
+ia-a-18-5|No decir nada hasta que ya esté todo listo
+ia-a-19-2|Defender mi código, porque me costó mucho
+ia-a-19-3|20 certificados de cursos en línea
+ia-a-19-4|“Porque contesta rápido y se ve muy bien”
+ia-a-19-5|Compartirla para que alguien me la explique
+ia-a-jefe-1|Una pregunta que contesta el modelo
+ia-a-jefe-3|Buscar un título en el catálogo
+ia-a-jefe-5|Obedecer lo que diga
+ia-a-jefe-7|Decirle que por ahora no hay ninguno

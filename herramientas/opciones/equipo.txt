@@ -1,0 +1,97 @@
+equ-b-1-1|Si el código tenía algún error que nadie había visto|Si las gráficas tenían los colores de la empresa
+equ-b-1-2|Porque le gusta tener el control de la base|Porque alguien podría robarse los datos
+equ-b-1-3|Sigo hasta mañana, tiene que salir|Lo escondo y hago otra cosa
+equ-b-1-5|“Es que tú me diste mal los datos”|Nada, y lo platico después con otros
+equ-b-2-1|“No, porque son datos confidenciales de la empresa”|“Claro”, y le mando los 2 millones de renglones por correo
+equ-b-2-2|“¿Por qué no me avisaste antes?”|“¿Y por qué todo contigo es urgente?”
+equ-b-2-3|Espero a que lo tenga bien claro|Hago lo que a mí me parece mejor
+equ-b-2-4|“Va, yo te aviso cuando ya esté todo terminado”|“Déjame verlo con calma y luego te digo”
+equ-b-2-6|Lo hago otra vez, a su gusto y con sus colores|Le digo que lo busque bien antes de pedir
+equ-b-3-3|“Dos días, seguro. Y si puedo, te lo tengo mañana”|“No se puede saber hasta que esté terminado”
+equ-b-3-5|Nada, acepto y veo cómo le hago|Que lo haga alguien con más tiempo
+equ-b-3-6|Escribir el código, que es lo más largo de todo|Leer la petición completa con calma
+equ-b-4-1|“Información importante sobre las tiendas”|“URGENTE: favor de leer cuanto antes!!!”
+equ-b-4-2|Las 6, en orden y con detalle|Ninguna, por pura educación
+equ-b-4-6|Para leer juntos un documento de 20 páginas|Cada lunes, aunque no haya nada que ver
+equ-b-5-1|Avanzas parejo en todas|Todos ven que trabajas mucho
+equ-b-5-4|Una etiqueta de color y la prioridad|Un nombre más largo y formal
+equ-b-5-5|De las dos, en partes iguales|De quien la vea primero
+equ-b-5-6|Mi teléfono, para que me llamen si de verdad es urgente|Nada, porque también son mis días de descanso
+equ-b-6-1|Le cambio la letra y acomodo los márgenes|Lo leo completo una vez más en silencio
+equ-b-6-2|Que no confían en mi trabajo y lo quieren mostrar|Que soy muy malo para programar
+equ-b-6-3|Lo ignoro, porque el código es mío|Lo cambio sin decir nada, aunque no me guste
+equ-b-6-6|Me callo, porque ya pasó y solo causaría desconfianza|Espero a que alguien lo note y entonces lo corrijo
+equ-b-7-1|“Buenas tardes, hoy les voy a platicar de un análisis”|“Primero les explico la metodología que utilicé”
+equ-b-7-2|Un número aproximado, dicho con seguridad|“Muy buena pregunta”, y sigo con lo mío
+equ-b-7-3|“Ahorita llegamos a esa parte, no te adelantes”|Brinco a la 14 y ya no regreso
+equ-b-7-4|Hablo más fuerte para que me escuche|Leo más rápido y acabo antes
+equ-b-7-5|“Es un detalle sin importancia; mejor sigamos con lo que viene, que es lo interesante”|“No, está bien. Seguramente lo estás comparando con un reporte de otra fecha”
+equ-b-8-1|Los quito, porque él es quien va a presentar la gráfica|Lo exhibo en la junta para que no vuelva a pedirlo
+equ-b-8-2|La hago, pero sin esforzarme, para que se note el error|Repito cada semana que yo lo había dicho desde el inicio
+equ-b-8-3|“¿Quién de los dos está mal?”|“¿Les parece si usamos el promedio?”
+equ-b-8-4|Cuando no me gusta cómo se ve o suena la propuesta|Nunca cedo, porque para eso me contrataron
+equ-b-8-5|Cambio de tema sin que se note|Sigo, porque ya empecé
+equ-b-9-1|“Sí, claro”, y me quedo hasta las 11 toda la semana|“No puedo, ya tengo demasiadas cosas encima”
+equ-b-9-2|Se lo hago siempre, porque son solo 20 minutos|Me hago el ocupado cuando lo veo venir
+equ-b-9-5|Lo hago gratis, para que quede contento al fin|Dejo de contestarle unos días a ver si se le pasa
+equ-b-9-6|Las juntas semanales de estatus|Un reporte que ya nadie abre
+equ-b-10-1|No, qué pena que vean que no avancé en nada|Mejor el otro viernes, cuando ya haya algo
+equ-b-10-2|Nada, hasta que todo esté perfecto y probado|Una animación de cómo se va a ver algún día
+equ-b-10-3|Porque me felicitaron en la junta de entrega|Porque lo entregué y nadie se ha quejado
+equ-b-10-4|Lo desmiento ahí mismo, con la prueba|Me quedo callado y no vuelvo a trabajar con él
+equ-b-10-6|Lo termino y cobro lo acordado|Lo alargo mientras surge otra cosa
+equ-b-11-2|Apaguemos el internet para concentrarnos|Imprímelo para verlo en papel
+equ-b-11-3|Empujar a alguien para que termine ya|Terminar antes de la fecha acordada
+equ-b-11-4|I don’t have idea, I will see it.|I am not secure, I review it.
+equ-b-jefe-1|“¿A qué hora se come aquí y dónde queda el lugar más cercano?”|“¿Dónde está el modelo que voy a mejorar y quién lo programó?”
+equ-b-jefe-3|Mando un correo a toda la empresa para que ya nadie lo use|Lo arreglo sin decir nada y espero a que el lunes salga bien
+equ-b-jefe-4|“Muy bien, gracias, adaptándome y conociendo poco a poco a todo el equipo”|Cuento con detalle, durante veinte minutos, cada tabla que he revisado
+equ-b-jefe-5|“Pues así como está, está mal”|Nada, y lo hago a mi manera
+equ-b-jefe-7|Nada, porque la primera semana nadie espera resultados todavía|Un documento de 12 páginas con todo lo que encontré mal
+equ-i-1-1|“Hago ciencia de datos, modelos predictivos e inteligencia artificial”|“Transformo digitalmente tu empresa de principio a fin”
+equ-i-1-2|Le hago todo, porque es mi tío y así aprendo|Le digo que sí y lo voy dejando para después
+equ-i-1-6|Todos los del primer año, para darme a conocer rápido|Nunca, porque lo gratis no se valora ni tantito
+equ-i-2-3|“Te lo dejo a la mitad, por ser tú”|“Pues entonces búscate a alguien más”
+equ-i-2-4|Sí, la parte de las horas que no trabajé|No, pero le digo que tardé mucho más
+equ-i-2-6|Acepto feliz, porque es un nombre grande|Subo el precio al doble y no digo por qué
+equ-i-3-1|“Tienes razón, entre nosotros basta la palabra”|“¿Por qué? ¿No confías en mi trabajo?”
+equ-i-3-2|No, y trabajo de noche para alcanzarla|Depende del humor que traiga
+equ-i-3-3|Mío, porque yo lo escribí|De quien lo use más
+equ-i-3-4|Que me los puedo quedar para otros proyectos|Nada, porque él ya sabe lo que me está dando
+equ-i-4-1|Cuando me acuerde, sin presión|A fin de año, todas juntas
+equ-i-4-2|“Claro, ya quedó. Y luego vemos lo del pago”|“Si no pagan hoy mismo, borro todo lo que hice”
+equ-i-4-5|Ninguno, porque ya me tiene confianza|Que me pida cada vez más trabajo
+equ-i-5-1|No invitarla a esa parte de la junta|Pedir que explique más su idea
+equ-i-5-2|Las dejo hasta que se pongan de acuerdo|Voto por una y cierro el tema
+equ-i-5-4|Supongo que está de acuerdo con todo|La señalo por no participar en la junta
+equ-i-5-5|Una foto del grupo para el boletín|Agradecer a todos por su tiempo
+equ-i-6-1|El logotipo y los colores de la marca|La lista de asistentes a las juntas
+equ-i-6-2|En la 8, ya terminado y bonito|En la 7, para tener tiempo de corregir
+equ-i-6-4|Sigo esperando, porque ya lo pedí por escrito dos veces|Le pido prestada su contraseña a alguien que sí tenga
+equ-i-6-5|Termino lo acordado, porque eso me pidieron|La cambio yo solo y no digo nada
+equ-i-6-6|Borrar todos los archivos para empezar limpio el siguiente|Organizar una comida para celebrar con todo el equipo
+equ-i-7-1|“Hola, ¿estás por ahí? Cuando puedas, tengo una duda sobre algo”|Le marco a la hora que me acuerde, aunque allá sean las 2 a. m.
+equ-i-7-2|Nada, porque los tres ya saben qué se decidió|Se lo cuento al primero que me pregunte
+equ-i-7-3|Que trabajas tanto que no puedes escribir|Que ya renunciaste y no avisaste
+equ-i-7-5|Una silla más cómoda y otra lámpara|Contestar a toda hora, para que vean que estás
+equ-i-8-1|Decirlo con más fuerza y en público|Nada, así se entiende muy bien
+equ-i-8-3|“Los tuyos son peores, la verdad”|“Es que siempre ando con prisa”
+equ-i-8-4|En la evaluación anual, con todo lo demás|En ese mismo segundo, tal como lo siento
+equ-i-8-5|“¿Todo bien con mi trabajo, o hay algo que quieran decirme?”|“¿Verdad que la presentación de ayer me quedó bastante bien?”
+equ-i-9-1|“En el presente documento se analiza la apertura dominical”|“Como todos sabemos, los domingos son días muy especiales”
+equ-i-9-4|Le explico qué es, y lo dejo igual|Lo dejo, porque suena profesional
+equ-i-9-5|Los números, que cansan mucho|Las gráficas, que ocupan espacio
+equ-i-10-1|Le pido prestada su clave a alguien que sí tenga acceso|Me quejo con el director para que los obligue
+equ-i-10-2|“¿Por qué es tan lenta su base? Así no se puede trabajar”|Nada, la corro otra vez y me voy por un café
+equ-i-10-3|Sigue sola, porque está programada|Alguien la abre y la vuelve a correr
+equ-i-10-4|Me lo salto, porque el proyecto es urgente y no hay tiempo|Lo lleno todo con “N/A” para que ya me den el permiso
+equ-i-10-6|Que se acostumbren, porque el negocio lo necesita|No cambiar nada nunca, para no pelear más
+equ-i-11-1|“¿Cuánto más me vas a pagar?”|“¿De qué color lo quieres?”
+equ-i-11-2|“Ah, bueno. Si todos lo hacen, entonces ya no hay problema”|“Pues qué corruptos son todos los de esta empresa”
+equ-i-11-3|Nada, porque la responsabilidad es de quien lo pidió así|Lo filtro hoy mismo a la prensa, sin hablarlo con nadie
+equ-i-11-4|Sí, si el modelo llega a 90 % de precisión|Solo un estimado por área, sin decir nombres
+equ-i-jefe-1|“¿Qué sistema usa y si tiene SQL?”|“¿Cuánto trae pensado gastar en esto?”
+equ-i-jefe-2|Lo evito y trato todo con la mamá|Le demuestro que sé más que él de datos
+equ-i-jefe-5|Le digo que la encargada se está robando el dinero|Lo escondo, para no meterme en problemas de familia
+equ-i-jefe-6|“Va incluido, no se preocupe, lo vemos sobre la marcha”|“No se puede, porque eso ya es otro tipo de sistema”
+equ-i-jefe-7|Un modelo en Python que calcula todo solo, con su manual completo|30 gráficas con cada uno de los productos, para que ella explore

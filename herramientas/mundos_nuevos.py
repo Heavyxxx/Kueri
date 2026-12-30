@@ -112,6 +112,50 @@ mapas=(an('a-des',0,nube(158,152,.55))+an('a-des',2,nube(366,170,.45,.85))+c_(34
  +an('a-lat',1.2,f'<g transform="translate(214 176)">'+c_(0,0,34,'#8A4A56')+c_(0,0,27,'#FFFFFF')+P('M-6 0L0 -21L6 0Z','#C23B4E')+P('M-6 0L0 21L6 0Z','#C9D0DE')+c_(0,0,4,'#8A4A56')+'</g>')
  +P('M60 384Q160 366 256 376T470 368V460H60Z','#C0707C')+P('M50 410Q180 392 300 406T480 400V460H50Z','#9C4A59')
  +''.join(P(f'M{x} {y}l9 -24l9 24Z',c) for x,y,c in[(94,396,'#4F9C86'),(108,402,'#3F8571'),(400,392,'#4F9C86'),(416,398,'#3F8571')]))
+# Textos: una máquina de escribir de la que salen palabras
+glob=lambda x,y,s,c,ls,k=1: f'<g transform="translate({x} {y}) scale({s})">'+r_(-46,-34,92,54,c,18)+P(f'M{-18*k} 18L{-26*k} 38L{4*k} 18Z',c)+''.join(r_(-30,-20+i*14,w,7,'#fff',3.5,opacity='.92') for i,w in enumerate(ls))+'</g>'
+textos=(c_(362,150,20,'#FFCF6B')+an('a-des',0,nube(150,170,.5))+an('a-des',2,nube(372,214,.4,.8))
+ +P('M40 372C116 372 118 290 184 290S250 372 318 372Z','#C9CDEE')+P('M220 372C296 372 302 280 374 280S448 372 512 372Z','#B4B9E4')
+ +r_(196,146,120,130,'#FFFFFF',5)+r_(284,146,32,130,'#000',5,opacity='.05')+''.join(r_(212,164+i*17,w,7,c,3.5) for i,(w,c) in enumerate([(62,'#4A4FA3'),(88,'#C9CDEE'),(74,'#C9CDEE'),(84,'#F2A24C'),(50,'#C9CDEE')]))
+ +r_(164,250,184,20,'#363B84',10)+c_(160,260,13,'#F2B64C')+c_(352,260,13,'#F2B64C')+P('M180 268H332L352 300H160Z','#5A60B8')+P('M150 298H362L384 356Q386 366 376 366H136Q126 366 128 356Z','#6D73CB')+P('M286 298H362L384 356Q386 366 376 366H296Z','#000',opacity='.08')
+ +''.join(c_(x,y,8.5,'#FFFFFF')+c_(x,y,5,c) for y,xs in((312,range(176,346,24)),(330,range(166,356,26))) for x,c in((x,'#E7E8F7') for x in xs))+r_(196,344,120,11,'#FFFFFF',5.5)
+ +an('a-lat',.2,glob(140,212,.8,'#E58A5E',(44,58,30)))+an('a-lat',1.1,glob(382,196,.72,'#3FA08C',(58,36,48),-1))
+ +P('M60 384Q160 366 256 376T470 368V460H60Z','#7D83CF')+P('M50 410Q180 392 300 406T480 400V460H50Z','#565CAF')+''.join(P(f'M{x} {y}q-9 -16 0 -26q9 10 0 26Z','#3A3F8C') for x,y in[(96,398),(110,404),(408,394),(422,400)]))
+# Industrias: una ciudad donde cada edificio es un oficio distinto
+def edif(x,y,w,h,c,v,nv,nh):
+  a=w/(nv+.6);return r_(x,y,w,h,c,3)+P(f'M{x+w*.7} {y}H{x+w-3}Q{x+w} {y} {x+w} {y+3}V{y+h}H{x+w*.7}Z','#000',opacity='.08')+''.join(r_(round(x+a*.45+i*a,1),y+12+j*19,round(a*.62,1),10,v,2) for i in range(nv) for j in range(nh))
+indus=(c_(150,150,20,'#FFCF6B')+an('a-des',0,nube(330,142,.55))+an('a-des',2,nube(196,190,.42,.8))
+ +P('M40 372C116 372 118 284 184 284S250 372 318 372Z','#F0C9AE')+P('M220 372C296 372 302 272 374 272S448 372 512 372Z','#E6B391')
+ +edif(214,196,56,176,'#7F93CF','#EEF2FF',3,8)+r_(238,176,8,22,'#5F73B4',3)+edif(276,238,52,134,'#FFFFFF','#CFE4F2',3,5)+r_(292,218,20,20,'#FFFFFF',4)+P('M300 222h4v4h4v4h-4v4h-4v-4h-4v-4h4Z','#D9534F')
+ +P('M112 372V292L140 274V292L168 274V292L196 274V372Z','#C2683F')+P('M168 292L196 274V372H168Z','#000',opacity='.09')+r_(120,238,14,56,'#9A4A28',2)+an('a-des',1,'<g fill="#fff" opacity=".85"><circle cx="128" cy="226" r="9"/><circle cx="140" cy="214" r="12"/><circle cx="156" cy="204" r="8"/></g>')+''.join(r_(x,312,16,14,'#FFE3A6',2) for x in(122,148,174))
+ +''.join(r_(x,264,26,108,c,2)+f'<ellipse cx="{x+13}" cy="264" rx="13" ry="7" fill="{c2}"/>'+r_(x+17,266,9,106,'#000',opacity='.07') for x,c,c2 in((336,'#EAD9B8','#F8EED6'),(364,'#E3CDA4','#F4E6C8')))
+ +r_(222,320,76,52,'#FBF0DC',3)+''.join(P(f'M{218+i*14} 306h14v16q-7 9 -14 0Z',c) for i,c in enumerate(('#46A38F','#fff')*3))+r_(230,338,26,20,'#A9D8E6',3)+r_(268,334,20,38,'#46A38F',3)
+ +P('M60 384Q160 364 256 374T470 366V460H60Z','#B9683E')+P('M50 408Q180 390 300 404T480 398V460H50Z','#94481F')+''.join(c_(x,y,r,c) for x,y,r,c in[(98,384,15,'#5E9A6A'),(116,390,11,'#4B8557'),(404,382,14,'#5E9A6A'),(420,390,10,'#4B8557')]))
+# Equipo: cuatro remando juntos la misma canoa
+rema=lambda x,c,p: r_(x-3,268,34,4,'#000',opacity='0')+l_(f'M{x+4} 286L{x-22} 340','#B98A4C',6)+P(f'M{x-20} 332l-12 24q-3 8 5 8q6 0 9 -7l8 -21Z','#F2B64C')+P(f'M{x-15} 318Q{x-17} 268 {x} 268Q{x+18} 268 {x+16} 318Z',c)+l_(f'M{x+2} 284Q{x-8} 298 {x-9} 306',c,10)+c_(x+1,250,14,p)+P(f'M{x-13} 249Q{x-12} 234 {x+1} 235T{x+15} 249Q{x+1} 241 {x-13} 249Z',{'#D9694A':'#4A3728','#5B6CC4':'#2F2620','#F2B64C':'#8A5A3C'}.get(c,'#2F2620'))
+equi=(c_(346,154,22,'#FFCF6B')+an('a-des',0,nube(172,160,.58))+an('a-des',2,nube(352,212,.42,.8))
+ +P('M40 330C110 330 118 220 184 220S252 330 322 330Z','#A9D3CB')+P('M216 330C292 330 300 236 374 236S448 330 512 330Z','#8EC2B8')+''.join(P(f'M{x} {y}l12 -34l12 34Z',c) for x,y,c in[(96,322,'#4F9C86'),(116,326,'#3F8571'),(384,320,'#4F9C86'),(402,326,'#3F8571')])
+ +P('M40 322Q150 314 256 320T480 318V460H40Z','#8CD0DE')+an('a-lat',.3,''.join(rema(x,c,p) for x,c,p in((182,'#D9694A','#E8B892'),(232,'#5B6CC4','#C98F68'),(282,'#F2B64C','#F0C8A4'),(332,'#8C4F8E','#B57B56')))
+ +P('M118 306Q256 326 394 306Q392 356 340 360H172Q122 356 118 306Z','#A5562C')+P('M118 306Q256 326 394 306L392 318Q256 338 120 318Z','#C97A48')+P('M172 360Q256 350 340 360Z','#000',opacity='.1')+l_('M150 338Q256 352 362 338','#F6E2C6',4))
+ +P('M40 362Q90 354 140 362T240 362T340 362T480 360V460H40Z','#5DB2C4')+P('M40 390Q100 380 160 390T280 390T400 390T480 388V460H40Z','#3C93A8')+''.join(l_(f'M{x} {y}q12 -6 24 0','#fff',4,opacity='.7') for x,y in[(110,380),(196,402),(300,378),(366,404)]))
+# Carrera: un sendero que sube a la cumbre con señales en el camino
+senal=lambda x,y: r_(x-4,y-74,8,76,'#8A5A3C',3)+P(f'M{x-32} {y-72}h52l12 10l-12 10h-52Z','#E8743B')+P(f'M{x+34} {y-46}h-50l-12 10l12 10h50Z','#46A38F')+l_(f'M{x-22} {y-62}h30M{x-6} {y-36}h28','#fff',4)
+chico=lambda e,k=.88:f'<g transform="translate({256-256*k:.1f} {424-424*k:.1f}) scale({k})">{e}</g>'
+carre=chico(c_(150,164,20,'#FFCF6B')+an('a-des',0,nube(196,146,.5))+an('a-des',2,nube(368,232,.45,.85))
+ +P('M40 380C110 380 110 290 170 290S240 380 300 380Z','#E5C3DD')+P('M150 384L286 150Q296 136 306 150L450 384Z','#C99BC0')+P('M300 142Q303 144 306 150L450 384H330Q356 300 300 142Z','#B07FA7')+P('M286 150Q296 136 306 150L334 196L314 186L300 204L284 188L262 192Z','#FFFFFF')
+ +l_('M236 392Q214 352 268 340T322 304T276 266T300 226T296 190','#FBF0DC',13)+l_('M236 392Q214 352 268 340T322 304T276 266T300 226T296 190','#E3C9A2',4,stroke_dasharray='.1 12')
+ +l_('M296 146V96','#7A4A6E',6)+an('a-lat',.3,P('M298 96Q316 88 330 98T358 96V122Q344 130 330 122T298 124Z','#E8743B'))
+ +''.join(P(f'M{x} {y}l12 -36l12 36Z',c)+P(f'M{x+12} {y-36}l12 36h-12Z','#000',opacity='.1') for x,y,c in[(364,372,'#5E9A6A'),(386,378,'#4B8557'),(344,380,'#4B8557')])
+ +P('M60 386Q160 366 256 378T470 370V460H60Z','#A8669A')+P('M50 410Q180 392 300 406T480 400V460H50Z','#7E3F72')+senal(160,392)
+ +''.join(P(f'M{x} {y}q-9 -16 0 -26q9 10 0 26Z','#5A2A52') for x,y in[(106,400),(118,406),(398,396),(412,402)]))
+# Proyectos: una grúa coloca la última pieza de una casa
+proye=chico(c_(376,196,18,'#FFCF6B')+an('a-des',0,nube(166,196,.5))+an('a-des',2,nube(346,250,.38,.8))
+ +P('M40 376C116 376 118 296 184 296S250 376 318 376Z','#CFE0B4')+P('M220 376C296 376 302 286 374 286S448 376 512 376Z','#BBD298')
+ +''.join(l_(d,'#D98A2B',6) for d in('M130 376V132','M156 376V132'))+l_(' '.join(f'M{130 if i%2 else 156} {136+i*24}L{156 if i%2 else 130} {160+i*24}' for i in range(10)),'#E8A648',4)+r_(124,116,38,30,'#E8743B',5)+r_(130,122,16,12,'#D7EEF6',3)+l_('M100 116H352M143 92L100 116M143 92L352 114M143 92V116','#D98A2B',6)+r_(88,112,24,24,'#7C6A4C',4)
+ +l_('M306 118V158','#5B4A36',4)+an('a-lat',.2,P('M250 210L306 164L362 210Z','#C2563A')+P('M306 164L362 210H306Z','#000',opacity='.1')+l_('M276 188L306 156L336 188','#5B4A36',3))
+ +r_(234,262,144,112,'#FBF0DC',4)+P('M338 262H374Q378 262 378 266V374H338Z','#000',opacity='.07')+r_(228,250,156,14,'#E3C9A2',4)+r_(250,284,34,30,'#A9D8E6',4)+l_('M267 284V314M250 299H284','#fff',4)+r_(300,304,34,70,'#46A38F',5)+c_(326,342,3.5,'#FFE3A6')+r_(346,284,22,30,'#A9D8E6',4)
+ +''.join(r_(x,y,32,16,c,3) for x,y,c in[(176,358,'#C2683F'),(196,358,'#D98458'),(186,341,'#C97A48')])
+ +P('M60 386Q160 366 256 376T470 368V460H60Z','#8DB267')+P('M50 410Q180 392 300 406T480 400V460H50Z','#5F8A3C')+''.join(P(f'M{x} {y}q-9 -16 0 -26q9 10 0 26Z','#41662A') for x,y in[(98,398),(112,404),(404,394),(418,400)]))
 # posiciones: x, y, ancho del planeta; x, y del nombre (en 390 de ancho)
 LUG=[(66,4,278,205,176),(-16,262,244,106,450),(150,404,252,276,600),(-20,560,244,102,750),(152,724,244,274,914)]
 LUG2=[(66,4,290,140,176),(4,300,290,149,430)]   # con dos mundos caben más grandes
@@ -136,7 +180,18 @@ GAL=[dict(n='Datos a fondo',g=6,cielo='#FBF7E8',au=['#F6E3B0','#DCEBB4','#FBD9C2
  dict(i=23,n='MLOps',c='#2F6B49',r='Machine learning',t='Pon modelos a trabajar de verdad y cuídalos para que no fallen.',id='produccion',pre='pro',nom=['MLOps básico','MLOps intermedio','MLOps avanzado'],pide='ml-basico',tema=['torre','lanzadera','astillero'],
   svg=planeta('pro',['#F8FFFA','#D5EFDD'],['#84C09A','#38764F'],['#D8F0E0','#F2A24C'],fabri)),
  dict(i=24,n='Mapas',c='#96354A',r='Python',t='Responde preguntas donde el lugar lo cambia todo.',id='mapas',pre='map',nom=['Mapas básico','Mapas intermedio','Mapas avanzado'],pide='python-basico',tema=['brujula','mirador','caminos'],
-  svg=planeta('map',['#FFFBFB','#F8DEE0'],['#DB98A2','#A04257'],['#FAE2E4','#5B9FC8'],mapas))])]
+  svg=planeta('map',['#FFFBFB','#F8DEE0'],['#DB98A2','#A04257'],['#FAE2E4','#5B9FC8'],mapas))]),
+ dict(n='El trabajo real',g=8,cielo='#F3F6EE',au=['#D6D9F6','#F8D9C2','#C6E6E0','#F0D3EA','#D5E8BE'],es='#A9B87A',mundos=[
+ dict(i=25,n='Textos',dx=38,c='#4A4FA3',r='Python',t='Encuentra lo que dice la gente en miles de comentarios.',id='textos',pre='txt',nom=['Textos básico','Textos intermedio','Textos avanzado'],pide='python-basico',tema=['imprenta','librero','plaza'],
+  svg=planeta('txt',['#FAFAFF','#DDE0F6'],['#9DA2DC','#4A4FA3'],['#E0E2F7','#F2A24C'],textos)),
+ dict(i=26,n='Industrias',c='#9A4417',r='Estadística',t='Conoce las preguntas y los números de cada tipo de empresa.',id='industrias',pre='ind',nom=['Industrias básico','Industrias intermedio','Industrias avanzado'],pide='estadistica-basico',tema=['avenida','parcela','aeropuerto'],
+  svg=planeta('ind',['#FFFCF8','#FAE3D2'],['#E0A27C','#A8511F'],['#FBE6D7','#5DA9A0'],indus)),
+ dict(i=27,n='Equipo y clientes',dx=-1,c='#1F6A66',r='Estadística',t='Trabaja con personas, entiende qué necesitan y cobra bien.',id='equipo',pre='equ',nom=['Equipo básico','Equipo intermedio','Equipo avanzado'],pide='estadistica-basico',tema=['remo','campamento','orquesta'],
+  svg=planeta('equ',['#F8FEFD','#D2EDE8'],['#7FC0B6','#26786F'],['#D6EFEA','#E8743B'],equi)),
+ dict(i=28,n='Tu carrera',c='#83376F',r='SQL',t='Consigue el trabajo, crece y escoge a dónde vas.',id='carrera',pre='car',nom=['Carrera básica','Carrera intermedia','Carrera avanzada'],pide='sql-basico',tema=['sendero','puertas','escalinata'],
+  svg=planeta('car',['#FFFAFE','#F4DDEE'],['#D09AC4','#8C3B78'],['#F6E0F0','#F2B64C'],carre)),
+ dict(i=29,n='Proyectos',c='#4F6F24',r='Python',t='Haz tres proyectos completos, como en un trabajo de verdad.',id='proyectos',pre='pry',nom=['El proyecto de la analista','El proyecto de la científica','El proyecto de la ingeniera'],pide='python-basico',tema=['panaderia','gimnasio','cafeteria'],
+  svg=planeta('pry',['#FCFFF6','#E2F0CC'],['#A6C678','#587D2A'],['#E6F2D2','#E8743B'],proye))])]
 st=lambda x,y,s,c: P(f'M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}Z',c)
 def main():
   h=open(R+'index.html').read();a=open(R+'app/app.js').read();I=json.load(open(R+'contenido/indice.json'));cu=[]

@@ -1,0 +1,50 @@
+# 25
+Palabras vacías|stopwords|Palabras muy comunes que casi no dicen el tema.|de, la, que, y
+Lematizar|lemma|Llevar cada palabra a su forma de diccionario.|fui, voy, iremos → ir
+N-grama|bigrama|Grupo de palabras seguidas.|“no llegó” es un bigrama.
+TF-IDF||Peso que sube si una palabra es común en un texto y rara en los demás.|“alergia” pesa más que “producto”.
+Kappa||Mide si dos personas etiquetan igual, más allá de la suerte.|0.8 es muy buen acuerdo.
+BM25||Fórmula clásica para ordenar resultados de búsqueda.|La usan muchos buscadores de tiendas.
+WER|tasa de error por palabra|Porcentaje de palabras mal escritas al pasar voz a texto.|8 % es bueno, si no falla en los folios.
+Anonimizar||Quitar lo que permite saber de quién se habla.|“La única dentista de Tequila” no es anónima.
+# 26
+Merma||Producto que se pierde, se tira o se roba.|3 % de la venta en una tienda.
+Rotación de inventario||Cuántas veces se vende todo el inventario en un periodo.|12 al año: una vez al mes.
+Morosidad||Parte del crédito que no se paga a tiempo.|4 de cada 100 pesos prestados.
+Siniestralidad||De cada peso cobrado por un seguro, cuánto se pagó en daños.|65 %
+Selección adversa||Se inscriben sobre todo quienes más van a usar algo.|Seguros con el mismo precio para todos.
+Riesgo moral||Cuidarse menos porque alguien más paga el daño.|Dejar el coche en la calle porque está asegurado.
+ARPU||Ingreso promedio por cliente en un periodo.|180 pesos al mes.
+ROAS||Venta que dice causar cada peso de publicidad.|4 pesos vendidos por peso gastado.
+Última milla||Tramo final de una entrega, hasta la puerta.|Suele ser lo más caro del envío.
+OEE||Qué parte del tiempo una máquina produce piezas buenas a su ritmo.|60 % es común; 85 % es excelente.
+RevPAR||Ingreso por cuarto disponible en un hotel.|Precio promedio por ocupación.
+Factor de planta||Qué tanto produce una planta de energía contra su máximo.|Un panel solar: cerca de 25 %.
+Huella de carbono||Gases de efecto invernadero que causa algo, medidos en CO₂.|Un vuelo, un kilo de carne, una fábrica.
+Mantenimiento predictivo||Reparar cuando los datos avisan, antes de que falle.|Un motor que vibra distinto.
+# 27
+Kanban||Tablero con lo que falta, lo que está en curso y lo terminado.|Máximo 3 cosas en curso.
+Retrospectiva||Plática para revisar qué funcionó y qué cambiar al terminar algo.|Una hora cada dos semanas.
+Alcance|scope|Lo que incluye un proyecto y lo que no.|“Tres tableros; no incluye capacitación.”
+Anticipo||Parte del pago que se da antes de empezar.|50 % al firmar.
+Acuerdo de confidencialidad|NDA|Papel donde prometes no contar lo que veas.|Se firma antes de recibir datos.
+Minuta||Resumen de una junta: qué se decidió, quién lo hace y cuándo.|Tres renglones.
+Retroalimentación|feedback|Decirle a alguien qué hizo, qué causó y qué podría cambiar.|“Cuando llegas tarde, empezamos sin tus números.”
+Hoja de ruta|roadmap|Lo que se hará y en qué orden, por temporadas.|Ahora, después, algún día.
+Gestión del cambio|change management|Ayudar a la gente a dejar una costumbre y tomar otra.|Empezar con tres personas con ganas.
+# 28
+STAR||Forma de contar una experiencia: situación, tarea, acción y resultado.|90 segundos en una entrevista.
+ATS||Programa que revisa currículums buscando palabras de la vacante.|Por eso escribes “SQL” tal cual.
+Junior||Persona que empieza y recibe tareas claras.|0 a 2 años, más o menos.
+Senior||Persona que resuelve situaciones confusas y ayuda a otros.|No depende solo de los años.
+Prestaciones||Lo que recibes además del sueldo.|Seguro, vacaciones, aguinaldo.
+Contratista|contractor|Quien trabaja por su cuenta para una empresa, sin ser empleado.|Paga su propio seguro.
+Pregunta de Fermi||Estimar algo enorme partiéndolo en pedazos.|¿Cuántas tortillas se venden al día?
+Fondo de emergencia|colchón|Dinero guardado para vivir unos meses sin ingresos.|3 a 6 meses de gastos.
+Síndrome del impostor||Sentir que no mereces lo que has logrado, aunque sí.|Le pasa a casi todos.
+# 29
+Lift||Cuántas veces mejor eres que escoger al azar.|8 de 15 contra 4: lift de 2.
+Uplift||A quién le cambia algo una acción, y no solo quién está en riesgo.|Se queda solo si le llaman.
+Cuarentena||Tabla donde se apartan los datos malos con su razón.|“Total negativo.”
+Grano||Qué representa cada renglón de una tabla.|Un producto de un ticket.
+Runbook||Hoja con los pasos para arreglar una falla.|“Si no cuadra: 1. avisa, 2. compara por tienda…”

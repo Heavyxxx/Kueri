@@ -1,0 +1,102 @@
+ind-b-1-4|Los quito, venden muy poco|Les subo el precio
+ind-b-1-5|Se vendieron hoy y el sistema aún no lo sabe|El sistema tiene razón, hay que buscar mejor
+ind-b-1-6|El color de las bolsas que más piden|La hora exacta en que se abre
+ind-b-2-4|Esconderlo hasta el último paso para que ya no se arrepientan|Quitar los productos que pesan mucho del catálogo
+ind-b-2-5|Que esa gente tiene menos dinero|Que está bien, el celular es para ver
+ind-b-2-6|Sí, porque vendimos tres veces lo de siempre|No, porque hubo que dar descuentos
+ind-b-3-4|Cuánto se paga de renta en todo el año completo|Si los otros restaurantes de la calle abren
+ind-b-3-5|Siempre, porque vender más nunca le hace daño a un negocio|Nunca, porque 28 % de comisión es muchísimo dinero
+ind-b-3-6|Venderla el martes como sopa del día|Subirle el precio para compensar
+ind-b-4-5|Sí, porque un porcentaje más bajo siempre es mejor|Sí, y si prestan el doble otra vez bajará más
+ind-b-4-6|Nada, porque el modelo solo mira números y datos|Que sean pocas colonias, para que no se note
+ind-b-5-4|Riesgo moral|Mala suerte
+ind-b-5-5|Selección adversa|Fraude
+ind-b-5-6|Sí, porque hay que recuperar lo que se pagó|Dejo de asegurar casas cerca del mar
+ind-b-6-5|El precio que pagarán en el año 3|Lo que hace la competencia
+ind-b-6-6|Les hago un descuento para que vuelvan|Nada, ellos se darán cuenta
+ind-b-7-4|Vendiste más de lo que dice tu propio sistema de caja|Contó también las ventas del mes pasado
+ind-b-7-5|Sí, es el mejor anuncio de todos los que tengo|Sí, pero solo el doble de dinero
+ind-b-7-6|Compra más, porque ya la conoce|Nada, porque ya no lo ve
+ind-b-8-4|Tocan más fuerte y esperan 10 minutos|Le cobro doble la segunda vuelta
+ind-b-8-5|Camiones más chicos para gastar menos|Otra ruta que no pase por Mérida
+ind-b-8-6|Nada, porque los datos no mienten ni se equivocan|Cuántos años tiene y cuándo entró a trabajar
+ind-b-9-4|Sí, el número subió|Sí, planear también cuenta
+ind-b-9-5|Compro más espacio para las piezas|Acelero la rápida para adelantar
+ind-b-9-6|¿Quién trabaja ese turno, para regañarlo?|¿Y si mejor abrimos los martes?
+ind-b-10-4|No, porque 3 % es tan poquito que ya casi es lo mismo|No, porque el 20 % estaba mal calculado desde el inicio
+ind-b-10-5|Sí, porque la encuesta es anónima para todos|Sí, para que su jefe pueda mejorar pronto
+ind-b-10-6|Excelente, así se ve quién trabaja más duro|Que también midan los clics del ratón
+ind-b-11-4|Ninguno, un precio es un precio|Que hay demasiados anuncios
+ind-b-11-5|Sí, porque deja 800 mil y cuesta 300 mil|Sí, y si pongo dos gano el doble
+ind-b-11-6|Que las casas bajaron de precio justo un día después de comprar|Que sus computadoras eran más lentas que las de la competencia
+ind-b-jefe-1|Cuántas inscripciones hubo cada mes en total|Cuántos kilos baja en promedio cada cliente
+ind-b-jefe-3|Un modelo que prediga la demanda|Un tablero con todas las piezas
+ind-b-jefe-6|Más gente en todas las áreas|Otra fábrica más grande
+ind-b-jefe-7|Claro que sí, y del más grande que haya|No trabajo con quien pide IA sin saber
+ind-i-1-4|Nada, porque esos son los clientes reales|La edad exacta de cada aprobado
+ind-i-1-5|Sí, porque el modelo es más justo que una persona|Sí, si se le contesta con amabilidad
+ind-i-1-6|Sí, sin pensarlo, porque mejora mucho la predicción|No, porque ese dato no es de dinero
+ind-i-2-5|Nada, porque no se perdió ningún peso|25 pesos, lo de una revisión normal
+ind-i-3-4|Sí, los números son muy claros|Sí, y habría que cerrarlo
+ind-i-3-5|A leer rayos X, pero solo de pacientes que ya conocía|Mucho: 71 % sigue siendo una calificación muy alta
+ind-i-3-6|Una memoria USB cifrada con contraseña|Que alguien de adentro me los pase
+ind-i-4-3|Sí, porque 40 % es demasiado para ser casualidad|No, porque más pruebas siempre es bueno
+ind-i-4-5|Sí, quiere decir que ya va bajando|Sí, los números oficiales no fallan
+ind-i-4-6|En el segundo, porque hubo 27 muertes más|En el primero, porque es más chico
+ind-i-5-5|Que se calientan demasiado y dejan de funcionar|Ninguno, porque en promedio alcanza muy bien
+ind-i-5-6|El precio del dólar de mañana|Cuántos habitantes hay
+ind-i-6-5|Sí, porque rindió más que las otras|Sí, y hay que sembrarla en todo
+ind-i-6-6|Fumigo todo el campo hoy mismo|Lo ignoro, está muy lejos
+ind-i-7-5|Que la publicidad está funcionando de maravilla|Que hay que construir más cuartos
+ind-i-7-6|No, porque 8.4 sigue siendo una calificación muy buena|Solo en verano, que es cuando hay más gente
+ind-i-8-3|Donde el hangar sea más barato de rentar|Donde llega el último vuelo del día
+ind-i-8-5|Porque tienes mala suerte y siempre llegas cuando se acaba de ir|Porque el reloj de la estación está adelantado un par de minutos
+ind-i-8-6|El mismo horario siempre, para que sea fácil|Quitarla, porque a las 11 no se usa
+ind-i-9-4|Sí, porque los resultados son lo que importa|Sí, porque es escuela particular
+ind-i-10-4|Les ofrezco paquetes más grandes con descuento|Los pongo de ejemplo para los demás
+ind-i-10-5|No, perder jugadores el primer día siempre es malo|No importa, lo que cuenta son las descargas
+ind-i-10-6|Si su dibujo es el más bonito|Si salió hace menos de un mes
+ind-i-11-3|Sí, porque 83 % es una marca histórica|Sí, y conviene venderlo caro ya
+ind-i-11-5|Seguro que sí, ganó tres seguidos|No, los entrenadores no influyen
+ind-i-11-6|Cuántos kilómetros corrió en todo el año|En qué posición juega y qué edad tiene
+ind-i-jefe-4|¿Cuánto gana exactamente cada egresado hoy en día?|¿Cuántos edificios nuevos tiene el campus?
+ind-i-jefe-5|Que sí, si predice|Solo como prueba
+ind-i-jefe-7|40 láminas a cada uno, con todo el análisis completo|El código, para que lo revisen con su propio equipo
+ind-a-1-3|Sí: 1,100 personas ya tienen trabajo gracias al taller|No, porque 7,900 se quedaron sin conseguir nada
+ind-a-1-4|A nadie, los requisitos son iguales|A quien no se organiza bien
+ind-a-1-6|Espero, porque solo son unas semanas|Lo publico, pero cambio tantito el texto
+ind-a-2-1|Sí, porque 30 % es un aumento muy fuerte|Sí, y el centro está haciendo más mal que bien
+ind-a-2-3|Se acaba el delito en esa zona de la ciudad|Los delincuentes se van a otra colonia y listo
+ind-a-2-5|Seguro que sí, porque 40 % es muchísimo|No, porque la luz no tiene nada que ver
+ind-a-2-6|Que sí, porque más vale prevenir que lamentar después algo peor|Que solo para quienes ya estuvieron alguna vez en la cárcel
+ind-a-3-3|Sí, 30 % menos cada año|Sí, si el comprador es chico
+ind-a-3-4|¿De qué tipo de árbol son y de qué altura llegan a ser?|¿Cuántos plantaron en total durante el año?
+ind-a-3-6|Lo tiro, porque un aparato barato no sirve|Le creo, porque mide más seguido
+ind-a-4-3|Sí, una red neuronal que aprenda de las 4 fallas|Sí, después de inventar unas 100 fallas más
+ind-a-4-4|Nada, porque todo va muy bien|Quién fabrica cada pieza
+ind-a-4-6|Le creo al modelo, que mide mil veces por segundo|Le explico que ahora eso lo hacen los sensores
+ind-a-5-5|Que vale la pena probarlo|Que 3 % es muy poco
+ind-a-5-6|Para adivinar cuándo conviene comprar dólares y acciones|Para nada, porque el dinero personal no tiene datos
+ind-a-6-2|Sí, cancelan justo la mitad|Sí, y hay que hacer diez más
+ind-a-6-4|Nada, si las pusiste es que te gustan|Te conoce mejor de lo que crees
+ind-a-6-6|Sí, porque la gente vota con sus clics|Sí, pero solo en la noche
+ind-a-7-3|Nadie, contestó la mayoría|Los jefes del programa
+ind-a-7-4|Se las doy, porque él paga el programa|Le mando solo las fotos más bonitas
+ind-a-7-6|Un sistema automático con doce servicios|Mi teléfono, para que me llamen siempre
+ind-a-8-4|Se los mando, porque un gobierno siempre tiene derecho|Que sí, pero cobrándoles por preparar la lista
+ind-a-8-6|Que nadie se enteró mientras se hacía|Que la empresa no cobró por los datos
+ind-a-9-3|Ninguno, porque se midieron igual|Que falta medir a otros el martes
+ind-a-9-4|Tres, uno por medida|Nueve, tres por tres
+ind-a-9-5|Lo dejo, porque los demás científicos lo entienden|Le cambio el nombre al gen en mi artículo
+ind-a-9-6|Lo guardo y no le digo a nadie para no quedar mal|Repito el experimento hasta que por fin salga
+ind-a-10-4|Sí, los datos son la prueba|Sí, y hay que avisar a la prensa
+ind-a-10-5|Usar una calculadora con más decimales|Nada, porque los números siempre cambian
+ind-a-10-6|Lo borro, porque la orden viene de mi jefe|Lo guardo en mi casa y no digo nada
+ind-a-11-1|A una fábrica que se queda sin piezas|A un banco que presta dinero
+ind-a-11-2|A un seguro que nadie usa|A una tienda con mucha merma
+ind-a-11-4|Digo que sí a todo y luego las busco en internet|Me quedo callado para no parecer nuevo
+ind-a-11-5|Mando un correo a todos con el cálculo correcto|Me callo, porque apenas voy llegando
+ind-a-jefe-1|Hospital: serías la única persona|Da igual, se aprende solo
+ind-a-jefe-3|Firmo, porque los números son más objetivos que yo|Tiro la tabla y lo decido con una moneda
+ind-a-jefe-5|“¿Cuántos días de vacaciones dan el primer año?”|“¿Aquí ya usan inteligencia artificial en todo?”
+ind-a-jefe-6|No se puede, hay que entrar a trabajar|Firmando un contrato por 5 años

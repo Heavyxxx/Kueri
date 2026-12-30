@@ -1,0 +1,111 @@
+est-b-1-1|Numérica entera
+est-b-1-2|tamaño de vaso
+est-b-1-4|Numérica entera
+est-b-1-6|¿De qué ciudad vienen los pedidos?
+est-b-2-4|Tiene demasiadas respuestas posibles
+est-b-3-4|El jugo se vende poco todo el año
+est-b-5-6|Una línea
+est-b-9-3|Borrar toda la tabla de edades
+est-b-10-3|Siempre: 9 más 7 entre dos da justo 8
+est-b-10-6|La de 2 votos
+est-b-14-5|La mediana es de 2 segundos
+est-b-16-5|Sí, falló por mucho
+est-b-17-4|Cuando las dos son mayores a 0.5
+est-b-18-2|Sol, ya le toca
+est-b-19-6|Comprar o ver el anuncio
+est-b-23-6|Que no hay ninguna relación entre las dos
+est-b-24-5|Para que gane el que de verdad es mejor
+est-b-24-6|Sí, porque vendió más justo cuando hizo publicidad
+est-b-25-3|¿Cuánto cuesta y a qué sabe?
+est-b-25-4|Es mentira, creció menos
+est-b-jefe-8|La muestra es demasiado grande
+est-i-1-5|En cada jugada pierdes 3 pesos
+est-i-2-5|Sale todo plano
+est-i-3-5|Las piezas con defecto en 100
+est-i-4-1|Cuánto mide o cuánto pesa una cosa
+est-i-4-4|Es normal, a veces pasa eso
+est-i-5-6|No, es casi igual a 1,000 gramos
+est-i-6-1|Completamente distintos entre sí
+est-i-6-5|Ninguna, hay que repetirlas
+est-i-7-1|Todos los datos, si son muchos, forman una campana
+est-i-7-3|No, nunca se puede
+est-i-7-4|Cerca de 2,000
+est-i-8-4|El error estándar es una equivocación al medir
+est-i-10-3|No, porque salió 48
+est-i-11-1|El botón sube las ventas un poco
+est-i-11-2|Un solo dato que sea distinto a los demás
+est-i-11-3|Es normal que a veces pase
+est-i-11-4|Quedó demostrado que no hay ningún efecto
+est-i-12-1|0.80
+est-i-12-5|Prueban que sí hay un efecto
+est-i-13-5|Sí, porque es menor que 0.05
+est-i-14-3|No rechazar: es una diferencia normal
+est-i-15-6|Una cola
+est-i-16-6|Como si fueran dos grupos distintos
+est-i-17-4|Sí, porque ya bajó de 0.05
+est-i-17-5|Los dos colores son muy distintos
+est-i-17-6|Para que al final gane el botón nuevo
+est-i-18-3|Que ya se demostró que no hay efecto
+est-i-19-2|Sí: con esa p, es pequeñísimo
+est-i-19-3|Olvidarlo
+est-i-19-6|Solo si fue significativo
+est-i-20-4|Hay muchísima relación
+est-i-20-5|¿Cuánto creció la venta de música este último año?
+est-i-21-3|Cada celular dura 40 años
+est-i-22-3|Para que la recta salga un poco más inclinada
+est-i-23-3|El modelo le atina al precio de 60 de cada 100 casas
+est-i-23-6|Sí, siempre debe pasar de 0.9
+est-i-25-4|Los datos nuevos vienen mal
+est-i-jefe-3|No se sabe, porque 115 está cerca
+est-i-jefe-4|Los dos botones son idénticos
+est-i-jefe-8|Hay que lanzarlo ya mismo
+est-a-1-5|Que la prueba se equivoca muy poco
+est-a-2-5|Gana quien tenía la previa más alta
+est-a-2-6|Los datos la corrigen solos
+est-a-3-5|La de 1 reseña, es perfecta
+est-a-3-6|La mitad
+est-a-4-6|Solo el de valores p
+est-a-5-5|En la verosimilitud el modelo está fijo y cambian los datos
+est-a-5-6|Que p es 0.5, como siempre
+est-a-6-1|Que haces el estudio dos veces
+est-a-6-5|Para conseguir más datos de los que hay
+est-a-6-6|Sí, con muchísimas copias
+est-a-7-2|Que los datos forman una campana
+est-a-7-3|Siempre da un resultado significativo
+est-a-7-5|p es 0, así que es imposible fallar
+est-a-8-4|Con temperaturas medidas cada hora
+est-a-8-5|El orden que tenían los datos
+est-a-9-3|Todos son muy distintos
+est-a-9-4|Que todos son distintos
+est-a-10-3|Hay que comerlo a diario
+est-a-10-4|Suben las falsas alarmas
+est-a-10-5|No corregir nada, para no perder ninguno
+est-a-10-6|Reportar solamente lo que salió bien
+est-a-11-3|La alberca se devaluó con los años
+est-a-11-4|El color de la mochila y la estatura
+est-a-11-5|Sí, porque ya no queda nada más
+est-a-11-6|La cantidad de columnas
+est-a-12-4|Sí, hay bastante
+est-a-12-6|Que alto es el mejor de todos
+est-a-13-2|¿Cuánto va a gastar el cliente?
+est-a-13-3|Al final de la S
+est-a-13-4|Subirlo, por ejemplo a 90 por ciento
+est-a-13-6|Sí, porque 99 es casi una exactitud perfecta
+est-a-14-4|Que el riesgo se duplica
+est-a-14-6|Gravísimo: el doble de personas va a enfermar
+est-a-15-4|El modelo mejora casi el doble
+est-a-16-2|B recibió a muchas más personas
+est-a-16-4|Hay un error en la cuenta del total
+est-a-16-5|Usar muchos más decimales
+est-a-16-6|Es imposible, alguien sumó mal
+est-a-17-2|Que las dos vendían exactamente igual
+est-a-17-3|A los de 5 y los de 10
+est-a-17-5|El segundo examen fue más fácil
+est-a-18-2|Tendencia larga
+est-a-18-3|Sí, 20 por ciento es muchísimo
+est-a-19-4|Con meses escogidos al azar
+est-a-19-6|125 piezas, ni una más ni una menos
+est-a-20-3|Que no funciona la tarjeta
+est-a-20-5|Comprar un millón de una vez
+est-a-20-6|“z = 1.9 y p = 0.055, así que no rechazamos la hipótesis nula al 5 por ciento.”
+est-a-jefe-8|Agregarle más variables

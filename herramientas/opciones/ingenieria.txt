@@ -1,0 +1,181 @@
+ing-b-1-1|El analista de ventas
+ing-b-1-4|La base de la caja no guarda las ventas
+ing-b-1-6|Que use las herramientas más nuevas
+ing-b-2-1|Nada: algún día de la semana llegará
+ing-b-2-3|Borrarla, porque nadie la usa
+ing-b-3-3|XLS
+ing-b-3-6|Sale un error y no se carga
+ing-b-4-5|Ninguno: así todo ocupa menos espacio en la tabla
+ing-b-5-2|Extraer
+ing-b-5-4|Un poco de espacio en el disco
+ing-b-6-4|Guarda la base en la memoria de la nube
+ing-b-7-4|execute("SELECT * FROM c WHERE nombre = ?", (n,))
+ing-b-7-6|Sí, para todo
+ing-b-9-5|La crea sola y pone vacíos en las filas viejas
+ing-b-9-6|Porque to_sql no funciona con índice
+ing-b-10-3|Que tarda más que dos funciones chicas
+ing-b-10-6|Sí, siempre desde cero
+ing-b-11-5|Se ordenan bien, como números
+ing-b-12-5|solo el producto
+ing-b-13-1|Agregar las filas de hoy al final del archivo
+ing-b-13-4|Reviso fila por fila qué faltó
+ing-b-14-4|Su nombre
+ing-b-14-6|No, cada vez suma algo
+ing-b-15-3|Sí, porque cambió
+ing-b-15-4|Espero un día a que haya datos
+ing-b-16-2|Que hace la tubería mucho más lenta
+ing-b-16-4|Las borro todas y no digo nada a nadie
+ing-b-17-3|Sí, rollback deshace todo
+ing-b-17-4|Las ventas de ayer
+ing-b-17-6|Automático: corre solo
+ing-b-18-5|La de cantidad de filas
+ing-b-18-6|Los datos malos de hoy
+ing-b-19-3|“error inesperado, favor de revisar el sistema”
+ing-b-19-4|El número de filas cargadas
+ing-b-20-3|Marzo, porque el 03 va primero
+ing-b-20-5|¿Cuánto vendieron el lunes?
+ing-b-20-6|La tarea corre dos veces seguidas esa noche
+ing-b-21-1|Cada 5 minutos, todo el día
+ing-b-21-4|La segunda espera a la primera
+ing-b-21-6|Moverla a las 2:05 de la mañana
+ing-b-22-1|Pido otra vez de inmediato, más rápido
+ing-b-23-2|Sí: con el segundo commit ya desapareció
+ing-b-24-2|El tablero de ventas
+ing-b-24-3|ventas marzo final 2 (bueno).csv
+ing-b-24-6|Que tarda un poco más en abrir
+ing-b-jefe-1|Que contrate a alguien para copiarlos
+ing-b-jefe-6|Pone ceros en Sur para que cuadre
+ing-i-1-2|La caja
+ing-i-1-3|El analista que hizo el reporte
+ing-i-1-5|Sí, porque suma todo rapidísimo y es más moderno
+ing-i-2-2|Un hecho
+ing-i-2-6|Sale en el reporte como “otro”
+ing-i-3-5|Un curso para aprender JOIN
+ing-i-4-6|La tabla se ve más completa y clara
+ing-i-5-1|Es demasiado largo para una tabla
+ing-i-5-4|Se lee y se escribe mucho más fácil
+ing-i-5-5|No, porque ya hay una llave nueva
+ing-i-5-6|Ninguna: se deja vacía
+ing-i-6-5|La que tiene “desde” más viejo
+ing-i-6-6|Sí, una versión por segundo
+ing-i-7-4|Exactamente lo mismo, porque los datos no cambiaron
+ing-i-7-6|Se pierde del reporte
+ing-i-8-4|Sale en cero, como debe ser
+ing-i-8-6|En cada consulta que lo pida
+ing-i-9-1|En cada pedido que hace
+ing-i-9-2|Agregar otros JOIN más
+ing-i-9-5|Que hay dos personas distintas que se llaman Ana
+ing-i-9-6|Sí: siempre hay que normalizar todo
+ing-i-10-2|Sumar todas las ventas de un año
+ing-i-11-5|Guardar, porque los datos siempre crecen
+ing-i-11-6|Lo diseño para el tamaño de Google desde hoy
+ing-i-12-3|Las consultas vuelan, porque cada quien tiene su carpeta
+ing-i-12-5|El año 2026 tiene demasiados datos
+ing-i-12-6|Borro el año y lo cargo todo
+ing-i-13-3|Las búsquedas por cada columna
+ing-i-13-4|La que tiene textos más largos
+ing-i-13-5|Sí, ayuda igual que un índice de fecha
+ing-i-13-6|Sí, siempre que exista
+ing-i-14-1|Una vista normal
+ing-i-14-5|Las de hoy hasta ese minuto
+ing-i-15-5|Que la consulta vaya más rápido
+ing-i-15-6|Arreglo los números de oro a mano
+ing-i-16-1|Que las consultas corran más rápido en la base
+ing-i-16-4|Solo plata, porque es la que cambió
+ing-i-17-5|Siempre: un solo error basta para detener todo
+ing-i-17-6|Prometer que voy a tener más cuidado
+ing-i-18-4|Empieza la A, por orden
+ing-i-20-4|El servidor los atiende a todos
+ing-i-20-5|Que el cobro tarde más
+ing-i-21-2|A qué hora empieza cada tarea en el reloj
+ing-i-21-3|Mide cuánta memoria usa cada una de las tareas
+ing-i-21-4|Dentro del orquestador, para que todo quede junto
+ing-i-22-4|Enero correcto, como fue
+ing-i-22-5|Seguir hasta que acabe
+ing-i-22-6|Desde el principio, para no equivocarme
+ing-i-23-5|Hubo un error en el sistema y ya se corrigió
+ing-i-23-6|Cambio marzo sin avisarle
+ing-i-24-3|DISTINCT solo sirve con una columna a la vez
+ing-i-24-5|Sí, porque todo es igual
+ing-i-25-5|Lo mismo que la primera
+ing-i-25-6|La suma de todo
+ing-i-26-4|Nada: mientras más grandes, más rápido termina
+ing-i-26-6|Un INSERT por cada fila, con paciencia
+ing-i-27-1|Sí, aparece con fecha nueva
+ing-i-27-3|Las dos filas
+ing-i-28-2|Cambiar pesos a dólares sin avisar
+ing-i-28-3|Revisar que la columna sea número
+ing-i-28-5|En el tablero, cuando alguien lo abra
+ing-i-29-2|Hacia arriba: de dónde viene
+ing-i-29-5|Más tablas, pero con nombres mucho más largos
+ing-i-29-6|La dejo prendida, por si acaso sirve
+ing-i-jefe-5|Tipo 1, se reemplaza
+ing-a-1-2|Sí, para terminar más rápido
+ing-a-1-5|Rentar más servidores para repartir el trabajo
+ing-a-2-5|Se empieza a contar desde cero
+ing-a-2-6|180, porque 100 más 80 da eso exactamente
+ing-a-3-1|Sí, Spark es rapidísimo
+ing-a-3-2|Lo hace exactamente en el orden que pusiste
+ing-a-3-6|La calcula una vez
+ing-a-4-1|Contar cuántas ventas hizo cada cliente
+ing-a-4-2|Agrupar mejor y más rápido
+ing-a-4-3|Muevo las ventas a donde está la tabla de tiendas
+ing-a-4-6|Un cambio de moneda de las ventas
+ing-a-5-5|Se reparten entre todas
+ing-a-5-6|país del cliente
+ing-a-6-2|En vivo, siempre
+ing-a-6-3|¿Quién va a pagar los servidores?
+ing-a-6-5|Medio día en vivo y medio por lotes
+ing-a-7-4|Se perdieron las de esa hora
+ing-a-7-5|Es un defecto conocido: ocupa más espacio cada día
+ing-a-8-1|Que sus mensajes se dupliquen
+ing-a-8-4|Cien, para que vaya rápido
+ing-a-8-5|Es un error de la red de Kafka
+ing-a-8-6|Nada: Kafka mantiene siempre el orden de todo
+ing-a-9-1|Exactamente una vez: cada visita es importante
+ing-a-9-5|El almacén, cuando guarda el evento
+ing-a-10-3|Ventana fija
+ing-a-11-2|Normal: entra en la suya
+ing-a-11-5|Nada, porque solo es un teléfono entre miles
+ing-a-11-6|Nada: es hacer el mismo trabajo dos veces
+ing-a-12-2|Nada: tres copias ya son suficientes
+ing-a-12-3|Sí: las otras dos quedan intactas
+ing-a-12-4|Un respaldo atrasado
+ing-a-12-6|Hacer dos respaldos por noche
+ing-a-13-2|Queda parejo en las 26 letras
+ing-a-13-3|Le pregunto solo a uno de ellos
+ing-a-13-5|Nada: cada máquina hace su parte y ya está
+ing-a-13-6|Desde el primer día, por si crece
+ing-a-14-5|Nada, la caché siempre es así
+ing-a-14-6|Todo sigue ordenado, porque se cuida solo
+ing-a-15-3|Hay que buscar el respaldo de ese día
+ing-a-15-6|Un lago, un almacén y diez ingenieros
+ing-a-16-2|Son dos nombres de la misma cosa, según la versión
+ing-a-16-3|Nada, porque el nombre no cambia nunca
+ing-a-16-5|En el Dockerfile, en la última línea
+ing-a-17-3|Con la base real completa de producción
+ing-a-17-4|Más pruebas de código, con más casos
+ing-a-17-6|Un comentario
+ing-a-18-2|Que el robot está fallando hoy
+ing-a-18-3|Buscar la causa con calma
+ing-a-18-5|Lo publico ahora mismo
+ing-a-19-2|Una meta de ventas
+ing-a-19-5|Volumen
+ing-a-20-2|Todas, una por una, desde enero
+ing-a-20-4|Se borran, porque ya nadie las abre
+ing-a-20-6|Que alguien trabaje de noche
+ing-a-21-3|Sí: un hash no se puede leer al revés nunca
+ing-a-21-5|En la tabla de clientes, que es la oficial
+ing-a-21-6|No, porque no trae el nombre de nadie
+ing-a-22-1|Correcto: son los datos más completos
+ing-a-22-3|Nada, porque el modelo se adapta solo
+ing-a-22-4|Solo el archivo del modelo final
+ing-a-22-6|De una consulta al almacén, cada vez que pagan
+ing-a-23-4|Porque no lo conozco y es difícil de aprender
+ing-a-23-5|No va a fallar, porque ya la probé muchas veces
+ing-a-23-6|Contesto algo que suene bien y sigo
+ing-a-24-1|Un manual completo de 90 páginas
+ing-a-24-2|Una ventaja: así nadie más se mete
+ing-a-24-6|Nada, porque el código es lo que importa
+ing-a-jefe-1|Dos sistemas separados que lean las bicis cada uno
+ing-a-jefe-5|Al azar, para que quede parejo

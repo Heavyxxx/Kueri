@@ -1,0 +1,206 @@
+pro-b-1-1|Que tenga más de 99 % de exactitud
+pro-b-1-2|Que la libreta tarde más
+pro-b-1-3|A los modelos les faltaba exactitud
+pro-b-1-6|La red más grande que se pueda pagar
+pro-b-2-3|Falla, porque ya es otro día
+pro-b-2-5|El modelo aprende más, porque ve dos versiones
+pro-b-2-6|Le pongo un comentario a cada parte
+pro-b-3-3|Nada, ya la borré y nadie la vio
+pro-b-3-5|Queda más seguro
+pro-b-3-6|Para gastar menos en servidores
+pro-b-4-3|Cambia una letra
+pro-b-4-5|Hacer buena ciencia
+pro-b-5-2|Bien hecho, así todo queda en la misma escala
+pro-b-5-5|Da un error y te dice en cuál columna
+pro-b-6-3|Correr el modelo de hoy con los datos de entonces
+pro-b-6-4|Sí, si la página se ve confiable
+pro-b-6-6|Que conteste más rápido
+pro-b-7-4|“Error 500: los datos enviados no son válidos”
+pro-b-7-5|Contesto igual, porque el modelo siempre da un número
+pro-b-7-6|Rechazarlo y avisar
+pro-b-8-4|Sí, porque en general es mejor
+pro-b-8-5|Cuando alguien del equipo se acuerda de correrlas
+pro-b-8-6|Python redondea mal las sumas muy pequeñas
+pro-b-9-5|No, solo las buenas
+pro-b-9-6|Cuando llegue a las 100 pruebas exactas
+pro-b-10-1|Al momento, cuando abren el correo
+pro-b-10-3|Entrenar el modelo en cada visita
+pro-b-11-4|Un modelo mejor, que nunca fallara
+pro-b-11-5|Lo llamo dos veces y uso la que llegue primero
+pro-b-11-6|Sí, el promedio es lo más seguro
+pro-b-jefe-1|Por lotes de noche, porque es más barato
+pro-b-jefe-5|Lo subo ya, porque es muy chiquito
+pro-b-jefe-6|Entreno uno nuevo rápido
+pro-i-1-5|En cada petición
+pro-i-1-6|Un correo automático cada minuto
+pro-i-2-6|Un error de red
+pro-i-3-4|El modelo nuevo falla la mitad
+pro-i-3-5|Es más seguro y más ordenado
+pro-i-3-6|Se calculan solas poco a poco, sin problema
+pro-i-4-1|Tardaba más en contestar
+pro-i-4-5|Sí, porque marzo es más reciente que enero
+pro-i-4-6|Sí, porque 1.79 es menor que 1.80
+pro-i-5-1|Si la gente compra más con el nuevo
+pro-i-5-2|Si contesta más lento que el otro
+pro-i-6-3|La gente empezó a ganar mucho más dinero
+pro-i-6-6|La apago todo diciembre
+pro-i-7-1|Nada, solo queda esperar el año
+pro-i-7-4|Más clientes aprobados que sí pagaran
+pro-i-7-6|Que se caiga una hora y todos lo noten
+pro-i-8-3|Estarán cada vez más atentos
+pro-i-8-5|“ERROR: revisar el servidor cuanto antes”
+pro-i-9-3|Le doy el precio de hoy, que es mejor
+pro-i-9-4|Comparando la hora de cada una
+pro-i-9-5|Que el disco se gasta más rápido
+pro-i-10-2|Siempre, porque la fecha es la misma
+pro-i-10-4|Promediar los números que les salieron
+pro-i-10-5|Que los dos tarden lo mismo en correr
+pro-i-10-6|Encontré una columna muy buena
+pro-i-11-2|Con diez años, todos parejos
+pro-i-11-4|Aprende gustos nuevos
+pro-i-11-5|Una computadora con más memoria
+pro-i-jefe-1|El p95 de la respuesta
+pro-i-jefe-4|Entreno otra vez con todo junto para que se acostumbre
+pro-i-jefe-7|A nadie, porque ya quedó arreglado y fue algo interno
+pro-a-1-4|Sí, porque cambió lo que significa la columna
+pro-a-1-5|Los usa igual, para no atrasarse
+pro-a-1-6|Solo la jefa de los dos equipos
+pro-a-2-1||Entrenando mucho más seguido
+pro-a-2-3|Sí, porque la gente ya votó con sus clics
+pro-a-2-5|Las buenas decisiones
+pro-a-2-6|Solo los clics y las ventas de cada producto
+pro-a-3-6|Compro otra para repartir la carga
+pro-a-4-3|Espero a ver si de verdad hace falta
+pro-a-4-4|Va diez veces más rápido, porque la memoria se reparte
+pro-a-4-5|Que todos esperen un minuto cada uno
+pro-a-5-1||Copiar el modelo
+pro-a-5-4|Que faltan decimales para ser exacto
+pro-a-5-5|Le escribo en las instrucciones, muy claro, que nunca obedezca a los correos
+pro-a-5-6|¿Qué librería de seguridad es la más usada?
+pro-a-6-3|Lo lanzo, porque solo fue una frase corta
+pro-a-6-4|Que sea el modelo más caro que haya
+pro-a-6-6|Contestar algo amable con lo que sabe en general
+pro-a-7-3|Que sí se puede
+pro-a-7-4|Sí, porque los dos son México
+pro-a-7-5|La hoja completa del modelo, para que la revise con calma
+pro-a-8-3|“Tener más cuidado con los archivos vacíos”
+pro-a-8-4|Le pido que no se repita
+pro-a-8-5|Que Juan no es bueno para este trabajo
+pro-a-9-3|Lo dejo prendido, por si alguien lo usa algún día
+pro-a-9-4|Todos los datos personales, por si acaso
+pro-a-10-1|¿Cuánto tienen pensado pagar por él?
+pro-a-10-4|Nada, hasta que haya comprado por lo menos cinco veces
+pro-a-10-5|Todo al momento, para que esté fresco
+pro-a-10-6|Me quedo callado y pienso
+pro-a-11-1|Que tenga 40 páginas y muchos dibujos
+pro-a-11-4|No, porque al final no se usó
+pro-a-11-5|En un Word, en el escritorio de quien lo hizo
+pro-a-jefe-1|Reescribirlo en un lenguaje más moderno
+pro-a-jefe-3|El modelo actual, porque costó mucho trabajo hacerlo
+pro-a-jefe-6|Lo borro hoy mismo, para dejar de pagar
+pro-a-jefe-7|“Migré todo el servicio a contenedores, con integración continua”
+map-b-1-1|Los nombres y las edades de cada uno
+map-b-1-2|¿Cuánto vendió cada tienda durante mayo?
+map-b-1-3|Mapa de colores
+map-b-1-5|Sí, en esa colonia se quejan más
+map-b-2-2|El mapa está desactualizado
+map-b-2-6|1 o 2|Unos 14
+map-b-3-4|Python te avisa con un error muy claro
+map-b-3-6|Para evitar las tormentas del Atlántico
+map-b-4-3|MultiPoint
+map-b-4-4|Polygon
+map-b-5-4|Lo sorteo cada vez que pasa
+map-b-5-6|Metros cuadrados, pero redondeados
+map-b-6-1|Las claves ocupan menos espacio en disco
+map-b-6-2|INEGI cambió la clave este año
+map-b-6-5|Que se borren las zonas sin pedidos
+map-b-7-3|Sí, 125 es de las tasas más altas de todas
+map-b-7-4|El mismo, pero más oscuro
+map-b-7-5|Color, porque llama más la atención
+map-b-7-6|Los datos de cada zona
+map-b-8-2|El cliente vive justo en el zócalo
+map-b-8-5|Abro 40 cuentas y reparto las direcciones
+map-b-8-6|Que los colores se distingan bien
+map-b-9-3|En Mérida, por ser más
+map-b-9-4|Siempre adentro de él
+map-b-9-6|Uso otro método que dé otro centro
+map-b-10-1|Los colores escogidos son muy pálidos
+map-b-10-5|Unos 20
+map-b-10-6|Blanco, igual que las de cero
+map-b-11-1|Se ven mejor
+map-b-11-3|Los hago más grandes y rojos
+map-b-jefe-1|Que el internet no esté lento
+map-b-jefe-5|Sí, si se hace un poco más grande, de 4 km
+map-b-jefe-6|El nombre y la casa de cada cliente que ha comprado
+map-b-jefe-7|Sí, ya, antes de que alguien más la ponga ahí
+map-i-1-1|Groenlandia, un poco
+map-i-1-3|Mercator web, la más usada
+map-i-1-6|Que las dos se hayan tomado en el mismo año
+map-i-2-4|Porque caben más y la cuenta sale más rápida
+map-i-2-5|Los hago todavía más chicos
+map-i-2-6|Los cuadros salen en metros en vez de grados
+map-i-3-3|Para que la búsqueda no termine tan pronto
+map-i-3-4|Digo que no hay tiendas
+map-i-4-4|Que vendan el doble en esa zona
+map-i-4-5|500 metros exactos
+map-i-4-6|Un círculo de 1 centímetro
+map-i-5-2|Más detalle de cada cuadra
+map-i-5-3|Subo h para suavizarlo
+map-i-5-4|Porque hubo robos en las lanchas del lago
+map-i-6-2|JOIN … ON colonia.nombre = pedido.colonia_nombre
+map-i-6-4|geometry
+map-i-6-5|PostGIS está fallando
+map-i-7-3|Sí, para eso sirve la caja que se dibuja
+map-i-7-4|Un parque casi redondo
+map-i-8-4|El chofer sí se movió y no lo dijo
+map-i-8-5|Se borra, porque está mal
+map-i-8-6|Está perfecto, porque el coche es de la empresa y paga ella
+map-i-9-1|Un círculo perfecto alrededor del punto
+map-i-9-5|Casi ninguna, es el promedio
+map-i-9-6|Sí, deberían medir lo mismo
+map-i-10-1|Sí, porque las dos cosas suben juntas
+map-i-10-3|Usar la rejilla que muestre más patrón
+map-i-10-4|Tomo solamente el cuadro que cae en el centro de cada municipio
+map-i-10-6|Triangulación
+map-i-11-2|Que ahí no vive ninguna persona
+map-i-11-5|Porque contaste dos veces las que están en esquina
+map-i-11-6|No lo uso, porque seis años son demasiado tiempo
+map-i-jefe-1|Hacer el mapa ya
+map-i-jefe-5|La dejo, porque está a menos de 500 metros
+map-i-jefe-6|Más viajes de los mismos usuarios
+map-i-jefe-7|Ignoro al vecino, los datos mandan
+map-a-1-2|Lo comparo con 0.05, que es el límite que siempre se usa
+map-a-1-4|Un error seguro, hay que borrarla
+map-a-1-6|Sí, que los vecinos se copian
+map-a-2-3|Reviso que el mapa se vea bien liso
+map-a-2-5|Sí, si la montaña es chica
+map-a-2-6|Pongo el promedio de todas
+map-a-3-5|Es una ley de la física, como la de Newton
+map-a-3-6|Nada más, porque el modelo ya tomó en cuenta a toda la gente
+map-a-4-1|Es mucho más lento cuando hay más de mil puntos en el mapa
+map-a-4-4|Salen muchos más grupos
+map-a-4-6|Funciona bien en los dos lugares
+map-a-5-6|Sí, seguro: el NDVI bajo significa plaga
+map-a-6-2|Llega antes y encuentra la mejor
+map-a-6-4|El algoritmo, por uno que sepa de maratones
+map-a-6-6|Nada, porque esa es la ruta más corta
+map-a-7-1|Siempre, porque revolver es más justo para todos
+map-a-7-4|La latitud y la longitud exactas
+map-a-7-6|Que el modelo está perfecto, porque se compensan
+map-a-8-4|Reviso las 20,000 cada vez, para no equivocarme
+map-a-8-5|La hora en que llegó al servidor
+map-a-8-6|Que la app sea gratis y no tenga anuncios
+map-a-9-1|Sí, porque son millones de viajes
+map-a-9-4|Que hubo un error de captura
+map-a-9-5|Alguien hackeó los relojes de los soldados y los publicó
+map-a-9-6|Claro, si solo miramos los fines de semana y sin decir nombres
+map-a-10-3|Que el mapa se vea más como una fotografía real
+map-a-10-5|Una línea más limpia entre los dos
+map-a-10-6|Quito los estados menos poblados
+map-a-11-1|“Mapa de cobertura de tiendas y población en la zona sur”
+map-a-11-2|Hago el mapa más grande para que quepan
+map-a-11-3||Ve más claro
+map-a-11-5|Que falta el año de en medio
+map-a-jefe-4|Y, porque son más personas y eso es lo único que cuenta
+map-a-jefe-6|Quito P3 del análisis y sigo con los demás
+map-a-jefe-7|Nada, porque en septiembre casi nadie se enferma

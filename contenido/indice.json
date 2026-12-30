@@ -73,5 +73,20 @@
  {"id": "produccion-avanzado", "pre": "pro-a-", "mundo": 23, "nivel": 2, "nombre": "MLOps avanzado", "tema": "astillero", "archivo": "produccion-avanzado.json", "pide": "produccion-intermedio"},
  {"id": "mapas-basico", "pre": "map-b-", "mundo": 24, "nivel": 0, "nombre": "Mapas básico", "tema": "brujula", "archivo": "mapas-basico.json", "pide": "python-basico"},
  {"id": "mapas-intermedio", "pre": "map-i-", "mundo": 24, "nivel": 1, "nombre": "Mapas intermedio", "tema": "mirador", "archivo": "mapas-intermedio.json", "pide": "mapas-basico"},
- {"id": "mapas-avanzado", "pre": "map-a-", "mundo": 24, "nivel": 2, "nombre": "Mapas avanzado", "tema": "caminos", "archivo": "mapas-avanzado.json", "pide": "mapas-intermedio"}
+ {"id": "mapas-avanzado", "pre": "map-a-", "mundo": 24, "nivel": 2, "nombre": "Mapas avanzado", "tema": "caminos", "archivo": "mapas-avanzado.json", "pide": "mapas-intermedio"},
+ {"id": "textos-basico", "pre": "txt-b-", "mundo": 25, "nivel": 0, "nombre": "Textos básico", "tema": "imprenta", "archivo": "textos-basico.json", "pide": "python-basico"},
+ {"id": "textos-intermedio", "pre": "txt-i-", "mundo": 25, "nivel": 1, "nombre": "Textos intermedio", "tema": "librero", "archivo": "textos-intermedio.json", "pide": "textos-basico"},
+ {"id": "textos-avanzado", "pre": "txt-a-", "mundo": 25, "nivel": 2, "nombre": "Textos avanzado", "tema": "plaza", "archivo": "textos-avanzado.json", "pide": "textos-intermedio"},
+ {"id": "industrias-basico", "pre": "ind-b-", "mundo": 26, "nivel": 0, "nombre": "Industrias básico", "tema": "avenida", "archivo": "industrias-basico.json", "pide": "estadistica-basico"},
+ {"id": "industrias-intermedio", "pre": "ind-i-", "mundo": 26, "nivel": 1, "nombre": "Industrias intermedio", "tema": "parcela", "archivo": "industrias-intermedio.json", "pide": "industrias-basico"},
+ {"id": "industrias-avanzado", "pre": "ind-a-", "mundo": 26, "nivel": 2, "nombre": "Industrias avanzado", "tema": "aeropuerto", "archivo": "industrias-avanzado.json", "pide": "industrias-intermedio"},
+ {"id": "equipo-basico", "pre": "equ-b-", "mundo": 27, "nivel": 0, "nombre": "Equipo básico", "tema": "remo", "archivo": "equipo-basico.json", "pide": "estadistica-basico"},
+ {"id": "equipo-intermedio", "pre": "equ-i-", "mundo": 27, "nivel": 1, "nombre": "Equipo intermedio", "tema": "campamento", "archivo": "equipo-intermedio.json", "pide": "equipo-basico"},
+ {"id": "equipo-avanzado", "pre": "equ-a-", "mundo": 27, "nivel": 2, "nombre": "Equipo avanzado", "tema": "orquesta", "archivo": "equipo-avanzado.json", "pide": "equipo-intermedio"},
+ {"id": "carrera-basico", "pre": "car-b-", "mundo": 28, "nivel": 0, "nombre": "Carrera básica", "tema": "sendero", "archivo": "carrera-basico.json", "pide": "sql-basico"},
+ {"id": "carrera-intermedio", "pre": "car-i-", "mundo": 28, "nivel": 1, "nombre": "Carrera intermedia", "tema": "puertas", "archivo": "carrera-intermedio.json", "pide": "carrera-basico"},
+ {"id": "carrera-avanzado", "pre": "car-a-", "mundo": 28, "nivel": 2, "nombre": "Carrera avanzada", "tema": "escalinata", "archivo": "carrera-avanzado.json", "pide": "carrera-intermedio"},
+ {"id": "proyectos-basico", "pre": "pry-b-", "mundo": 29, "nivel": 0, "nombre": "El proyecto de la analista", "tema": "panaderia", "archivo": "proyectos-basico.json", "pide": "python-basico"},
+ {"id": "proyectos-intermedio", "pre": "pry-i-", "mundo": 29, "nivel": 1, "nombre": "El proyecto de la científica", "tema": "gimnasio", "archivo": "proyectos-intermedio.json", "pide": "proyectos-basico"},
+ {"id": "proyectos-avanzado", "pre": "pry-a-", "mundo": 29, "nivel": 2, "nombre": "El proyecto de la ingeniera", "tema": "cafeteria", "archivo": "proyectos-avanzado.json", "pide": "proyectos-intermedio"}
 ]}

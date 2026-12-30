@@ -1,0 +1,87 @@
+lim-b-1-4|Un error raro
+lim-b-1-5|Porque así el archivo pesa mucho menos
+lim-b-2-6|El promedio de cada una de las columnas
+lim-b-3-6|Si la base tiene muchas filas repetidas
+lim-b-4-6|Contar los nombres y luego limpiarlos
+lim-b-5-6|En un papel aparte
+lim-b-7-6|Que hay muchos abuelos
+lim-b-9-5|Porque siempre es mayor que el promedio
+lim-b-9-6|Con el promedio de los otros días
+lim-b-10-6|Borrar una, porque se ve repetida
+lim-b-11-6|El nombre completo
+lim-b-12-6|Los números salen en rojo
+lim-b-13-6|Que la conversión funcionó perfecto
+lim-b-15-6|Que en esa empresa hay muchas personas centenarias
+lim-b-17-6|Llenarla con el promedio de lo que hay
+lim-b-18-5|Poner 25
+lim-b-19-4|Borrarlo, porque es demasiado raro
+lim-b-20-6|Excel no puede abrir archivos así
+lim-b-21-6|Para que la tabla tenga más columnas y se vea completa
+lim-b-22-6|Escribiéndolo dos veces seguidas
+lim-b-23-2|Porque el código queda más corto
+lim-b-23-5|Sale exactamente igual en cualquier orden
+lim-b-23-6|Abrirlo para leerlo
+lim-b-24-6|Que todo estaba muy bien
+lim-b-25-6|Que el café no se vendió porque a la gente ya no le gusta
+lim-i-1-1|La letra d y un signo de más
+lim-i-2-6|Para dejar un comentario adentro
+lim-i-3-1|[A-Z]-\d{6}
+lim-i-3-6|Solo el número 24
+lim-i-4-6|[\w\s]+
+lim-i-5-6|Borrarlos, porque no existen
+lim-i-6-6|Porque así la tabla se ve más ordenada
+lim-i-7-5|Sí, siempre se quitan
+lim-i-7-6|Que la ñ no sirve en los datos
+lim-i-8-5|Aceptarlo, porque se parecen muchísimo
+lim-i-9-5|Cuando ese grupo tiene muy pocos casos
+lim-i-10-6|Suponer que todo son pesos, porque es México
+lim-i-11-1|Dos y medio, casi seguro
+lim-i-12-6|Copiarlo a mano en otra hoja
+lim-i-13-2|Borrar las filas que salieron mal
+lim-i-13-3|header="latin"
+lim-i-14-5|La que cabe completa en una sola pantalla
+lim-i-15-5|La versión de Python
+lim-i-15-6|Porque pandas lo pide para poder unir
+lim-i-17-6|Todas las casas que hay en el país
+lim-i-18-6|Sí, siempre es mejor que un hueco
+lim-i-19-6|Suponer día/mes en todas las filas
+lim-i-20-5|Dejarlo, para no tocar los datos
+lim-i-21-6|Casado, porque trae una fecha y eso lo hace más seguro
+lim-i-22-6|Que el archivo final pesa menos
+lim-i-23-6|Sí, los porcentajes siempre deben sumar 100
+lim-i-24-6|Mirando con cuidado los primeros 50
+lim-i-25-6|Más preguntas abiertas para escribir
+lim-i-jefe-8|Memorizar todos los patrones
+lim-a-1-4|Que a la tabla le faltan 4 columnas
+lim-a-2-2|Suben todos los promedios
+lim-a-2-6|Llenar los vacíos y no mencionarlo nunca
+lim-a-3-5|Que encontraste el método perfecto
+lim-a-3-6|Sube, porque ahora hay más datos
+lim-a-4-5|Solo quien escribe el programa de revisión
+lim-a-5-5|El primero que se dio de alta
+lim-a-6-5|Vendieron más de lo que estaba apuntado
+lim-a-6-6|Borrarlos, porque no tienen a quién cobrarle
+lim-a-7-6|Dejarlo así, si funciona
+lim-a-8-6|Siempre, porque son mucho más nuevos
+lim-a-9-5|Hacerlo a mano entre todos
+lim-a-9-6|En un solo cuadro grande, para que la persona escriba con libertad
+lim-a-10-6|Sí, como todo número
+lim-a-11-2|Porque son muy pocos colores para numerar
+lim-a-12-6|Sale más bajo de lo real
+lim-a-13-1|La edad del paciente
+lim-a-13-5|El modelo entrena mucho más lento
+lim-a-13-6|Al azar, para que haya un poco de cada uno de los años
+lim-a-14-6|Enviársela por correo, pero con contraseña
+lim-a-15-5|Que tarda poco cada vez que la corres
+lim-a-15-6|Borrar la columna nueva sin decir nada
+lim-a-16-4|Sí, 50 filas son suficientes para saberlo
+lim-a-17-5|El código completo de la limpieza
+lim-a-17-6|Encima de los limpios, para ahorrar espacio
+lim-a-18-5|Hubo una oferta muy grande ese día
+lim-a-19-1|REPLACE(ciudad, NULL, 'sin dato')
+lim-a-19-2|WHERE COUNT(correo) > 1 ORDER BY correo
+lim-a-19-4|SELECT DISTINCT cliente, MAX(fecha) FROM clientes ORDER BY fecha DESC
+lim-a-19-5|Porque SQL no lo permite en una original
+lim-a-19-6|En un Excel grande
+lim-a-20-6|La tabla limpia, en un archivo de Excel con buenos colores
+lim-a-jefe-7|Dejarla, es solo un número

@@ -1,0 +1,206 @@
+cau-b-1-1|Sí, si hay menos bomberos habrá menos incendios
+cau-b-1-2|¿Cuántas personas compraron con descuento?
+cau-b-1-3|Sí, porque así ya no pueden cancelar
+cau-b-2-1|Lo que vendiste exactamente el mes pasado
+cau-b-2-2|Porque Ana es solo una persona y hacen falta miles
+cau-b-2-6|Sí, los datos lo muestran
+cau-b-3-1|Que los dos grupos tengan el mismo número de hombres
+cau-b-3-2|Los que llegan en la mañana ven A y los demás B
+cau-b-4-2|Mucho dinero
+cau-b-4-3|Para gastar menos en medicinas de prueba
+cau-b-4-5|Se ve más grande de lo que es
+cau-b-4-6|Sí, porque las dos duran lo mismo
+cau-b-5-1|La página nueva será mucho mejor que la que teníamos antes
+cau-b-5-2|Lanzarlo para ellas ese mismo día
+cau-b-5-6|El que le gusta más a la directora
+cau-b-6-1|Sí, 30 % más es una gran mejora
+cau-b-6-4|La página nueva mejoró todo a la vez
+cau-b-6-6|Que la página tenga más imágenes
+cau-b-8-1|Hay 97 % de probabilidad de que el cambio sí funcione
+cau-b-8-4|Sí, porque 0.001 es muy significativo
+cau-b-8-5|Que ya se demostró que no hay efecto
+cau-b-9-1|Que sube 0.4 puntos en promedio
+cau-b-9-2|De B, porque puede llegar a 5
+cau-b-9-6|Esperar, porque 0.6 está muy cerca de 0.5
+cau-b-10-1|Parar y lanzarla
+cau-b-10-3|Es una regla que piden las revistas científicas
+cau-b-10-6|Mirar cada día y parar cuando salga bien
+cau-b-11-1|Lanzar la nueva versión
+cau-b-11-2|Lanzarla, porque las compras son la meta
+cau-b-jefe-1|Cuántos ven el botón nuevo
+cau-b-jefe-5|Cancelar todo hasta saber qué pasó con el abandono
+cau-b-jefe-7|Que B en realidad vende menos que la versión vieja
+cau-i-1-2|El doble de gente
+cau-i-1-4|Hacerlo con 100 y ver qué sale
+cau-i-1-6|Hay 80 % de probabilidad de que el cambio funcione
+cau-i-2-3|Que sí hay un efecto
+cau-i-3-3|Porque B carga más rápido
+cau-i-3-4|Sí, hay que parar todo
+cau-i-4-1|Los clics que dio durante la prueba
+cau-i-4-4|Sí, con nuevos funciona mejor
+cau-i-4-6|Borrarlo al final, si vemos que estorba
+cau-i-5-4|Bonferroni, la más estricta
+cau-i-5-5|Las 6, con poquita gente cada una
+cau-i-5-6|Primero el color y después el título
+cau-i-6-3|Lanzarlo hoy mismo, pero solo en Puebla
+cau-i-6-4||Clientes nuevos y de siempre
+cau-i-6-6|Que la suma del total esté bien hecha
+cau-i-7-2|Comparando contra el mismo mes del año pasado y restando
+cau-i-7-5|Para lanzarlo poco a poco
+cau-i-7-6|Cuántas personas las abren el primer día
+cau-i-8-1|Personas sueltas, al azar
+cau-i-8-5|Las tres más grandes a B y las demás a A
+cau-i-8-6|Que las horas empiecen siempre en punto
+cau-i-9-1|La diferencia es estadísticamente significativa
+cau-i-9-5|Que lo real es exactamente 8
+cau-i-9-6|Sí, para eso se inventó, sin ninguna condición
+cau-i-10-2|Un bandido de varios brazos
+cau-i-10-5|Gana más, porque no pierde tiempo probando
+cau-i-11-1|Sí, si la prueba dura poco
+cau-i-11-2|Que eran muy pocas personas
+cau-i-11-4|Que algunos compren más de la cuenta
+cau-i-11-6|Usarlos, si se les cambia el nombre por un número
+cau-i-jefe-2|Que está bien, porque p = 0.01
+cau-a-1-1|Un choque
+cau-a-1-2|Una causa común
+cau-a-1-3|Sí, siempre se ajusta
+cau-a-1-4|Una causa común de las dos cosas
+cau-a-2-5|Cero, porque nadie quedó fuera
+cau-a-2-6|Sí, con tres variables ya basta
+cau-a-3-1|Los feos gastan más en ingredientes
+cau-a-3-2|Que en los hospitales casi no hay deportistas
+cau-a-3-4|Sí, mientras más, mejor
+cau-a-3-5|Las que más se parecen al resultado final
+cau-a-3-6|Preguntar cuántas horas dormían ahí
+cau-a-4-2|Quitar la edad de la cuenta
+cau-a-4-3|Usarlo, es el más parecido que hay
+cau-a-4-5|Que el efecto sea grande y positivo
+cau-a-5-5|Que es la persona más importante
+cau-a-5-6|Uno que prediga cuánto va a comprar
+cau-a-6-4|Sí, porque son ciudades vecinas
+cau-a-6-6|El método lo quita solo, para eso es
+cau-a-7-1|Un anuncio que sale en la tele
+cau-a-7-2|Que haya demasiados datos cerca de la raya
+cau-a-7-5|Para todos los que participaron
+cau-a-7-6|Uso solo a quienes sacaron exactamente 80 puntos
+cau-a-8-3|Porque son demasiadas personas
+cau-a-8-4|Convencer a todos los que lo reciben
+cau-a-8-5|Está perfecto, porque el uso sí subió con el correo
+cau-a-8-6|De todos los clientes que hay en la base
+cau-a-9-3|Es un estado del mismo tamaño
+cau-a-9-4|Reviso que el valor p salga más chico que 0.05
+cau-a-9-5|Sí, porque también es un estado
+cau-a-10-3|Que la vacuna protege de todo
+cau-a-10-5|Que el efecto de verdad es de 10
+cau-a-11-1|Un control sintético
+cau-a-11-2|Regresión discontinua
+cau-a-11-4|Comparar directo a los que sí llamaron con los que no
+cau-a-11-6|¿Quién tuvo la idea primero?
+cau-a-jefe-2|Que mayo tenga los mismos días que marzo
+cau-a-jefe-5|Sí, porque es la diferencia más grande de todas
+cau-a-jefe-7|Lanzarla mañana en todas las que faltan, sin esperar
+ser-b-1-6|Ordenar mejor los datos para entrenar
+ser-b-2-4|Es el que se usa en México
+ser-b-2-5|Se borran al convertirlas
+ser-b-2-6|Borrar la columna completa y seguir
+ser-b-3-3|No importa, es solo cómo se ve la tabla
+ser-b-3-4|Que hizo más frío en febrero
+ser-b-4-4|Detalle de los días de venta alta
+ser-b-4-6|El promedio móvil
+ser-b-5-5|Sí, porque subió contra noviembre
+ser-b-5-6|Con medio año es suficiente
+ser-b-6-4|Quitar las dos semanas del año
+ser-b-6-6|Que el negocio ya se duplicó
+ser-b-7-6|Cuando hay valores negativos
+ser-b-8-3|Con el promedio del mes
+ser-b-8-5|Lo dejo igual, porque fue una venta real
+ser-b-8-6|Los uso igual, son reales
+ser-b-9-3|Sí, 6 % es un crecimiento claro
+ser-b-9-5|Los nombres de los meses
+ser-b-9-6|El martes, por adelantado
+ser-b-10-6|Para tener algo que enseñar al principio
+ser-b-11-3|75 %, porque 3 de 4 fallaron
+ser-b-11-5|Nada, porque el MAE es bajo
+ser-b-jefe-1|Mensual, sube en la quincena
+ser-b-jefe-6|Sí, porque también puede llover el que viene
+ser-b-jefe-7|Nada, porque el modelo ya lo tiene en cuenta
+ser-i-1-4|Que la descomposición quedó perfecta
+ser-i-2-2|El mes y el año
+ser-i-2-3|Casi todo, porque no hay sorpresas
+ser-i-3-4|Que el logaritmo sale 1
+ser-i-3-5|Restar hasta que quede en cero
+ser-i-3-6|Usar los helados para pronosticar la app
+ser-i-4-4|Es casi un promedio de todo
+ser-i-4-6|Una ola que se repite
+ser-i-5-4|Sí, si la app es buena
+ser-i-5-6|Bajar b, para que ya no le haga caso a la tendencia
+ser-i-6-5|Sí, con gamma muy alto se puede
+ser-i-6-6|Que te sobra un día de la semana
+ser-i-7-3|Que es un número con decimales
+ser-i-7-4|Que el modelo queda más exacto que con seis
+ser-i-7-5|El martes vende 12 % menos que el promedio
+ser-i-8-3|Sí, porque la venta de ayer ya la conozco
+ser-i-8-4|Que el modelo ya está listo para lanzarse
+ser-i-8-6|600, siguiendo la recta
+ser-i-9-4|Sí, porque ganó contra otros 29
+ser-i-9-6|Con todo siempre, más datos es mejor
+ser-i-10-3|El modelo se va cansando
+ser-i-10-5|Le explico con calma qué es un percentil y por qué importa
+ser-i-10-6|Dejo el mismo rango, para que sea más fácil
+ser-i-11-2|Sí, multiplicando por cinco
+ser-i-11-3|Que alguien capturó mal
+ser-i-11-4|Lo dejo en cero, porque no se vendió nada
+ser-i-11-6|Que las búsquedas vengan de Google y no de otro lado
+ser-i-jefe-2|Borrando esas semanas del año
+ser-i-jefe-7|Si la computadora tiene la misma versión de Python
+ser-a-1-3|El promedio de todos los días
+ser-a-1-5|El número de datos que usa
+ser-a-1-6|Con 5 años de datos mensuales
+ser-a-2-2|Porque una sola ola siempre queda muy bajita
+ser-a-2-5|Sí, si usas unas 50 olas distintas
+ser-a-2-6|Cree que hay más de doce meses en el año
+ser-a-3-4|Porque el cero no se puede promediar
+ser-a-3-5|¿Cuántas se vendieron en promedio al mes el año pasado?
+ser-a-3-6|Pronosticar cada talla por separado
+ser-a-4-4|El total es más importante para la empresa
+ser-a-4-5|Le toca demasiado
+ser-a-5-4|De más que el promedio
+ser-a-5-6|75 %, lo normal
+ser-a-6-3|Se espera a tener tres meses
+ser-a-6-4|Cuando hay miles de productos
+ser-a-6-5|Celebrar el promedio
+ser-a-7-4|Borrar todo lo de febrero
+ser-a-7-5|Con todos los que tengas
+ser-a-8-3|Porque 9,000 es un valor normal
+ser-a-8-4|Ninguna, para eso es el corte
+ser-a-8-5|No, porque es una buena noticia
+ser-a-9-4|La gente deja de comprar sal si sube
+ser-a-9-5|Sí, porque diciembre siempre es igual
+ser-a-10-3|Mucho, porque son tres
+ser-a-10-4|El promedio de los cinco
+ser-a-10-5|Le hago caso, porque tiene 20 años ahí
+ser-a-11-2|Pronosticar cero para esas tiendas
+ser-a-11-4|Solo el último pronóstico, para no ocupar espacio
+ser-a-11-5|Que les gusta hacer su trabajo a mano
+ser-a-jefe-1|120 mil modelos ARIMA a mano
+ser-a-jefe-6|Un error de captura: lo borro
+ser-a-jefe-7|Enseñando el MAPE de los últimos doce meses completos
+opt-b-1-1|El tiempo que tarda cada entrega
+opt-b-1-2|Quiero ganar lo más que se pueda
+opt-b-1-3|Conseguir más datos de ventas y de gastos
+opt-b-2-4|Siempre, porque así no te equivocas nunca
+opt-b-2-5|Sí, con números más grandes
+opt-b-3-4|Sí, porque aprovecha cada peso
+opt-b-3-5|No, porque medio proyecto no gana
+opt-b-3-6|Escojo el mejor de los dos
+opt-b-4-4|Hago solamente conchas
+opt-b-5-3|Sí, el signo siempre se cambia
+opt-b-5-4|Pongo 10 en b_ub y lo dejo así
+opt-b-5-6|Se acabó la harina antes de empezar
+opt-b-6-2|Que te sobren camiones
+opt-b-6-6|Python no sabe trabajar con números enteros
+opt-b-7-1|Más harina todavía
+opt-b-7-5|La gente nueva trabaja más lento
+opt-b-8-4|Sí, 1,670 exactos porque es una recta
+opt-b-8-6|Le digo que no vuelva a pedirlas
+opt-b-9-4|Sí, porque es el mejor en las tres tareas

@@ -1,0 +1,97 @@
+mat-b-5-5|En la moda de los datos
+mat-b-6-6|Es menos 1
+mat-b-8-5|Una regla que siempre da 4, sin importar x
+mat-b-8-6|Una tabla muy grande con todos los datos guardados
+mat-b-10-5|Pendiente 1, porque sube siempre
+mat-b-11-3|Para que los errores salgan más pequeños
+mat-b-11-4|Una recta hacia abajo
+mat-b-12-6|Como una U
+mat-b-14-5|En el plano, con otro color
+mat-b-15-5|La edad pesa mucho más que él
+mat-b-16-5|Una función de canciones
+mat-b-18-6|A + 2B
+mat-b-19-6|Para que ocupen menos memoria al leer
+mat-b-22-5|Una operación entre columnas
+mat-b-25-6|Python no puede sumar negativos
+mat-b-26-3|Solamente el 0 y el 1
+mat-b-26-6|Un círculo alrededor del cero
+mat-b-27-6|10,00
+mat-b-29-4|Que está elevado al cuadrado
+mat-b-29-6|El error que comete el modelo
+mat-i-1-6|Para guardar las imágenes en menos espacio de memoria
+mat-i-2-2|Sí, el resultado queda 4 × 4
+mat-i-3-6|La de ventas por mes
+mat-i-5-4|Gira todo tres veces
+mat-i-6-2|(−1, −2)
+mat-i-6-3|La dirección de cada vector
+mat-i-7-5|Encoge todo hasta casi desaparecer
+mat-i-8-1|Falta información para saberlo
+mat-i-8-2|Sí, siempre que sean distintos
+mat-i-8-5|El modelo mejora bastante
+mat-i-8-6|No, porque son dos cosas distintas
+mat-i-9-5|Son opuestos
+mat-i-9-6|La pendiente
+mat-i-10-2|Para que Python pueda contar cuántos renglones hay
+mat-i-10-6|Nada, porque es un solo punto entre muchos
+mat-i-11-5|Sí, es 3, justo a la mitad
+mat-i-12-6|7 en todos lados
+mat-i-14-5|Cuánto cuesta producir cada uno
+mat-i-15-4|El modelo aprende demasiado rápido
+mat-i-16-6|Con la cadena, de la primera capa a la última
+mat-i-17-6|Sí, siempre que camine lo suficiente
+mat-i-19-5|Una sola
+mat-i-21-4|Cuando el peso w llega a 0
+mat-i-21-6|Porque la tasa η va cambiando
+mat-i-22-1|Doy muchos más pasos
+mat-i-22-2|Bajar más la tasa
+mat-i-22-6|Para que la computadora gaste menos
+mat-i-23-5|Cuenta el doble
+mat-i-23-6|La altura justo en 1.65
+mat-i-24-6|Saco el promedio de las velocidades
+mat-i-25-4|El anuncio no sirve de nada
+mat-i-25-5|Siempre es 0
+mat-i-26-5|Que la prueba a veces falla
+mat-i-28-6|Porque con veinte empresas ganas veinte veces más
+mat-i-29-4|Sí, porque ninguna probabilidad pasa de 1
+mat-i-jefe-7|Es más exacto que resolver con la fórmula
+mat-a-1-2|Sí, su valor propio es 4
+mat-a-1-5|Gira media vuelta
+mat-a-2-5|Paralelos
+mat-a-3-1|el promedio de cada columna
+mat-a-4-1|La columna con números más grandes
+mat-a-4-3|Para que todos los números sean positivos
+mat-a-4-4|Quitar la columna de edad
+mat-a-4-5|igual al primero, pero más chico
+mat-a-4-6|Para inventar las respuestas que faltan en la encuesta
+mat-a-5-6|Tú, porque son negativos
+mat-a-6-5|Sí, usando solo el primero de ellos
+mat-a-6-6|La mitad de los renglones de la tabla
+mat-a-7-5|Son exactamente lo mismo, pero uno se calcula con la tabla volteada
+mat-a-7-6|Que la matriz está mal hecha
+mat-a-8-3|La edad exacta de cada una de las personas
+mat-a-9-5|Los corrigen ellos solos
+mat-a-10-6|L2, con los cuadrados
+mat-a-11-6|Los vuelve dos veces más grandes
+mat-a-13-1|Porque una de las probabilidades era exactamente 0
+mat-a-13-2|positivos o cero
+mat-a-13-5|Cerca de 1
+mat-a-13-6|maximizar todos los pesos
+mat-a-14-6|más sube la entropía
+mat-a-15-5|10, uno por cada clase
+mat-a-15-6|Es una cuenta demasiado lenta para la computadora
+mat-a-16-4|Porque las dos son exactamente lo mismo
+mat-a-16-5|El modelo mejoró
+mat-a-16-6|KL se vuelve negativa
+mat-a-17-4|Porque dividir tarda más que usar exp
+mat-a-18-6|70% de quienes visitan compra
+mat-a-19-5|Una curva suave
+mat-a-19-6|Siempre da 1, así que nunca se apaga nadie
+mat-a-20-6|Para mostrarlos al final
+mat-a-21-6|Sí, impide que el modelo aprenda
+mat-a-22-4|Sumo los promedios de las 20 tareas
+mat-a-22-6|Para que la simulación corra más rápido
+mat-a-23-4|La inversa de la matriz P
+mat-a-23-5|Para saber el nombre de quienes van a estar dormidos
+mat-a-23-6|Un análisis de componentes
+mat-a-24-1|río
+mat-a-24-6|Para que la cuenta use menos memoria y el modelo pueda leer textos más largos

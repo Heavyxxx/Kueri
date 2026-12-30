@@ -1,0 +1,144 @@
+nos-b-1-5|Que los datos nunca se equivocan
+nos-b-2-6|Que nunca se repite nada
+nos-b-5-4|El promedio sube un poquito
+nos-b-6-2|Para que ocupen más espacio
+nos-b-6-6|Es lento, pero cabe todo ahí
+nos-b-7-4|Un día completo
+nos-b-8-1|Unir muchas tablas distintas
+nos-b-8-6|Los nombres de las columnas
+nos-b-9-3|Sumar las ventas de cada mes por cada sucursal
+nos-b-10-1|Documentos
+nos-b-10-5|Clave y valor
+nos-i-1-1|Aparte, en otra colección
+nos-i-1-3|Junto, copiado en cada uno
+nos-i-2-4|Al que se actualizó más tarde
+nos-i-2-5|La dirección de envío que usó en el pedido
+nos-i-3-6|Porque si no va primero da un error
+nos-i-5-4|Al leer, antes de mostrar
+nos-i-6-5|Muchísimo, porque son la mayoría
+nos-i-7-3|Esperar a que pasen los diez minutos
+nos-i-7-4|Guardándolas todas sin ninguna caducidad
+nos-i-8-1|Para ordenar a los amigos
+nos-i-9-3|Importa la que tiene más texto escrito
+nos-i-10-3|Ponerles nombres largos a los campos
+nos-i-10-5|Quitar los comentarios de la aplicación
+nos-i-11-3|Se deshace todo solo
+nos-i-11-4|Dibujar gráficas dentro de la base
+nos-i-11-5|Perfecto, cada una es la mejor
+nos-i-jefe-4|Todas dentro del mismo producto, en una lista
+nos-i-jefe-6|Se perdió la foto nueva
+nos-i-jefe-8|Dentro de cada producto, en una lista larga
+nos-a-1-4|Apagando todo un día para repartir otra vez
+nos-a-2-1|Queda más o menos parejo
+nos-a-2-3|Que faltan índices en los comentarios
+nos-a-2-6|Siempre, es un solo comando
+nos-a-3-1|Entregar lo que pidas y revisarlo después
+nos-a-3-2|Dejar de mostrar el video un rato
+nos-a-3-4|Porque es la opción más cara de las tres
+nos-a-3-5|No, toda la app escoge lo mismo
+nos-a-4-1|Alguien lo borró y lo regresó
+nos-a-4-3|Se guardan los dos juntos
+nos-a-4-5|En el número de seguidores de una cuenta
+nos-a-5-5|Se escribe en las otras dos
+nos-a-6-3|Cargarlo más rápido que la primera vez
+nos-a-6-6|El banco, cuando termina de cobrar
+nos-a-7-2|Lee todo desde el primer día
+nos-a-7-4|Que ya no necesita aprender SQL
+nos-a-7-6|Editar el evento equivocado
+nos-a-8-3|Solo el promedio, para no llenarlo
+nos-a-8-4|15.5
+nos-a-9-3|Son casi opuestos
+nos-a-9-4|Borran los que casi no se usan
+nos-a-9-5|Por significado
+nos-a-10-3||el pan
+nos-a-10-4|Le pide al usuario que corrija
+nos-a-10-6|Solo encuentra la palabra al inicio
+nos-a-11-3|“X es la mejor base que existe hoy”
+nos-a-11-4|¿La instalo hoy o el lunes que viene?
+nos-a-11-5|Decir que en ese momento todos usaban esa misma
+nos-a-jefe-1|Documentos con comentarios
+nos-a-jefe-6|Fecha del pedido
+nos-a-jefe-8|De la base de pagos, en vivo y directo
+tab-b-1-1|Usa la herramienta más cara que hay
+tab-b-1-4|Cinco minutos
+tab-b-2-1|¿Qué dicen los datos de este año que pasó?
+tab-b-2-3|Claro, mañana te lo tengo completo
+tab-b-2-4|Indicador clave
+tab-b-3-3|La base está fallando
+tab-b-3-4|Mejorar el servicio en todas las sucursales
+tab-b-3-6|Más ventas, porque llaman más
+tab-b-4-2|Con el mejor mes que hubo
+tab-b-4-5|Sí, porque los dos son meses completos
+tab-b-4-6|Solo el 50 %, es lo que cuenta
+tab-b-5-2|Barras de pie
+tab-b-5-3|Le faltan colores distintos
+tab-b-5-5|Que ocupa demasiado espacio
+tab-b-5-6|Un pastel con dos rebanadas
+tab-b-6-3|Hacer la letra más chica
+tab-b-6-4|Lo mismo, con la letra más pequeña
+tab-b-7-1|Quitando a Norte de la lista de tiendas
+tab-b-7-6|Enseñarle a filtrar bien
+tab-b-8-1|Cada tienda de un color distinto
+tab-b-8-2|Se ve más variado
+tab-b-8-3|Con un rojo y un verde mucho más fuertes
+tab-b-8-5|Un arcoíris: un tono para cada nivel
+tab-b-9-3|Si la gráfica está bien hecha
+tab-b-9-5|Corregirlo sin decir nada
+tab-b-10-6|Gráfica de ventas por tienda y mes
+tab-b-jefe-4|Pastel con la venta de cada mes
+tab-b-jefe-7|Claro, el lunes ya van los tres
+tab-b-jefe-8|Si dice que quedó bonito y claro
+tab-i-1-3|Es más rápida de escribir
+tab-i-2-3|90, sumando los dos días
+tab-i-3-4|Norte ya vende todo lo de la empresa
+tab-i-3-5|Le quitas 0.1 a la parte más grande
+tab-i-4-4|La línea baja un poco
+tab-i-4-6|Suma los últimos 12 meses completos
+tab-i-5-4|Se corrige solo con el trimestre que sigue
+tab-i-5-5|Todo igual, porque son las mismas vacaciones
+tab-i-5-6|El promedio de este año y el anterior
+tab-i-6-3|Porque 7 es más grande y siempre es mejor
+tab-i-6-4|Un 0 en ese mismo día
+tab-i-6-6|más exacta y más rápida
+tab-i-7-1|Sí, es un error de la tabla dinámica
+tab-i-7-2|Elige solo las que vendieron
+tab-i-7-5|La venta de marzo
+tab-i-8-1|No, debe ir siempre en las dos
+tab-i-8-2|Unirlas directo por el nombre del mes
+tab-i-9-3|Que Norte es el que va mal este mes
+tab-i-9-5|En otra página, al final de todo
+tab-i-9-6|Agregar un manual
+tab-i-10-2|El tono del color rojo
+tab-i-10-5|Del doble de lo que se vendió el mes pasado
+tab-i-11-4|Sí, porque casi no dejan dinero
+tab-i-11-6|Más productos en total
+tab-i-jefe-6|Borrar marzo hasta que acabe
+tab-i-jefe-7|Más datos de las otras tiendas
+tab-i-jefe-8|Una disculpa por el error
+tab-a-1-3|Sí, promediando los 30 promedios
+tab-a-1-4|Solo se carga la que estás viendo
+tab-a-2-1|Porque así la carga tarda menos cada noche
+tab-a-2-5|Un índice en la columna de fecha
+tab-a-2-6|Sí, aparece sola al día siguiente
+tab-a-3-1|Escoger la más alta de todas
+tab-a-3-4|Se borrarán solas
+tab-a-3-6|Por ser el más nuevo
+tab-a-4-6|Leyendo dos veces la configuración
+tab-a-5-4|Más volumen
+tab-a-5-5|A toda la empresa, por correo
+tab-a-6-4|Uno más bajo para todos los días
+tab-a-6-5|Que seguramente fue por el clima de esos días
+tab-a-6-6|Que todos los datos son malos
+tab-a-7-6|No necesita ningún dato
+tab-a-8-1|1 sola vez
+tab-a-8-4|Ponerle otro botón de guardar
+tab-a-8-6|En el código, con otro nombre
+tab-a-9-2|Un número parecido, seguro
+tab-a-9-3|Perdimos 40,127.35 pesos durante el mes de marzo
+tab-a-9-6|“Estoy completamente seguro de que fue la bodega nueva”
+tab-a-10-3|Agregarle más gráficas y colores
+tab-a-10-5|Sí, solo son dos personas
+tab-a-11-1|Tener más gráficas en la misma página
+tab-a-11-6|Cambiarlo directo y rápido
+tab-a-jefe-5|¿Para cuándo lo necesitas listo?
+tab-a-jefe-8|Con capturas de pantalla y sus gráficas

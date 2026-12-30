@@ -1,0 +1,142 @@
+neg-b-1-1|El año en que abrió el local
+neg-b-1-4|Lo que dice el dueño cada mes
+neg-b-2-1|Descargas que hubo en el año
+neg-b-2-2|Que es muy difícil de contar cada día
+neg-b-2-3|Que atiendan mucho mejor
+neg-b-2-5|Otra métrica que haya subido
+neg-b-3-6|Que hubo menos clientes que antes
+neg-b-5-6|Lo baja un poco
+neg-b-6-6|¿Quiénes fueron los que se quejaron?
+neg-b-7-5|Quitar los productos más caros
+neg-b-8-1|Sí, porque la mitad es una crisis seria
+neg-b-8-6|Creciendo igual
+neg-b-9-3|¿Quién lo subió y cuánto tiempo dura el video completo?
+neg-b-9-4|Conseguir otros 10,000 antes de que acabe el año
+neg-b-9-6|Un cambio grande parece pequeño
+neg-b-10-2|Que casi todos ganan $60,000
+neg-b-10-3|Cuántas motos tiene la empresa
+neg-b-11-5|Abrir otra sucursal pronto
+neg-b-12-5|Que es increíble: nadie crece así de rápido
+neg-b-13-4|En los clientes que llevan 2 años
+neg-b-13-6|Sí, casi nadie regresa a comprar
+neg-b-14-4|Apenas un mes más
+neg-b-14-5|Regalarle un mes gratis
+neg-b-15-4|Que parece más caro de lo que es
+neg-b-15-6|Que los anuncios sirven mucho más de lo que creía
+neg-b-16-4|Ganas más, porque hay más clientes
+neg-b-16-5|Que estás gastando demasiado ya
+neg-b-16-6|Está probado con esos 3 meses
+neg-b-17-3|Sí, de inmediato, porque ocupa espacio
+neg-b-17-4|Una gran bendición
+neg-b-18-1|Un archivo con las 40 columnas y todas las tiendas
+neg-b-18-2|¿Somos mejores que las demás tiendas?
+neg-b-18-4|Un número inventado que suene bien
+neg-b-18-5|Cambio un poco los datos para que no se enoje
+neg-b-18-6|Sí, por si acaso sirve
+neg-b-19-1|Agregar otra página para que quepan bien
+neg-b-19-4|Un tercer tablero que los junte
+neg-b-jefe-1|Cuántos seguidores tiene y cuántos entran cada día
+neg-i-1-3|Se perdieron los datos de esos meses
+neg-i-1-5|Todo va bien, porque el total sube
+neg-i-1-6|Un año
+neg-i-2-5|Porque nunique es mucho más rápida de calcular
+neg-i-2-6|Un pastel grande
+neg-i-3-1|Leal
+neg-i-3-4|Tiempo, porque hay que escribir uno para cada quien
+neg-i-3-6|Es mucho más exacto con pocos datos
+neg-i-4-1|En los productos
+neg-i-4-5|La gente gasta menos los martes
+neg-i-5-2|Alguien está mintiendo con los sueldos
+neg-i-5-3|Sí, porque el dato es el dato y no hay más que ver
+neg-i-5-6|Uso solo el total de los dos meses
+neg-i-6-5|Quitar marzo y abril de los dos años
+neg-i-6-6|Sí: 150% es demasiado para ser suerte
+neg-i-7-1|Que abril tiene menos días que marzo
+neg-i-7-2|Que sale mucho más barato
+neg-i-7-5|Que el botón nuevo fue lo que hizo ganar
+neg-i-7-6|Para ganar tiempo mientras se termina la versión B
+neg-i-8-4|Decidir con los datos de 3 días
+neg-i-8-5|Para que el reporte quede más ordenado
+neg-i-9-1|Que ganó B, porque llega a 0.9
+neg-i-9-2|Que B es exactamente 1.1 puntos mejor
+neg-i-9-5|Sí, porque es significativo
+neg-i-10-1|Lo lanzo ya para todos
+neg-i-10-4|Que es normal que un grupo salga un poco más grande
+neg-i-11-1|Lo lanzo ya: 12 es más que 6
+neg-i-11-3|Pedidos entregados por hora
+neg-i-11-4|Cuántas llamadas se contestan cada hora
+neg-i-11-5|No, ninguna guardiana puede bajar
+neg-i-12-6|Sí: ya se vio que no les importa
+neg-i-13-3|Las ventas de la nueva
+neg-i-13-4|Nunca: es quitarte dinero tú solo
+neg-i-13-5|Se les acabó el dinero a todos
+neg-i-14-1|El último anuncio
+neg-i-14-3|Sí, claro que sí
+neg-i-14-5|Hubo muchas devoluciones
+neg-i-14-6|Apagar todos los anuncios un año
+neg-i-15-2|Que las dos vendan exactamente lo mismo
+neg-i-15-4|El tamaño y los colores de la gráfica
+neg-i-15-5|Sí: así van a cancelar mucho menos todos
+neg-i-15-6|Con los de 90 a 100
+neg-i-16-2|Para asustar al director
+neg-i-16-4|Crece sin fin, porque cada mes siguen llegando más
+neg-i-16-5|Unas 100 veces más
+neg-i-17-1|Mejorar mucho el servicio durante este año
+neg-i-17-5|Que lo mejor es que no haya ninguna meta
+neg-i-18-3|Lo presento, porque la cuenta está bien
+neg-i-18-4|Uno de los dos está mal
+neg-i-19-4|Bajar los precios mientras se arregla solo
+neg-i-jefe-2|Que la página mejoró mucho
+neg-i-jefe-4|Duplicar los anuncios para llegar a más gente
+neg-i-jefe-5|Comparo a quienes se inscriben con quienes no quisieron
+neg-a-1-1|Reporte de horarios de las tiendas
+neg-a-1-2|Los 12, para que vean el trabajo
+neg-a-1-5||Más y mejores datos
+neg-a-2-3|Quiero ver más
+neg-a-2-4|Son demasiadas
+neg-a-2-5|Sí, la pongo al final para que duela un poco menos
+neg-a-3-1|Clientes activos por mes, enero a agosto
+neg-a-3-2|Que se ve mucho mejor la noticia
+neg-a-3-5|Todos los datos importantes
+neg-a-3-6|Le pongo la letra más chica
+neg-a-4-2|Se interesan más, porque les sorprende
+neg-a-4-3|Para probar que existe el problema
+neg-a-4-4|Sí, porque impacta más
+neg-a-4-5|El método: cómo lo calculaste
+neg-a-4-6|Todo, pero hablando mucho más rápido
+neg-a-5-1|Que es un modelo buenísimo
+neg-a-5-2|Hay 97% de que nuestra idea sea verdad
+neg-a-5-3|Espero que nadie pregunte por ese
+neg-a-5-5|Que lleve menos texto que antes
+neg-a-6-3|Perfecto, adelante
+neg-a-6-4|Es una táctica muy buena
+neg-a-6-5|Un mejor modelo
+neg-a-7-6|Hay que terminarlo, porque ya falta muy poquito
+neg-a-8-2|Sí: el promedio es positivo y eso basta
+neg-a-8-5|Sí, porque lo que cuenta es el resultado
+neg-a-8-6|A la fácil, para acabar pronto
+neg-a-9-4|¿Quién hizo este modelo y en qué programa?
+neg-a-9-5|Uso el valor que más me conviene a mí
+neg-a-9-6|Los que son más pequeños
+neg-a-10-1|RE: RE: FW: datos de precios del mes
+neg-a-10-3|Una decisión clara y rápida
+neg-a-10-4|Borro el correo y no digo nada
+neg-a-10-5|Contestan las cinco en orden
+neg-a-10-6|Sí, y que cada quien busque lo que necesita
+neg-a-11-1|Como 15%, más o menos
+neg-a-11-2|Le digo que los datos dicen otra cosa
+neg-a-11-3|No, porque complica el mensaje
+neg-a-11-4|Lo acomodo solo por esta vez
+neg-a-11-5|Seguimos hasta resolver ese detalle
+neg-a-12-4|Sí, claro, ahorita mismo
+neg-a-12-5|La pongo primero, porque es enorme
+neg-a-13-1|Usa la tienda seguido y casi siempre compra algo
+neg-a-13-3|Lo borro y empiezo de cero
+neg-a-13-4|No, nunca: el IVA va aparte
+neg-a-13-5|Quien la inventó hace varios años
+neg-a-14-2|Bajar el precio de los boletos
+neg-a-14-5|Me quedo callado hasta tener la respuesta
+neg-a-jefe-4|Que a la gente no le guste el local nuevo
+neg-a-jefe-5|Metodología y fuentes que utilicé
+neg-a-jefe-6|Eso le toca a Recursos Humanos; yo solo traje los números de las tiendas
+neg-a-jefe-7|Cambio el número, porque solo es una presentación

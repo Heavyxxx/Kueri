@@ -1,0 +1,21 @@
+mis-pan-5|La gente ya casi no quiere pan
+mis-pan-6|Bajar el precio del café durante un mes
+mis-clientes-5|La espera causó todas las bajas, ya está comprobado
+mis-clientes-6|Dar un descuento a todos los clientes que sigan
+mis-urgencias-3|El máximo
+mis-urgencias-5|Falta personal en las tardes, porque es cuando más esperan
+mis-urgencias-6|Contratar más médicos para todos los turnos de la semana
+mis-fraude-4|No: nunca hay fraude en la propia ciudad
+mis-fraude-5|Dejar pasar una compra que sí era fraude
+mis-fraude-6|Cancelar la tarjeta de inmediato y sin avisar
+mis-boton-4|El verde gana en los dos dispositivos, y por eso gana en el total
+mis-boton-5|Que un color no se puede probar con visitas
+mis-boton-6|Cambiar a verde de inmediato, porque ganó en total
+mis-doble-4|Beto compró dos veces lo mismo ese día
+mis-doble-6|Restarle 800 pesos al total cada mes
+mis-escuela-4|Vivir lejos hace que falten; ya quedó demostrado
+mis-escuela-5|Sí, para que los tres se motiven
+mis-escuela-6|Reprobarlos cuanto antes, para que los demás aprendan
+mis-farmacia-4|Que todavía hay tiempo de sobra para pedir
+mis-farmacia-5|Pedir de todo cada lunes, haga falta o no haga falta
+mis-farmacia-6|Es la mejor idea: así nunca va a faltar nada
