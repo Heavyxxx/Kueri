@@ -214,7 +214,9 @@ def main():
     sec+='</div></section>'
   h=re.sub(r'<!--NUEVAS-->.*?<!--/NUEVAS-->','',h,flags=re.S);i=h.index('<div class="vista" data-v="1"');j=h.rindex('</section>',0,i)+10
   h=h[:j]+'<!--NUEVAS-->'+sec+'<!--/NUEVAS-->'+h[j:]
-  I['niveles']=viejo+nuevo;n=sum(sum(x['l']) for x in M);e=sum(len(l['ej']) for z in I['niveles'] for l in json.load(open(R+'contenido/'+z['archivo']))['lecciones'])
+  I['niveles']=viejo+nuevo
+  for z in viejo: M[z['mundo']]['l'][z['nivel']]=len(json.load(open(R+'contenido/'+z['archivo']))['lecciones'])-1
+  n=sum(sum(x['l']) for x in M);e=sum(len(l['ej']) for z in I['niveles'] for l in json.load(open(R+'contenido/'+z['archivo']))['lecciones'])
   # los números de la portada salen de contar el contenido
   i=h.index('class="nums"');k=h.index('preguntas',i);b=h[i:k];v=iter([str(len(M)),f'+{n//100*100:,}',f'+{e//100*100:,}']);nb=re.sub(r'<b>[^<]*</b>',lambda _:f'<b>{next(v)}</b>',b);assert next(v,None) is None;h=h[:i]+nb+h[k:]
   a=re.sub(r'const M=\[.*?\],GN=\[.*?\]',lambda _:'const M='+json.dumps(M,ensure_ascii=False)+',GN='+json.dumps(GN,ensure_ascii=False),a,count=1,flags=re.S)

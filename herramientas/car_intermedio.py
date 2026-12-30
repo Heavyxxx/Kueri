@@ -144,7 +144,7 @@ el('11:00. “Con el diseño nuevo subió 3 %, p = 0.20. ¿Lo dejamos?”','“A
 nu('11:30. “Estima cuánto vende al mes una taquería: 120 clientes al día, 90 pesos cada uno, abre 26 días.” ¿Cuántos miles de pesos?',281,'round(120*90*26/1000)','10,800 al día.','280,800. “¿Y qué revisarías primero si bajara 10 %?” Ya sabes: clientes o ticket.'),
 el('12:00. “¿Tienes preguntas para nosotros?”','“¿Qué haría que en 6 meses digan que acertaron conmigo?”',['“¿Qué haría que en 6 meses digan que acertaron conmigo?”','“No, creo que todo quedó muy claro, muchas gracias”','“¿Cuándo me avisan y cuánto pagan exactamente al mes?”'],'La última impresión.','Se miran entre ellos. Esa pregunta no la hace cualquiera.'),
 el('En la tarde. ¿Qué haces?','Un mensaje corto de gracias y apunto qué me preguntaron',['Un mensaje corto de gracias y apunto qué me preguntaron','Escribo cada dos horas para saber cómo me fue','Me quedo pensando en todo lo que pude decir mejor'],'¿Qué te sirve para la siguiente?','Tres días después: “nos encantaría que te unas al equipo”.')])
-assert len(L)==12;L[-1]['id']='car-i-jefe'
+assert len(L)>=12;L[-1]['id']='car-i-jefe'
 for l in L:
   for i,y in enumerate(l['ej']): y['id']=f"{l['id']}-{i+1}"
 json.dump(dict(motor='mix',teclas=TEC,ts=['SELECT','FROM','empleados','compras','visitas','altas','WHERE','JOIN','LEFT JOIN','ON','GROUP BY','HAVING','ORDER BY','DESC','LIMIT','SUM(','COUNT(','DISTINCT','MAX(','MIN(','ROUND(',')','(','AS','*','.',',','=','>','<=','IS NULL','WITH','ROW_NUMBER()','OVER (','PARTITION BY','LAG('],datos=DATOS,otros=OTROS,lecciones=L),open('../contenido/carrera-intermedio.json','w'),ensure_ascii=False,separators=(',',':'))

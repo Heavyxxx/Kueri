@@ -1,0 +1,43 @@
+# 0
+NTILE||Función de ventana que reparte las filas en partes iguales.|NTILE(4)
+json_extract||Saca un dato de una columna que guarda JSON.|$.envio.ciudad
+Rachas|islas y huecos|Días o eventos seguidos, sin interrupción. Se encuentran restando el número de fila a la fecha.|
+# 1
+Dataclass|@dataclass|Clase de Python que se escribe casi sola a partir de sus campos.|
+Anotaciones de tipo|type hints, mypy|Notas que dicen de qué tipo es cada dato. Python no las revisa; mypy y tu editor sí.|precio: float
+Administrador de contexto|context manager|Lo que usas con with: abre algo y siempre lo cierra.|with open(...)
+pytest||La herramienta más usada para correr pruebas en Python.|
+# 17
+Embudo|funnel|Cuánta gente llega a cada paso y dónde se cae.|entran, ven, pagan
+# 18
+OAuth||Forma de dar acceso a tus datos sin dar tu contraseña: un pase con permisos y fecha de caducidad.|“Entrar con Google”
+Imputación múltiple|multiple imputation|Llenar los huecos varias veces con valores distintos, para que se note la duda.|
+Faltante al azar|MCAR, MAR, MNAR|Tres razones por las que falta un dato. Solo dos tienen buen arreglo.|
+# 19
+PageRank||Mide la importancia en una red: importa quien es señalado por importantes.|
+Orden topológico|topological sort|Acomodar tareas para que ninguna empiece antes que lo que necesita.|
+Conjuntos disjuntos|union-find|Estructura que junta lo que está conectado, aunque sea de lejos.|cuentas de la misma persona
+Backtracking|vuelta atrás|Probar un camino y regresarse en cuanto no sirve.|sudokus
+# 20
+Unidad de análisis|unit of analysis|Lo que cuenta como un dato en tu comparación. Debe ser lo mismo que repartiste.|personas, no visitas
+Prueba de equivalencia|equivalence test|Comprueba que dos opciones son iguales dentro de un margen que escogiste antes.|
+No inferioridad|non-inferiority|Demostrar que lo nuevo no es peor por más de un poco.|un proveedor más barato
+Switchback||Experimento que reparte bloques de tiempo en vez de personas.|2 horas sí, 2 horas no
+Intención de tratar|ITT|Comparar según lo que se ofreció, lo hayan usado o no.|
+Métrica sustituta|surrogate|Señal temprana que anuncia un resultado que tarda.|dos compras el primer mes
+Winsorizar|winsorize|Poner un tope a los valores extremos en vez de quitarlos.|nadie cuenta más de 1,000
+# 21
+Dato censurado|censored data|Dato del que solo sabes un mínimo, porque algo todavía no termina.|el pan que se acabó a las 4
+Análisis de supervivencia|survival analysis, Kaplan-Meier|Estudia cuánto tarda en pasar algo, contando también a los que siguen.|
+Punto de pedido|reorder point|Existencia en la que ya hay que volver a comprar.|venta × días + colchón
+Inventario de seguridad|safety stock|Colchón por si el pronóstico falla.|
+Canibalización|cannibalization|Cuando un producto nuevo le quita ventas a otro tuyo.|
+# 23
+Versionado semántico|semver|Tres números: el primero avisa que algo se rompe, el segundo que hay algo nuevo y el tercero que se arregló algo.|2.3.1
+Bitácora de ejecución|log, logging|Renglones con hora, nivel y cuentas que deja un programa al correr.|INFO, WARNING, ERROR
+Almacén de variables|feature store|Un solo lugar con la definición de cada columna que usan los modelos.|
+Linaje|lineage|De dónde salió un dato o un modelo, y por dónde pasó.|
+# 25
+Codificación|encoding|Reglas para guardar letras como números. La más usada es UTF-8.|MuÃ±oz era Muñoz
+Clasificación multietiqueta|multi-label|Cuando un texto puede llevar varias etiquetas a la vez.|
+Recall@k|MRR|Qué tan seguido el documento correcto viene entre los primeros k que trajo el buscador.|

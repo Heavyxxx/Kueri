@@ -14,7 +14,7 @@ OTROS=dict(ventas=tab('mes tienda venta meta',[['2026-01','Sur',40,50],['2026-01
  pedidos=tab('id fecha tienda monto cliente',[[1,'2026-04-01','Sur',10,'Eva'],[2,'2026-04-02','Playa',90,'Fito'],[3,'2026-04-02','Playa',40,'Eva'],[4,'2026-04-04','Sur',60,'Eva']]))
 TEC=['"','(',')','[',']','=',',','.','df["','print(','.sum()','.mean()','.groupby(','.cumsum()','.shift(','.rolling(','.round(','.head(','sort_values(','ascending=False','*','/','-','100','==','>','<']
 def cierra(archivo,j):
-  assert len(L)==12,len(L);L[-1]['id']=j
+  assert len(L)>=12,len(L);L[-1]['id']=j
   for l in L:
     for i,y in enumerate(l['ej']): y['id']=f"{l['id']}-{i+1}"
   json.dump(dict(motor='mix',teclas=TEC,ts=['SELECT','FROM','ventas','WHERE','GROUP BY','ORDER BY','SUM(','AVG(','COUNT(','DISTINCT',')','AS','*','/','100.0','-',',',"'",'=','>','<','CASE WHEN','THEN','ELSE','END','OVER (','PARTITION BY','LAG(','ROUND(','DESC'],datos=DATOS,otros=OTROS,lecciones=L),open('../contenido/'+archivo,'w'),ensure_ascii=False,separators=(',',':'))
