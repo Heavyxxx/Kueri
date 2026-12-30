@@ -43,3 +43,61 @@ car-b-09-6|Si no puedes contestar una pregunta de eso mañana, mejor quítalo.
 xl-b-16-4|Va 5, 8, 11, 14. Para llegar al cuarto se dan 3 pasos, no 4.
 ml-b-27-1|Se llena solo después de cancelar: si hay motivo, ya canceló. El modelo aprende eso y nada más.
 txt-a-jefe-6|Correlación no es causa. Prueba la doble ventana en 5 hoteles escogidos al azar: cuesta menos que equivocarse en 80.
+est-b-14-6|La mediana deja abajo a la mitad de los datos: por eso es el percentil 50.
+est-a-08-3|Mann-Whitney compara lugares y no montos, así que una propina enorme pesa como cualquier otra.
+est-a-11-3|Las casas grandes suelen tener alberca, y el tamaño ya sube el precio.
+est-i-jefe-3|El 115 queda fuera del intervalo, por debajo.
+xl-b-12-6|El asterisco quiere decir “y lo que siga”.
+xl-a-19-4|Presiona Ctrl+Fin: si te lleva a la fila un millón, hay formato de sobra. Bórralo.
+lim-a-12-1|Son dos saltos: la fecha no es el día siguiente de la anterior.
+lim-a-13-1|El número de habitación solo existe si ya se internó: es la respuesta disfrazada.
+mat-b-10-5|La recta sube sin avanzar, y entre cero no se puede dividir.
+mat-b-12-2|Con x = 10: 1,024 contra 100. Lo exponencial siempre alcanza a las potencias.
+ml-b-03-1|Los minutos son un número: 25, 31, 40. Predecir un número es regresión.
+ml-b-14-4|Es demasiado simple: ni siquiera usa la información de la pregunta.
+ml-b-23-5|Es una falsa alarma, y puede costarte un trabajo o un cliente.
+ml-i-08-1|Al revolverla, la nota cae de 90 a 61: ninguna otra la baja tanto.
+ml-i-16-2|La precisión es 9 %, mientras la exactitud presume 99 %.
+ml-i-19-3|Usa la mediana que aprendió en fit, aunque mañana llegue un solo cliente.
+ml-a-05-2|El exp de cualquier número es positivo. Un problema menos.
+ml-a-06-1|El equipo solo revisa 50, así que mide esos 50. Se llama precisión en los primeros k.
+neg-i-05-2|Los nuevos ganan menos y bajan el promedio, aunque a cada quien le hayan subido. Cambió la mezcla.
+neg-i-11-4|La forma más fácil de acortar una llamada es colgar. Esta métrica lo delata.
+neg-a-05-2|Ojo: “hay 97 % de que nuestra idea sea verdad” es falso, aunque suene parecido. Lo viste en Estadística.
+ing-b-15-4|Con 0 como marca se trae todo. En SQL: COALESCE(MAX(id), 0).
+ing-b-jefe-1|El copiado de cada noche es justo lo que se automatiza. Y él se va a dormir.
+ing-i-02-2|Describe quién es la doctora. No es algo que pasó y se midió.
+ing-i-03-5|Con dimensiones anchas, cada dato queda a un solo JOIN de distancia.
+nub-b-05-6|Los robots prueban miles de contraseñas desde el minuto uno. Una llave no se adivina así.
+nub-b-15-5|La VPN es un túnel privado: entra sin abrirle la puerta a todo internet.
+nub-i-01-6|Una máquina encendida todo el mes cobraría 720 horas en vez de 90: $216.
+nub-i-05-2|Se llama idempotente: correrlo otra vez deja todo igual.
+nub-i-05-3|Se llama deriva, y Terraform la corrige en lo que él administra, como ese muro. Si usas código, todos usan código.
+nub-i-08-6|Un ladrón listo busca el respaldo que todos olvidaron.
+nub-a-07-4|Quien entra a escondidas intenta borrar sus huellas. En otra cuenta no puede.
+nub-a-08-1|Un robot encuentra un cubo público en minutos.
+nub-a-08-4|La gente que no puede trabajar busca cómo saltarse todo.
+dl-i-05-5|Los pesos, que empiezan distintos, ya rompen el empate. Es lo normal.
+dl-i-24-3|Una tabla no puede tener filas disparejas. A este relleno se le llama padding.
+dl-i-23-1|Los médicos miden sobre todo lo sospechoso, y la red aprendió a ver la regla. Pasó de verdad.
+dl-a-23-5|Al predecir no vas a derivar, así que no hace falta guardar nada. Junto con eval(), siempre los dos.
+ia-a-19-1|Quien gana casi siempre es el que vende el curso.
+eti-i-10-3|Las fechas se mueven. La Unión Europea pasó las de sistemas de alto riesgo de 2026 a diciembre de 2027 y agosto de 2028.
+eti-i-03-2|Mientras más chico, más protege: cerca de 1 se considera razonable y con 10 casi no protege.
+eti-a-03-2|Algo parecido pasó en Berkeley en 1973, y se volvió un caso famoso.
+bd-a-08-5|Casi ninguna empresa llega a necesitar lo último.
+nos-a-03-2|Aquí importa más seguir contestando que ser exacto: es escoger disponibilidad.
+tab-a-06-4|Un domingo se compara con otros domingos.
+alg-b-07-1|Regresas a la última página que viste: la última en entrar es la primera en salir.
+ser-b-jefe-1|El pico se repite cada siete días.
+ser-i-07-5|Cada día se lee contra el que quitaste, aquí el lunes.
+pro-b-09-5|En tres meses alguien la volverá a intentar, y seguramente serás tú.
+pro-i-11-6|Cada mes sale en 900, cada dos en 800 y cada tres en 933. Entrenar de más también cuesta.
+map-b-02-1|(−99.1, 19.4) no existe: ninguna latitud pasa de 90. Y (19.4, 99.1) cae en Tailandia.
+txt-b-12-2|“Cant?” podría ser canté o cantó. La información se fue.
+car-i-07-1|“La probabilidad de que nuestra hipótesis sea cierta” es la respuesta equivocada más popular del mundo.
+car-b-05-6|Con un renglón sí se van a acordar de ti dentro de un mes.
+car-a-04-2|Ahora los pagas tú. Réstalos antes de comparar.
+equ-i-jefe-3|Si el local pierde 9 mil al mes, se paga solo en poco más de un mes.
+ing-a-13-1|El hash consistente logra casi eso. Lo usan muchas bases que se reparten en varias máquinas.
+dl-a-24-6|La mayoría se queda en la primera vuelta. Y está bien.

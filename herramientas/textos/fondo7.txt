@@ -88,7 +88,7 @@ eti-i-06|Arreglar los datos ataca la causa; mover la decisión ataca el efecto. 
 eti-i-07|La explicación útil dice qué puedes cambiar: “con seis meses más de historial habría pasado”.//Si una decisión no se puede explicar, quizá no debería tomarla un modelo.
 eti-i-08|Con 300 casos al día nadie revisa: solo presiona aceptar. Mira qué tan seguido dice que no; si es casi nunca, ahí no hay nadie.//Enséñale el caso antes que la opinión de la máquina.
 eti-i-09|Viajan los ajustes y no los datos. Aun así, de los ajustes a veces se puede adivinar algo, por eso se les pone ruido.//El teclado de tu teléfono puede haber aprendido de ti de esta forma.
-eti-i-10|En Europa, un sistema que decide quién entra a una escuela o recibe un crédito se considera de alto riesgo y tiene muchas obligaciones.//Las reglas cambian y dependen del país. Úsalo para saber qué preguntar, no como consejo legal.
+eti-i-10|En Europa, un sistema que decide quién entra a una escuela o recibe un crédito se considera de alto riesgo y tendrá muchas obligaciones, que empiezan entre diciembre de 2027 y agosto de 2028.//Las reglas cambian y dependen del país. Úsalo para saber qué preguntar, no como consejo legal.
 eti-i-11|Hazla cuando todavía se puede cambiar algo. Al final solo es papeleo.//Invita a alguien a quien le afectaría. Verá cosas que a tu equipo ni se le ocurren.
 eti-i-12|Primero cierra la puerta, después averigua qué se llevaron y luego avisa claro: qué pasó, qué datos y qué deben hacer.//Tener el plan escrito antes vale oro. En el momento nadie piensa bien.
 eti-i-13|La parte más valiosa es para qué no sirve. Casi nadie la escribe.//Actualízala cuando cambie el modelo. Una ficha vieja engaña.

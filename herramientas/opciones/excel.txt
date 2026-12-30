@@ -1,5 +1,4 @@
 xl-b-4-6|El promedio sube
-xl-b-5-6|CONTAR.0
 xl-b-7-2|$B3
 xl-b-11-6|Escribirlos despacio y con cuidado
 xl-b-12-6|Las que dicen exactamente T*

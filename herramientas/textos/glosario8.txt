@@ -381,7 +381,7 @@ Verde y azul|blue-green deployment|Tener dos copias y pasar a la nueva de golpe,
 # 24
 SIG|GIS|Sistema de información geográfica: programas y datos para trabajar con mapas.|QGIS.
 Shapefile||Formato clásico de mapas. En realidad son varios archivos juntos.|
-Proyección cartográfica|map projection|Forma de aplanar la Tierra. Todas deforman algo.|Mercator agranda lo que está al norte.
+Proyección cartográfica|map projection|Forma de aplanar la Tierra. Todas deforman algo.|Mercator agranda lo que está lejos del ecuador.
 WGS84 y EPSG 4326||Sistema de coordenadas del GPS, en grados.|
 GeoPandas||pandas con geometrías para hacer mapas y uniones espaciales.|
 Folium||Biblioteca de Python para mapas interactivos.|

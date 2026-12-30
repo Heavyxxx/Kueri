@@ -36,7 +36,6 @@ est-i-11-1|El botón sube las ventas un poco
 est-i-11-2|Un solo dato que sea distinto a los demás
 est-i-11-3|Es normal que a veces pase
 est-i-11-4|Quedó demostrado que no hay ningún efecto
-est-i-12-1|0.80
 est-i-12-5|Prueban que sí hay un efecto
 est-i-13-5|Sí, porque es menor que 0.05
 est-i-14-3|No rechazar: es una diferencia normal
@@ -51,7 +50,7 @@ est-i-19-3|Olvidarlo
 est-i-19-6|Solo si fue significativo
 est-i-20-4|Hay muchísima relación
 est-i-20-5|¿Cuánto creció la venta de música este último año?
-est-i-21-3|Cada celular dura 40 años
+est-i-21-3|Cada computadora dura 40 años
 est-i-22-3|Para que la recta salga un poco más inclinada
 est-i-23-3|El modelo le atina al precio de 60 de cada 100 casas
 est-i-23-6|Sí, siempre debe pasar de 0.9

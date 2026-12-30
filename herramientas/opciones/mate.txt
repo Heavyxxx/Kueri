@@ -15,7 +15,7 @@ mat-b-22-5|Una operación entre columnas
 mat-b-25-6|Python no puede sumar negativos
 mat-b-26-3|Solamente el 0 y el 1
 mat-b-26-6|Un círculo alrededor del cero
-mat-b-27-6|10,00
+mat-b-27-6|30
 mat-b-29-4|Que está elevado al cuadrado
 mat-b-29-6|El error que comete el modelo
 mat-i-1-6|Para guardar las imágenes en menos espacio de memoria

@@ -56,7 +56,7 @@ opt-a-9-6|Para ordenar listas de clientes muy largas
 opt-a-10-4|Mido el costo con más decimales
 opt-a-10-6|Para nada, si no se puede mover el precio
 opt-a-11-2|Lo dejo correr y al final cambio el turno a mano
-opt-a-11-3|Que esperen las 3 horas, porque es la óptima
+opt-a-11-3|Que esperen las 4 horas, porque es la óptima
 opt-a-11-5|Automatizar todo desde el primer lunes
 opt-a-jefe-6|No, porque el horno ya está lleno
 opt-a-jefe-7|Que se acostumbren, porque cada plan es el óptimo

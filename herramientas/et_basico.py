@@ -38,7 +38,7 @@ T('El dato más seguro es el que no tienes. Antes de pedir uno, contesta: ¿para
 Y('Quédate solo con lo que usas.','cliente = {"nombre": "Eva", "curp": "RUXE...", "cp": "97000", "religión": "—", "total": 340}\nnecesito = ["cp", "total"]\nprint({k: cliente[k] for k in necesito})')],[
 el('Una app de linterna pide acceso a tus contactos.','No lo necesita: desconfiar',['No lo necesita: desconfiar','Aceptar, es gratis'],'¿Para alumbrar?','Quizá el producto eres tú.'),
 el('“Pidámoslo por si algún día sirve.”','No: cada dato extra es un riesgo extra',['No: cada dato extra es un riesgo extra','Buena idea'],'¿Quién lo cuida mientras?','No te pueden robar lo que no guardaste.'),
-py(w,'Muestra d con solo las llaves de la lista usa.','print({k: d[k] for k in usa})','{k: d[k] for k in usa}','Una línea que reduce el riesgo a la mitad.',**S('d = {"nombre": "Eva", "edad": 38, "cp": "97000"}\nusa = ["edad", "cp"]','d = {"nombre": "Eva", "edad": 38}\nusa = ["edad"]')),
+py(w,'Muestra d con solo las llaves de la lista usa.','print({k: d[k] for k in usa})','{k: d[k] for k in usa}','Lo que no guardas no se puede filtrar.',**S('d = {"nombre": "Eva", "edad": 38, "cp": "97000"}\nusa = ["edad", "cp"]','d = {"nombre": "Eva", "edad": 38}\nusa = ["edad"]')),
 el('Encuesta de satisfacción de una cafetería. ¿Pides nombre?','No hace falta',['No hace falta','Sí, y teléfono'],'¿Qué harás con él?','Además contestan con más sinceridad.'),
 el('Quieres saber si compran más las mañanas. ¿Guardas la hora exacta y el nombre?','Solo la hora y el total',['Solo la hora y el total','Todo'],'¿Qué pregunta contestas?','El dato justo para la pregunta.'),
 nu('Tu formulario pide 14 datos y usas 5. ¿Cuántos sobran?',9,'14-5','Resta.','Y cada campo de menos hace que más gente lo termine.')])

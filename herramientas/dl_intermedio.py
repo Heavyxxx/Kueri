@@ -226,7 +226,7 @@ py(w,'Muestra x + f(x).','print(x + f(x))','x + f(x)','Sumar en vez de reemplaza
 el('¿Dónde más verás este truco?','En los transformers',['En los transformers','En regresión lineal','En SQL'],'El siguiente nivel.','Cada bloque de GPT tiene dos atajos.')])
 
 lec('¿Qué está mirando?',[
-T('Una red distinguía lobos de perros con 90%. Al ver qué miraba, resultó que veía la nieve del fondo. Nunca te quedes solo con los aciertos.',graf=px([[0,.1,.1,0,.1],[.1,.2,.1,.1,0],[0,.1,0,.1,.1],[.6,.8,.9,.8,.7],[.9,1,1,.9,.8]],'Lo que más pesó: el piso')),
+T('En un experimento famoso, una red distinguía lobos de perros con 90%. Al ver qué miraba, resultó que veía la nieve del fondo. Nunca te quedes solo con los aciertos.',graf=px([[0,.1,.1,0,.1],[.1,.2,.1,.1,0],[0,.1,0,.1,.1],[.6,.8,.9,.8,.7],[.9,1,1,.9,.8]],'Lo que más pesó: el piso')),
 Y('El gradiente respecto a la foto dice qué puntos cambian más la respuesta.','import torch\nw = torch.tensor([0.0, 5.0, 0.1])\nfoto = torch.tensor([0.3, 0.2, 0.9], requires_grad=True)\n(foto * w).sum().backward()\nprint(foto.grad.abs())\nprint("lo que más importa:", foto.grad.abs().argmax().item())')],[
 el('El detector de cáncer mira la regla que ponen junto a la mancha.','Aprendió un atajo falso',['Aprendió un atajo falso','Es muy listo'],'¿Los médicos miden solo lo sospechoso?','Pasó de verdad.'),
 el('¿Qué haces?','Recortar la regla y volver a entrenar',['Recortar la regla y volver a entrenar','Dejarlo: acierta mucho'],'¿Y cuando no haya regla?','Los aciertos en un examen con el mismo defecto no prueban nada.'),

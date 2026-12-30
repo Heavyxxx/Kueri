@@ -63,7 +63,7 @@ No necesitas todas. Con una hoja de cálculo, SQL y una herramienta de gráficas
 | Herramienta | Para qué sirve | Cuándo conviene |
 | Excel o Google Sheets | Cálculos rápidos, tablas dinámicas y archivos para compartir | Pocos datos y respuestas de una vez |
 | SQL | Sacar y resumir datos de bases grandes | Casi siempre; es la habilidad más pedida |
-| Power BI, Tableau, Looker Studio | Tableros que se actualizan solos | Cuando la pregunta se repite cada semana |
+| Power BI, Tableau, Data Studio | Tableros que se actualizan solos | Cuando la pregunta se repite cada semana |
 | Python o R | Limpiar datos difíciles, automatizar y hacer estadística | Cuando repites el mismo trabajo o Excel ya no aguanta |
 | Git | Guardar la historia de tu trabajo | En cuanto escribas código que quieras conservar |
 ### En qué orden aprenderlas

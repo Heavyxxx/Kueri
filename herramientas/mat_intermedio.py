@@ -16,7 +16,7 @@ T('El orden importa: AB casi nunca es igual a BA. Primero girar y luego estirar 
 el('(5 × 3) por (3 × 2). ¿De qué tamaño queda?','5 × 2',['5 × 2','3 × 3','No se puede'],'Quita los de en medio.','Quedan los de afuera.'),
 el('(4 × 2) por (3 × 4). ¿Se puede?','No, 2 y 3 son distintos',['No, 2 y 3 son distintos','Sí, queda 4 × 4','Sí, queda 2 × 3'],'Mira los de en medio.','Al revés sí: (3 × 4) por (4 × 2).'),
 nu('X es de 1,000 × 20 y quieres que X @ W tenga 5 columnas. ¿Cuántos renglones debe tener W?',20,'20','El de en medio debe ser igual.','W es de 20 × 5: una capa con 5 neuronas.'),
-py(w,'Muestra el tamaño de A @ B.','print((A @ B).shape)','(A @ B).shape','Revisar shapes resuelve la mitad de los errores en deep learning.',**N('A = np.ones((3, 2))\nB = np.ones((2, 4))','A = np.ones((1, 5))\nB = np.ones((5, 7))')),
+py(w,'Muestra el tamaño de A @ B.','print((A @ B).shape)','(A @ B).shape','Revisar shapes resuelve muchísimos errores en deep learning.',**N('A = np.ones((3, 2))\nB = np.ones((2, 4))','A = np.ones((1, 5))\nB = np.ones((5, 7))')),
 py(p,'¿Qué pasa?','A = np.ones((2, 3))\nB = np.ones((2, 3))\ntry:\n    print((A @ B).shape)\nexcept ValueError:\n    print("no encajan")','Los de en medio: 3 y 2.','Dos tablas iguales no se pueden multiplicar así.',antes=NPY.strip(),op=['no encajan','(2, 3)','(3, 3)']),
 el('Tres matrices: (2 × 5)(5 × 3)(3 × 1). ¿Qué queda?','2 × 1',['2 × 1','5 × 3','2 × 3'],'Todo lo de en medio desaparece.','Así un dato cruza varias capas hasta volverse una predicción.')])
 lec('Voltear la tabla',[

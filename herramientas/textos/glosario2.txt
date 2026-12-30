@@ -23,7 +23,7 @@ Tablero|dashboard|Pantalla que reúne indicadores y gráficas para vigilar algo.
 Business Intelligence|BI, inteligencia de negocios|Prácticas y herramientas para convertir los datos de una empresa en reportes y tableros.|
 Power BI||Herramienta de Microsoft para crear tableros.|
 Tableau||Herramienta de visualización que se maneja arrastrando campos.|
-Looker Studio||Herramienta gratuita de Google para tableros en la web.|
+Data Studio|Looker Studio|Herramienta gratuita de Google para tableros en la web. De 2022 a abril de 2026 se llamó Looker Studio.|
 DAX||Lenguaje de fórmulas de Power BI para crear medidas.|`Total = SUM(Ventas[importe])`
 matplotlib||Biblioteca base de Python para hacer gráficas.|
 seaborn||Biblioteca de Python para gráficas estadísticas con buen aspecto desde el inicio.|
