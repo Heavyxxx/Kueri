@@ -1,0 +1,468 @@
+# 0
+AS|alias de columna|Pone otro nombre a una columna o tabla dentro de la consulta.|`SUM(total) AS venta`
+IN||Pregunta si un valor está en una lista.|`WHERE ciudad IN ('Puebla', 'León')`
+NOT IN||Deja fuera los valores de una lista. Si la lista trae un NULL, no devuelve filas.|`WHERE id NOT IN (3, 7)`
+BETWEEN||Filtra un rango e incluye los dos extremos.|`WHERE precio BETWEEN 50 AND 100`
+AND, OR y NOT|operadores lógicos|AND pide que se cumpla todo, OR que se cumpla algo y NOT invierte. AND se evalúa antes que OR.|`WHERE a AND (b OR c)`
+IS NULL||Única forma correcta de preguntar si un dato falta. Con `= NULL` nunca coincide.|`WHERE correo IS NULL`
+SUM||Suma los valores de una columna e ignora los NULL.|`SUM(total)`
+AVG|promedio|Promedio de una columna. Los NULL no cuentan ni como cero.|`AVG(precio)`
+MIN y MAX||El valor más chico y el más grande de una columna. También sirven con fechas y textos.|`MAX(fecha)`
+COUNT DISTINCT||Cuenta valores diferentes, sin repetir.|`COUNT(DISTINCT cliente_id)`
+ROUND||Redondea a los decimales que pidas.|`ROUND(3.146, 2)` da 3.15
+CAST|conversión de tipo|Cambia el tipo de un valor.|`CAST('12' AS INTEGER)`
+SUBSTR|SUBSTRING|Toma un pedazo de un texto. La primera letra es la 1.|`SUBSTR('Puebla', 1, 3)` da Pue
+UPPER y LOWER||Pasan un texto a mayúsculas o a minúsculas.|`LOWER(correo)`
+TRIM||Quita los espacios del inicio y del final.|`TRIM('  Ana ')`
+REPLACE||Cambia un pedazo de texto por otro.|`REPLACE(tel, '-', '')`
+Concatenar|concatenate|Unir textos en uno solo. En SQL suele ser dos barras verticales o CONCAT.|nombre + espacio + apellido
+EXISTS||Pregunta si la subconsulta encuentra al menos una fila.|Clientes que tienen algún pedido.
+UNION ALL||Junta dos resultados sin quitar repetidos. Es más rápida que UNION.|Ventas de enero y de febrero.
+EXCEPT e INTERSECT||EXCEPT deja lo que está en el primer resultado y no en el segundo. INTERSECT deja lo que está en ambos.|
+RIGHT JOIN||Conserva todas las filas de la tabla derecha. Casi siempre se escribe como LEFT JOIN al revés.|
+ON||Condición que dice cómo se emparejan las filas de dos tablas.|`ON p.cliente_id = c.id`
+OFFSET||Salta filas antes de empezar a mostrar.|`LIMIT 10 OFFSET 20`
+Cláusula|clause|Cada parte con nombre de una consulta, como WHERE o GROUP BY.|
+Producto cartesiano|cartesian product|Todas las combinaciones de filas de dos tablas. Suele salir por olvidar el ON.|100 por 50 da 5,000 filas.
+CREATE TABLE||Crea una tabla con sus columnas, tipos y reglas.|
+ALTER TABLE||Cambia una tabla que ya existe, por ejemplo para agregar una columna.|
+DROP TABLE||Borra una tabla completa con sus datos.|
+UPSERT|INSERT ON CONFLICT, MERGE|Inserta la fila y, si ya existe, la actualiza.|
+EXPLAIN||Muestra cómo piensa la base ejecutar una consulta, para saber por qué tarda.|
+Orden de ejecución|order of execution|FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY y LIMIT. No es el orden en que se escribe.|
+Total acumulado|running total|Suma que va creciendo fila por fila.|`SUM(venta) OVER (ORDER BY fecha)`
+FIRST_VALUE y LAST_VALUE||Traen el primer o el último valor de la ventana.|La primera compra de cada cliente.
+# 1
+print||Muestra algo en pantalla.|`print('Hola')`
+input||Pide un dato a la persona. Siempre regresa texto.|`edad = int(input())`
+int y float|entero y decimal|Tipos para números sin decimales y con decimales.|`5` y `5.0`
+str|string|Tipo para textos. También convierte algo en texto.|`str(25)`
+f-string|cadena con formato|Texto con variables adentro. Lleva una f antes de las comillas.|`f'Total: {total}'`
+len||Cuenta cuántos elementos tiene algo.|`len([4, 8, 1])` da 3
+range||Genera una serie de números. El último no se incluye.|`range(3)` da 0, 1 y 2
+append||Agrega un elemento al final de una lista.|`lista.append(7)`
+sorted y sort||`sorted` regresa una lista nueva en orden. `sort` ordena la misma lista y no regresa nada.|
+enumerate||Recorre una lista dando la posición y el valor.|`for i, x in enumerate(lista)`
+zip||Recorre dos listas al mismo tiempo, por parejas.|
+Índice|index|Posición de un elemento. En Python empieza en 0 y los negativos cuentan desde el final.|`lista[-1]`
+Indentación|sangría|Espacios al inicio de la línea. En Python dicen qué código va dentro de qué.|Cuatro espacios.
+if, elif y else||Ejecutan un bloque según se cumpla una condición u otra.|
+return||Regresa el resultado de una función y la termina.|
+None||Valor que significa nada. Lo regresa una función sin return.|
+import||Trae una biblioteca o módulo para usarlo.|`import pandas as pd`
+try y except||Intenta algo y dice qué hacer si falla.|
+with|administrador de contexto|Abre un recurso y lo cierra solo al terminar.|`with open('ventas.csv') as f:`
+Comentario|comment|Nota en el código que la computadora ignora.|`# precio sin IVA`
+Residuo de una división|operador %|Da el residuo de una división.|`7 % 2` da 1
+Bug|error, defecto|Falla que hace que un programa se comporte mal.|
+Mutable e inmutable||Mutable se puede cambiar por dentro, como una lista. Inmutable no, como un texto o una tupla.|
+Alcance de una variable|scope|Parte del código donde una variable existe.|Dentro de su función.
+read_csv||Lee un archivo CSV y lo convierte en DataFrame.|`pd.read_csv('ventas.csv')`
+head e info||`head` muestra las primeras filas e `info` las columnas, sus tipos y cuántos datos faltan.|
+describe||Resume las columnas numéricas: cuenta, media, desviación, mínimo, cuartiles y máximo.|
+value_counts||Cuenta cuántas veces sale cada valor.|`df['ciudad'].value_counts()`
+fillna y dropna||`fillna` rellena los datos faltantes y `dropna` quita las filas o columnas que los tienen.|
+drop_duplicates||Quita filas repetidas.|
+apply||Aplica una función a cada valor, fila o columna. Es más lento que una operación directa.|
+sort_values||Ordena un DataFrame por una o más columnas.|
+pivot_table||Resume datos en forma de tabla cruzada.|
+melt||Pasa una tabla de ancha a larga.|
+concat||Pega DataFrames uno debajo de otro o lado a lado.|
+Máscara booleana|boolean mask|Lista de verdadero y falso que sirve para filtrar.|`df[df['total'] > 100]`
+PEP 8||Guía de estilo para escribir código de Python que todos entiendan.|
+Conda||Herramienta que instala bibliotecas y maneja entornos.|
+Google Colab|Colab|Cuadernos de Python que corren en internet, sin instalar nada.|
+VS Code|editor de código|Programa gratuito para escribir código.|
+# 2
+Estadístico y parámetro||El estadístico describe a la muestra y el parámetro a toda la población.|La media de 200 encuestas estima la del país.
+Media ponderada|weighted average|Promedio donde unos datos pesan más que otros.|El examen vale 60 % y la tarea 40 %.
+Media geométrica|geometric mean|Promedio correcto para tasas que se multiplican.|Crecimiento de varios años.
+Rango estadístico|range|Diferencia entre el dato mayor y el menor.|
+Coeficiente de variación|CV|Desviación estándar entre la media. Compara dispersión entre cosas de distinto tamaño.|
+Covarianza|covariance|Dice si dos variables suben juntas. Depende de las unidades, por eso se usa más la correlación.|
+Frecuencia relativa|relative frequency|Qué parte del total representa cada valor.|12 de 40 es 30 %.
+Tabla de contingencia|crosstab|Tabla que cruza dos categorías y cuenta los casos.|Género por producto.
+Hipótesis alternativa|alternative hypothesis|Lo que aceptas si los datos hacen poco creíble la hipótesis nula.|La campaña sí cambió las ventas.
+Prueba de una o dos colas|one-tailed, two-tailed|Dos colas busca cualquier diferencia. Una cola solo en una dirección.|
+Grados de libertad|degrees of freedom|Cuántos datos pueden variar libremente después de calcular algo con ellos.|En una muestra suele ser n − 1.
+Mann-Whitney|prueba U|Compara dos grupos usando el orden de los datos, sin pedir que sean normales.|
+Shapiro-Wilk|prueba de normalidad|Revisa si los datos podrían venir de una distribución normal.|
+Distribución exponencial|exponential distribution|Tiempo que pasa entre eventos que llegan al azar.|Minutos entre dos clientes.
+Regla 68-95-99.7|regla empírica|En una normal, casi 68 % de los datos queda a una desviación, 95 % a dos y 99.7 % a tres.|
+Muestra sesgada|biased sample|Grupo que no representa a la población.|Encuestar solo en redes sociales.
+Significancia práctica|practical significance|Una diferencia puede ser real y aun así ser tan chica que no importe.|
+Homocedasticidad|homoscedasticity|Los errores tienen la misma dispersión en todo el rango.|
+Multicolinealidad|multicollinearity|Dos variables explicativas dicen casi lo mismo y el modelo no sabe a cuál darle el crédito.|Metros y número de cuartos.
+Residuo|residual|Diferencia entre el dato real y lo que dijo el modelo.|
+# 3
+SUMA|SUM|Suma un rango de celdas.|`=SUMA(B2:B20)`
+PROMEDIO|AVERAGE|Promedia un rango. Ignora las celdas vacías.|`=PROMEDIO(C2:C20)`
+CONTARA|COUNTA|Cuenta las celdas que no están vacías. CONTAR solo cuenta números.|
+SUMAPRODUCTO|SUMPRODUCT|Multiplica rangos por pares y suma los resultados.|Cantidad por precio, todo junto.
+SI.CONJUNTO|IFS|Revisa varias condiciones en orden sin anidar SI.|
+Y, O|AND, OR|Combinan condiciones dentro de una fórmula.|`=SI(Y(A2>10, B2="sí"), ...)`
+UNIRCADENAS|TEXTJOIN|Junta textos de varias celdas con un separador.|
+IZQUIERDA, DERECHA y EXTRAE|LEFT, RIGHT, MID|Toman letras del inicio, del final o de en medio de un texto.|
+ESPACIOS|TRIM|Quita los espacios de más de un texto.|
+HOY y AHORA|TODAY, NOW|Dan la fecha o la fecha con hora actuales. Cambian solas cada vez que se calcula la hoja.|
+SIFECHA|DATEDIF|Cuenta años, meses o días entre dos fechas.|La edad de un cliente.
+FIN.MES|EOMONTH|Da el último día del mes.|
+UNICOS|UNIQUE|Regresa la lista sin repetidos.|
+ORDENAR|SORT|Regresa el rango en orden, en otra parte de la hoja.|
+LET||Pone nombre a resultados dentro de una fórmula para no repetirlos.|
+LAMBDA||Crea tu propia función sin programar macros.|
+Tabla de Excel|Ctrl + T|Rango con nombre que crece solo cuando agregas filas.|`Ventas[Total]`
+Nombre definido|named range|Nombre que le pones a una celda o rango para usarlo en fórmulas.|`=B2*IVA`
+Congelar paneles|freeze panes|Deja fijas filas o columnas mientras te desplazas.|
+Pegado especial|paste special|Pega solo valores, formatos o fórmulas.|
+Texto en columnas|text to columns|Separa una columna en varias según un separador.|
+Tabla de datos|what-if|Muestra cómo cambia un resultado al mover uno o dos valores.|
+Solver|Buscar solución|Complemento que encuentra los valores que dan el mejor resultado con límites.|
+Fórmula matricial|matriz dinámica, spill|Fórmula que llena varias celdas a la vez.|
+#¡REF!|REF|Error de una fórmula que apunta a una celda que ya no existe.|
+#¡DIV/0!|DIV/0|Error por dividir entre cero o entre una celda vacía.|
+#¡VALOR!|VALUE|Error por usar un texto donde se esperaba un número.|
+#¿NOMBRE?|NAME|Error por escribir mal una función o un nombre.|
+# 4
+pwd||Dice en qué carpeta estás.|
+ls||Muestra los archivos de la carpeta. Con `-a` incluye los ocultos.|`ls -la`
+cd||Cambia de carpeta. Con `..` subes un nivel.|`cd proyectos`
+mkdir||Crea una carpeta.|
+cp y mv||`cp` copia y `mv` mueve o cambia el nombre.|
+rm||Borra archivos sin pasar por la papelera.|
+cat, head y tail||Muestran un archivo completo, su inicio o su final.|`head -5 ventas.csv`
+wc||Cuenta líneas, palabras y letras.|`wc -l ventas.csv`
+sudo||Ejecuta un comando con permisos de administrador.|
+Redirección|redirect|Manda la salida de un comando a un archivo. Con `>` lo reemplaza y con `>>` agrega al final.|
+git init||Empieza a guardar la historia de una carpeta.|
+git status||Muestra qué cambió y qué está listo para guardarse.|
+git add||Pasa cambios al área de preparación.|
+git log||Muestra la historia de commits.|
+git diff||Muestra qué líneas cambiaron.|
+git stash||Guarda cambios a medias para retomarlos después.|
+git revert||Crea un commit nuevo que deshace otro. Es la forma segura en ramas compartidas.|
+git reset||Mueve la rama a un commit anterior. Con `--hard` pierdes los cambios sin guardar.|
+git blame||Dice quién cambió cada línea y cuándo.|
+cherry-pick||Trae un solo commit de otra rama.|
+HEAD||Señala el commit en el que estás parado.|
+Remoto y origin|remote|Copia del repositorio en otro lugar. origin es el nombre que recibe por costumbre.|
+fetch||Descarga la historia remota sin tocar tus archivos.|
+main|rama principal, master|Rama donde vive la versión buena del proyecto.|
+Issue|ticket|Tarea o problema anotado en el repositorio.|
+GitHub Actions||Automatiza tareas al subir cambios, como correr pruebas.|
+# 5
+Coerción|errors='coerce'|Convertir a la fuerza y dejar vacío lo que no se pudo.|`pd.to_numeric(x, errors='coerce')`
+UTF-8||Forma más usada de guardar letras, con acentos y emojis.|Si ves Ã±, se abrió con otra.
+Mojibake|caracteres rotos|Letras raras que salen al leer un archivo con la codificación equivocada.|MÃ©xico
+Coincidencia difusa|fuzzy matching|Emparejar textos parecidos aunque no sean iguales.|Walmart y Wal-Mart.
+Clave natural|natural key|Dato real que identifica a algo, como el RFC. Puede cambiar o venir mal escrito.|
+Imputar con la mediana||Llenar los huecos con el valor de en medio. Aguanta mejor los extremos que la media.|
+Esquema|schema|Lista de columnas, tipos y reglas que debe cumplir una tabla.|
+Bitácora de limpieza|cleaning log|Registro de cada cambio que hiciste y por qué.|
+Dato sucio|dirty data|Dato con errores, huecos, repetidos o formatos mezclados.|
+Regla de negocio|business rule|Condición que un dato debe cumplir según cómo opera la empresa.|Una venta no puede ser negativa.
+# 6
+Gráfica|chart, plot|Dibujo que representa datos con posiciones, tamaños o colores.|
+Eje|axis|Línea de referencia con la escala de una variable.|
+Leyenda|legend|Explica qué significa cada color o forma.|Mejor si pones el nombre junto a la línea.
+Anotación en gráfica|annotation|Texto que señala lo importante dentro de la gráfica.|“Aquí abrió la sucursal”.
+Gráfica de puntos|dot plot|Compara valores con puntos en una línea. No obliga a empezar en cero.|
+Mapa de puntos|dot map|Un punto por caso en su ubicación.|
+Diagrama de Gantt|Gantt|Barras que muestran cuándo empieza y termina cada tarea.|
+Jerarquía visual|visual hierarchy|Orden en que el ojo ve las cosas, según tamaño, color y lugar.|
+Contraste|contrast|Diferencia entre un elemento y su fondo. Con poco contraste no se lee.|
+Vega-Altair|Altair|Biblioteca de Python para gráficas a partir de una descripción corta.|
+Ejes y figura|axes, figure|En matplotlib la figura es la hoja y los ejes son cada gráfica dentro de ella.|`fig, ax = plt.subplots()`
+# 7
+Vector unitario|unit vector|Vector de largo 1. Solo indica dirección.|
+Dimensión|dimension|Cuántos números hacen falta para describir un punto.|Una casa con 5 datos vive en 5 dimensiones.
+Independencia lineal|linear independence|Ningún vector se puede armar con los otros.|
+Ortogonal|perpendicular|Que forman ángulo recto. Su producto punto es cero.|
+Límite|limit|Valor al que se acerca una función.|
+Función de densidad|PDF|Curva cuya área da la probabilidad de un rango.|
+Función de distribución acumulada|CDF|Probabilidad de obtener un valor igual o menor.|
+Variable aleatoria|random variable|Número que depende del azar.|El resultado de un dado.
+Hessiana|Hessian|Matriz de segundas derivadas. Dice qué tan curva es una función.|
+Jacobiano|Jacobian|Tabla con todas las derivadas de una función de varias salidas.|
+Máxima verosimilitud|maximum likelihood, MLE|Escoger los parámetros que hacen más creíbles los datos que viste.|
+Sumatoria|sigma|Símbolo Σ que indica sumar una serie de términos.|
+# 8
+fit y predict||En scikit-learn `fit` aprende de los datos y `predict` responde con datos nuevos.|
+XGBoost y LightGBM|gradient boosting|Bibliotecas rápidas de árboles que se corrigen entre sí. Muy fuertes con tablas.|
+Error cuadrático medio|MSE|Promedio de los errores al cuadrado. Castiga más los errores grandes.|
+Falso positivo y falso negativo|false positive, false negative|El positivo avisa de algo que no era. El negativo deja pasar algo que sí era.|Alarma sin fuego y fuego sin alarma.
+Calibración|calibration|Que un 70 % del modelo ocurra de verdad 7 de cada 10 veces.|
+Estratificar|stratify|Separar los datos conservando la proporción de cada clase.|
+Codificación por objetivo|target encoding|Cambiar cada categoría por el promedio de lo que quieres predecir. Hay que evitar la fuga.|
+Dummy|variable indicadora|Columna de ceros y unos que dice si algo es de esa categoría.|
+Stacking|apilado|Un modelo aprende a combinar las respuestas de otros.|
+Curva de aprendizaje|learning curve|Muestra cómo mejora el modelo al darle más datos.|
+Optuna|búsqueda bayesiana|Biblioteca que prueba hiperparámetros con método en vez de al azar.|
+Peso por clase|class weight|Dar más peso a la clase rara para que el modelo no la ignore.|
+# 9
+Ingresos y utilidad|revenue, profit|Ingresos es lo que entra. Utilidad es lo que queda después de los gastos.|
+EBITDA||Ganancia antes de intereses, impuestos, depreciación y amortización.|
+Costo fijo y variable|fixed cost, variable cost|El fijo no cambia con las ventas, como la renta. El variable sí, como el empaque.|
+Contribución marginal|contribution margin|Lo que deja cada venta después de su costo variable.|
+Flujo de efectivo|cash flow|Dinero que entra y sale. Un negocio puede vender mucho y quedarse sin efectivo.|
+Capital de trabajo|working capital|Dinero para operar día a día.|
+Periodo de recuperación|payback|Tiempo que tarda una inversión en regresar lo que costó.|
+Participación de mercado|market share|Qué parte de las ventas del mercado es tuya.|
+B2B y B2C||Vender a empresas o vender a personas.|
+SKU||Clave única de cada producto que se vende.|
+Venta cruzada y venta adicional|cross-sell, up-sell|Cruzada ofrece algo que complementa. Adicional ofrece una versión mejor.|
+Usuarios activos|DAU, MAU|Personas distintas que usan algo en un día o en un mes.|
+Relación LTV a CAC|LTV/CAC|Cuánto deja un cliente por cada peso que costó conseguirlo.|3 a 1 suele verse sano.
+Presupuesto y real|budget vs actual|Comparar lo planeado con lo que pasó.|
+Modelo de negocio|business model|Cómo gana dinero una empresa.|
+FODA|SWOT|Fortalezas, oportunidades, debilidades y amenazas.|
+# 10
+Reintento|retry|Volver a intentar un paso que falló, casi siempre con espera.|
+Avro y ORC||Formatos de archivo para datos masivos. Avro guarda por filas y ORC por columnas.|
+Snowflake y BigQuery|almacén en la nube|Almacenes de datos en la nube que cobran por lo que usas.|
+Databricks||Plataforma en la nube basada en Spark para datos y modelos.|
+Delta Lake e Iceberg|formatos de tabla|Agregan transacciones e historia a los archivos de un lago de datos.|
+Sensor||Paso que espera a que llegue un archivo o pase algo.|
+Tema y consumidor|topic, consumer|En Kafka el tema es el canal de mensajes y el consumidor quien los lee.|
+Contrapresión|backpressure|Frenar la entrada cuando quien procesa no alcanza.|
+Frescura del dato|freshness|Cuánto tiempo pasó desde la última actualización.|
+Exactamente una vez|exactly once|Garantía de que cada mensaje cuenta una sola vez.|
+# 11
+Docker||Herramienta que empaca un programa con todo lo que necesita para que corra igual en cualquier lado.|
+Amazon S3|S3|Almacenamiento de archivos de AWS.|
+Terraform||Describe la infraestructura en archivos y la crea por ti.|
+Pago por uso|pay as you go|Pagas solo lo que consumes, como la luz.|
+Computación en el borde|edge computing|Procesar cerca de donde se genera el dato.|
+Secreto|secret|Contraseña o llave que un programa necesita. Nunca va en el código.|
+Autenticación y autorización|authentication, authorization|Autenticar es saber quién eres. Autorizar es decidir qué puedes hacer.|
+Capa gratuita|free tier|Uso sin costo hasta cierto límite.|
+Conmutación por error|failover|Pasar a un sistema de respaldo cuando falla el principal.|
+# 12
+Perceptrón|perceptron|La neurona artificial más simple: pesa, suma y decide.|
+Propagación hacia adelante|forward pass|Pasar los datos por la red para obtener una respuesta.|
+Optimizador|optimizer|Regla para ajustar los pesos en cada paso.|
+Tamaño de lote|batch size|Cuántos ejemplos ve la red antes de ajustar sus pesos.|
+Agrupación máxima|max pooling|Achica una imagen quedándose con el valor más alto de cada zona.|
+LSTM y GRU||Redes para secuencias que recuerdan más tiempo.|
+Atención multicabeza|multi-head attention|Varias atenciones a la vez, cada una mira relaciones distintas.|
+Codificación posicional|positional encoding|Le dice al modelo en qué orden van las palabras.|
+Hugging Face||Sitio y bibliotecas con miles de modelos y datos para descargar.|
+CUDA||Tecnología de NVIDIA para calcular con la tarjeta gráfica.|
+Gradiente que explota|exploding gradient|Los ajustes crecen sin control y el entrenamiento se rompe. Se limita su tamaño.|
+# 13
+top-p|muestreo de núcleo|El modelo escoge solo entre las palabras más probables hasta juntar cierta probabilidad.|
+Salida estructurada|structured output|Pedir la respuesta en un formato fijo, como JSON, para usarla en un programa.|
+Memoria de un agente|agent memory|Lo que el agente guarda para usar después.|
+Citar fuentes|grounding|Que la respuesta diga de qué documento salió.|
+Multiagente|multi-agent|Varios agentes que se reparten un trabajo.|
+Fuga de información con IA|data leak|Que una herramienta de IA muestre información que no debía.|
+Costo por token|token cost|Los modelos cobran por lo que leen y por lo que escriben.|
+Fecha de corte|knowledge cutoff|Hasta cuándo llegan los datos con los que se entrenó un modelo.|
+Imagen generada con IA|text to image|Imagen creada a partir de una descripción.|
+# 14
+LFPDPPP|ley de datos personales|Ley mexicana que regula cómo las empresas usan tus datos personales.|
+Privacidad desde el diseño|privacy by design|Pensar en proteger los datos antes de construir, no después.|
+Minoría en los datos|underrepresented group|Grupo con pocos ejemplos, para el que un modelo suele fallar más.|
+Vigilancia|surveillance|Seguir a personas con datos, a veces sin que lo sepan.|
+Derecho al olvido|right to erasure|Pedir que borren tus datos cuando ya no hay razón para tenerlos.|
+Transferencia de datos|data transfer|Pasar datos personales a otra empresa. Debe estar en el aviso de privacidad.|
+Consentimiento expreso|explicit consent|Permiso claro y dado a propósito. Una casilla ya marcada no cuenta.|
+# 15
+PostgreSQL y MySQL||Bases de datos relacionales gratuitas y muy usadas.|
+SQLite||Base de datos que vive en un solo archivo. La usan celulares y navegadores.|
+SQL Server y Oracle||Bases de datos comerciales comunes en empresas grandes.|
+Relación uno a muchos|one to many|Un cliente tiene muchos pedidos y cada pedido es de un solo cliente.|
+Relación muchos a muchos|many to many|Se resuelve con una tabla puente en medio.|Alumnos y materias.
+Atomicidad|atomicity|Todo se hace o no se hace nada.|Una transferencia nunca queda a la mitad.
+Nivel de aislamiento|isolation level|Qué tanto ve una transacción de lo que otras están haciendo.|
+Lectura sucia|dirty read|Leer un cambio que otra persona todavía no confirma.|
+Árbol B|B-tree|Estructura que usan casi todos los índices para encontrar datos rápido.|
+Redundancia|redundancy|Guardar el mismo dato en varios lugares. Tarde o temprano se contradicen.|
+Primera forma normal|1NF|Un solo valor en cada celda, sin listas.|
+Tercera forma normal|3NF|Cada columna depende solo de la clave, no de otra columna.|
+# 16
+MongoDB||Base de documentos muy usada. Guarda datos parecidos a JSON.|
+Redis||Base de clave y valor en memoria. Responde en milésimas y se usa como caché.|
+Cassandra||Base de columnas anchas hecha para escribir muchísimo.|
+Neo4j||Base de grafos. Se consulta con el lenguaje Cypher.|
+Caché|cache|Copia rápida de algo que se usa mucho.|
+Tiempo de vida|TTL|Cuánto dura un dato antes de borrarse solo.|
+Documento|document|Registro con campos y listas adentro, como un JSON.|
+Colección|collection|Grupo de documentos, parecido a una tabla.|
+Incrustar o referenciar|embed, reference|Guardar un dato dentro del documento o apuntar a otro.|
+Nodo y arista|node, edge|En un grafo, el nodo es la cosa y la arista la relación.|
+Persistencia políglota|polyglot persistence|Usar varios tipos de base según la necesidad.|
+# 17
+Tarjeta de indicador|KPI card|Recuadro con un número clave y su comparación.|
+Filtro cruzado|cross-filter|Tocar una gráfica y que las demás se ajusten.|
+Profundizar|drill down|Pasar del total al detalle con un toque.|Año, mes, día.
+SAMEPERIODLASTYEAR||Función de DAX que da el mismo periodo del año anterior.|
+Relación en el modelo|relationship|Unión entre tablas en Power BI para que un filtro llegue a la otra.|
+Tabla de calendario|date table|Tabla con un renglón por día para comparar periodos.|
+Meta|target|Valor al que se quiere llegar. Sin ella un número no dice si va bien.|
+Actualización programada|scheduled refresh|Que el tablero cargue datos nuevos a cierta hora.|
+Campo calculado|calculated field|En Tableau, columna nueva hecha con una fórmula.|
+# 18
+HTML||Lenguaje con el que se escriben las páginas web.|
+Selector CSS|CSS selector|Forma de señalar un elemento de una página.|`.precio`
+BeautifulSoup||Biblioteca de Python para leer páginas web.|
+requests||Biblioteca de Python para pedir páginas y datos por internet.|
+Código de estado HTTP|status code|Número que dice cómo salió una petición. 200 es bien, 404 no existe, 429 vas muy rápido y 500 falló el servidor.|
+Llave de API|API key|Clave que te identifica al pedir datos.|
+Punto de acceso|endpoint|Dirección de una API para pedir algo concreto.|`/clientes/12`
+INEGI||Instituto que publica los datos oficiales de México.|Censo, inflación, empleo.
+Encuesta|survey|Preguntas a un grupo para saber algo de una población.|
+Escala Likert|Likert scale|Opciones ordenadas de acuerdo a desacuerdo.|
+XML||Formato de texto con etiquetas, como el de las facturas.|
+Selenium y Playwright||Herramientas que manejan un navegador para leer páginas que cargan con código.|
+Pregunta sesgada|leading question|Pregunta que empuja a una respuesta.|“¿Qué tan bueno es nuestro servicio?”
+# 19
+Estructura de datos|data structure|Forma de acomodar datos para usarlos rápido.|
+Cola|queue|El primero que llega es el primero que sale.|La fila del banco.
+Lista enlazada|linked list|Cada elemento apunta al siguiente.|
+Árbol|tree|Estructura con una raíz de la que salen ramas.|Carpetas.
+Recorrido en anchura|BFS|Visita un grafo por capas, primero lo más cercano.|
+Recorrido en profundidad|DFS|Visita un grafo siguiendo un camino hasta el final antes de regresar.|
+Ordenamiento por mezcla|merge sort|Parte la lista, ordena las mitades y las une.|
+Ordenamiento rápido|quicksort|Escoge un valor, separa menores y mayores, y repite.|
+Dos punteros|two pointers|Recorrer con dos posiciones a la vez para no usar ciclos dobles.|
+Ventana deslizante|sliding window|Mover un tramo por la lista actualizando solo lo que entra y sale.|
+Divide y vencerás|divide and conquer|Partir un problema en pedazos iguales más chicos.|
+Colisión|hash collision|Dos claves caen en el mismo lugar de una tabla hash.|
+Fuerza bruta|brute force|Probar todas las opciones.|
+Invariante|invariant|Algo que se mantiene cierto en cada vuelta del ciclo.|
+# 20
+Variante|variant|Cada versión que se compara en un experimento.|A es la actual y B la nueva.
+Efecto mínimo detectable|MDE|El cambio más chico que tu prueba puede notar.|
+Asignación al azar|randomization|Repartir personas sin escoger, para que los grupos sean parecidos.|
+Efecto novedad|novelty effect|La gente reacciona porque es nuevo y luego se le pasa.|
+Efecto de red|interferencia|Lo que haces a un grupo afecta al otro.|
+Mirar antes de tiempo|peeking|Revisar diario y parar cuando sale bien. Infla los falsos positivos.|
+Efecto promedio del tratamiento|ATE|Cuánto cambia el resultado, en promedio, por la acción.|
+Mediador|mediator|Variable por la que pasa el efecto.|Más anuncios, más visitas, más ventas.
+Grafo causal|causal diagram|Dibujo de qué causa qué, para decidir qué controlar.|
+Validez externa|external validity|Si lo que viste vale para otros lugares o personas.|
+# 21
+Horizonte|horizon|Qué tan lejos quieres pronosticar.|
+Diferenciar|differencing|Restar el dato anterior para quitar la tendencia.|
+SARIMA||ARIMA que también aprende el patrón que se repite cada temporada.|
+Prophet||Biblioteca de Meta para pronosticar con tendencia, temporadas y días festivos.|
+Descomposición|decomposition|Separar una serie en tendencia, temporada y ruido.|
+Variable exógena|exogenous variable|Dato de fuera que ayuda a pronosticar.|La temperatura para vender nieve.
+MASE||Error comparado con el del pronóstico ingenuo. Menos de 1 es mejor que él.|
+Intervalo de predicción|prediction interval|Rango donde esperas que caiga el dato futuro.|
+Cambio estructural|structural break|Momento en que la serie empieza a portarse distinto.|
+Prueba de Dickey-Fuller|ADF|Revisa si una serie es estacionaria.|
+# 22
+Variable de decisión|decision variable|Lo que tú puedes escoger.|Cuántas piezas hacer.
+Región factible|feasible region|Todas las combinaciones que cumplen los límites.|
+Método símplex|simplex|Recorre las esquinas de la región factible hasta la mejor.|
+Análisis de sensibilidad|sensitivity analysis|Ver cuánto cambia la respuesta si cambia un dato.|
+Problema de la mochila|knapsack|Escoger qué llevar para que valga lo más posible sin pasarte del peso.|
+Problema del viajero|TSP|Encontrar la ruta más corta que pasa por todos los lugares.|
+Problema de asignación|assignment problem|Repartir tareas entre personas al menor costo.|
+Holgura|slack|Lo que sobra de un recurso en la solución.|
+Restricción activa|binding constraint|Límite que se usa por completo y frena el resultado.|
+Heurística|heuristic|Regla práctica que da una buena respuesta rápido, sin asegurar que sea la mejor.|
+PuLP y OR-Tools||Bibliotecas de Python para resolver problemas de optimización.|
+Ruptura de inventario|stockout|Quedarse sin producto. Cuesta ventas y clientes; el inventario de seguridad ayuda a evitarlo.|
+# 23
+Servir un modelo|model serving|Dejarlo listo para responder cuando otro programa pregunte.|
+FastAPI||Biblioteca de Python para publicar un modelo como API.|
+MLflow||Guarda tus experimentos, sus parámetros y sus modelos.|
+Predicción por lote|batch inference|Calcular todas las respuestas de una vez, por ejemplo cada noche.|
+Predicción en línea|online inference|Responder en el momento, uno por uno.|
+Reentrenamiento|retraining|Volver a entrenar con datos recientes.|
+Monitoreo|monitoring|Vigilar que el modelo y sus datos sigan bien.|
+Regresar versión|rollback|Volver a la versión anterior cuando la nueva falla.|
+Prueba de humo|smoke test|Revisión rápida de que lo básico funciona.|
+Reproducir un entrenamiento|seed, semilla|Guardar datos, código, versiones y semilla para obtener lo mismo.|
+Verde y azul|blue-green deployment|Tener dos copias y pasar a la nueva de golpe, con la vieja lista por si falla.|
+# 24
+SIG|GIS|Sistema de información geográfica: programas y datos para trabajar con mapas.|QGIS.
+Shapefile||Formato clásico de mapas. En realidad son varios archivos juntos.|
+Proyección cartográfica|map projection|Forma de aplanar la Tierra. Todas deforman algo.|Mercator agranda lo que está al norte.
+WGS84 y EPSG 4326||Sistema de coordenadas del GPS, en grados.|
+GeoPandas||pandas con geometrías para hacer mapas y uniones espaciales.|
+Folium||Biblioteca de Python para mapas interactivos.|
+Polígono|polygon|Figura cerrada que representa una zona.|Una colonia.
+Centroide|centroid|Centro de una figura.|
+AGEB||Área geográfica estadística básica del INEGI, parecida a un grupo de manzanas.|
+Mapa de calor geográfico|heatmap|Colorea las zonas donde se juntan más puntos.|
+Cuadrícula hexagonal|H3|Dividir el mapa en hexágonos iguales para comparar zonas.|
+Imagen satelital|satellite image|Foto desde el espacio con bandas que el ojo no ve.|
+Teselas|tiles|Cuadritos de imagen que forman un mapa en pantalla.|
+Autocorrelación espacial|spatial autocorrelation|Los lugares cercanos suelen parecerse.|
+# 25
+Corpus||Colección de textos que se analiza.|
+Expresiones regulares comunes||`\d` es un dígito, `\w` letra o número, `+` uno o más y `*` cero o más.|`\d{4}` encuentra 2026
+Normalizar texto|text normalization|Pasar a minúsculas y quitar acentos o signos para que coincida.|
+Raíz de palabra|stemming|Cortar el final de una palabra. Es más tosco que lematizar.|
+Clasificación de textos|text classification|Decidir a qué grupo pertenece un texto.|Queja, duda o felicitación.
+Modelado de temas|topic modeling, LDA|Encontrar de qué hablan muchos textos sin leerlos todos.|
+Resumen automático|summarization|Pedir a un modelo que acorte un texto sin perder lo importante.|
+spaCy y NLTK||Bibliotecas de Python para trabajar con textos.|
+Sarcasmo|sarcasm|Decir lo contrario de lo que se piensa. Es de lo que más confunde al análisis de sentimiento.|
+word2vec||Forma clásica de convertir palabras en vectores según quién las acompaña.|
+Transcripción|speech to text|Pasar audio a texto.|
+Etiquetar datos|labeling|Marcar a mano la respuesta correcta para que un modelo aprenda.|
+# 26
+Punto de venta|POS|Sistema que registra cada venta en caja.|
+Ventas mismas tiendas|same-store sales|Comparar solo las tiendas que ya existían, sin contar las nuevas.|
+Tasa de ocupación|occupancy rate|Parte de los cuartos o asientos que se usaron.|
+ADR|tarifa promedio diaria|Lo que se cobra en promedio por cada cuarto ocupado.|
+Tiempo muerto|downtime|Tiempo en que una máquina o sistema no trabaja.|
+Prima de seguro|premium|Lo que paga el cliente por estar asegurado.|
+Fraude|fraud|Engaño para obtener dinero. Suele ser raro, por eso cuesta detectarlo.|
+Puntaje de crédito|credit score|Número que estima qué tan probable es que alguien pague.|
+Cadena de suministro|supply chain|Todo el camino de un producto, del proveedor al cliente.|
+Tasa de llenado|fill rate|Qué parte de lo pedido se entregó completo.|
+Expediente clínico electrónico|EHR|Historia médica de una persona en digital.|
+CTR y CPC||CTR es cuántos hacen clic de los que ven el anuncio. CPC es lo que cuesta cada clic.|
+Rendimiento por hectárea|yield|Cuánto se cosecha en cada hectárea.|
+# 27
+Alineación|alignment|Que todos entiendan igual qué se busca y para qué.|
+Junta diaria|daily, standup|Reunión corta para decir en qué va cada quien.|
+Sprint||Periodo fijo de trabajo, casi siempre de dos semanas.|
+Criterio de aceptación|acceptance criteria|Lo que debe cumplirse para dar algo por terminado.|
+Lista de pendientes|backlog|Tareas por hacer, en orden de importancia.|
+Expectativas|expectations|Lo que la otra persona cree que va a recibir.|
+Escalar un problema|escalate|Avisar a quien puede resolverlo cuando tú ya no puedes.|
+Entregable|deliverable|Lo que se entrega al final.|
+Matriz RACI|RACI|Dice quién hace, quién responde, a quién se consulta y a quién se informa.|
+Comunicación asíncrona|async|Avisar por escrito sin esperar que contesten al momento.|
+Priorizar|prioritize|Decidir qué va primero según valor y esfuerzo.|
+Acuerdo por escrito|follow-up email|Mensaje corto después de una junta con lo que se decidió.|
+# 28
+Currículum|CV, resume|Resumen de tu experiencia para pedir trabajo.|
+Vacante|job opening|Puesto que una empresa busca cubrir.|
+Reclutador|recruiter|Persona que busca candidatos y te guía en el proceso.|
+Prueba técnica|take-home, technical test|Ejercicio para ver cómo trabajas.|
+Entrevista conductual|behavioral interview|Preguntas sobre cómo actuaste en el pasado.|Se contesta con STAR.
+Red de contactos|networking|Gente que conoces y con la que se comparten oportunidades.|
+LinkedIn||Red profesional donde se buscan vacantes y personas.|
+Sueldo bruto y neto|gross, net|Bruto es antes de impuestos. Neto es lo que te llega.|
+Freelance|trabajador independiente|Trabajar por proyecto y cobrar con factura o recibo.|
+Mentor||Persona con más experiencia que te aconseja.|
+Habilidades blandas|soft skills|Comunicarte, escuchar, organizarte y trabajar con otros.|
+Carta de presentación|cover letter|Texto breve de por qué te interesa el puesto.|
+Certificación|certification|Examen que comprueba que sabes usar algo. Ayuda, pero no reemplaza un proyecto.|
+Prácticas profesionales|internship|Primer trabajo formativo mientras estudias.|
+# 29
+Alcance del proyecto|project scope|Qué sí se va a hacer y qué no.|
+Definición del problema|problem statement|Una frase con qué pasa, a quién le afecta y qué se quiere decidir.|
+Plan de análisis|analysis plan|Preguntas, datos y pasos antes de abrir la computadora.|
+Supuesto|assumption|Algo que tomas como cierto sin comprobarlo. Hay que escribirlo.|
+Limitación|limitation|Lo que tu análisis no puede responder.|
+Recomendación|recommendation|Qué hacer con lo que encontraste.|
+Siguiente paso|next step|La acción concreta, con quién y para cuándo.|
+Caso de estudio|case study|Proyecto contado de principio a fin para mostrar cómo piensas.|
+Demo|demostración|Enseñar algo funcionando.|
+# 99
+KDD||Proceso clásico para encontrar conocimiento en datos: escoger, limpiar, transformar, buscar patrones e interpretar.|
+Pensamiento crítico|critical thinking|Preguntar de dónde salió un dato y si la conclusión de verdad se sostiene.|
+Dato, información y conocimiento||El dato es suelto, la información tiene contexto y el conocimiento sirve para decidir.|38 / 38 grados / hay que ir al doctor.
+Stack|herramientas|Conjunto de tecnologías que usa un equipo.|SQL, Python y Power BI.
+Código limpio|clean code|Código que otra persona entiende sin preguntarte.|
+Documentación oficial|docs|Página de quien hizo la herramienta. Es la fuente más confiable.|
+Stack Overflow||Sitio de preguntas y respuestas sobre programación.|

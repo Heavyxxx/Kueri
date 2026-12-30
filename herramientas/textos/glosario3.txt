@@ -40,8 +40,8 @@ Diferenciación automática|autograd|La biblioteca calcula las derivadas por ti.
 Inicialización de pesos|weight initialization|Valores con los que empiezan los pesos; elegirlos mal frena el aprendizaje.|
 Punto de control|checkpoint|Copia guardada del modelo durante el entrenamiento.|
 Inferencia de un modelo|inference|Usar un modelo ya entrenado para predecir.|
-Cuantización|quantization|Guardar los pesos con menos precisión para que el modelo ocupe menos y responda más rápido.|
-Destilación|distillation|Entrenar un modelo chico para que imite a uno grande.|
+Cuantización|quantization, cuantizar|Guardar los pesos con menos precisión para que el modelo ocupe menos y responda más rápido.|De 32 bits a 8.
+Destilación|distillation, destilar|Entrenar un modelo chico para que imite a uno grande.|Casi la misma calidad, mucho más barato.
 # 13
 Inteligencia artificial|IA, AI|Sistemas que hacen tareas que asociamos con la inteligencia, como reconocer, decidir o redactar.|
 IA generativa|generative AI|Modelos que crean texto, imágenes, audio o código.|
@@ -81,7 +81,7 @@ Modelo como juez|LLM-as-a-judge|Usar un modelo para calificar las respuestas de 
 Pesos abiertos|open weights|Modelo cuyos pesos se pueden descargar y correr por tu cuenta.|
 Procesamiento de lenguaje natural|NLP, PLN|Área que trabaja con texto y habla.|
 Análisis de sentimiento|sentiment analysis|Detectar si un texto es positivo, negativo o neutro.|
-Bolsa de palabras y TF-IDF|bag of words|Representar textos por las palabras que contienen, dando más peso a las distintivas.|
+Bolsa de palabras|bag of words|Representar un texto por cuántas veces sale cada palabra, sin importar el orden.|
 Reconocimiento de entidades|NER|Encontrar nombres de personas, lugares, fechas y empresas en un texto.|
 Humano en el circuito|human in the loop|Una persona revisa o aprueba antes de que algo importante ocurra.|
 Vibe coding|programar conversando|Crear software describiendo lo que quieres a una IA. Aun así hay que revisar y probar lo que entrega.|
@@ -95,7 +95,7 @@ Derechos ARCO|ARCO|En México, derecho de acceso, rectificación, cancelación y
 RGPD|GDPR|Reglamento de la Unión Europea que protege los datos personales.|
 Minimización de datos|data minimization|Pedir y guardar solo lo indispensable.|
 Limitación de la finalidad|purpose limitation|Usar los datos solo para lo que se dijo.|
-Anonimización|anonymization|Quitar toda posibilidad razonable de identificar a alguien.|
+Anonimización|anonymization, anonimizar|Quitar toda posibilidad razonable de identificar a alguien.|“La única dentista de Tequila” no es anónima.
 Seudonimización|pseudonymization|Cambiar la identidad por una clave que alguien todavía puede revertir.|
 Reidentificación|re-identification|Descubrir quién es alguien cruzando datos que parecían anónimos.|Código postal, fecha de nacimiento y sexo.
 K-anonimato|k-anonymity|Cada persona se confunde con al menos otras k−1 con los mismos rasgos.|

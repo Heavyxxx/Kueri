@@ -47,8 +47,8 @@ with P() as p:
   toca('nav button',1);toca('#tren button',1,1000);toca('#va');at();ve('ruta, mundo, camino y regreso','mundos 1 2')
   toca('#tren button',0,1000);toca('#sale');ve('cerrar con la X empareja','mundos 1 2')
   for i in range(3):
-    toca('.segs button',i,500);f()
-  toca('.rc .abreg',0,900);ve('guía','mundos 1 libro 3');f();toca('.lee',0,600);ve('capítulo','mundos 1 libro 4');f()
+    toca('#carr>.segs button',i,500);f()
+  g.evaluate("document.querySelector('#cara').scrollIntoView()");toca('.cie .abreg',0,900);ve('guía','mundos 1 libro 3');f();toca('.lee',0,600);ve('capítulo','mundos 1 libro 4');f()
   toca('.te',0,500);ve('definición','mundos 1 libro ter 5');f();at();ve('cierra definición','mundos 1 libro 4');at();ve('al índice','mundos 1 libro 3')
   for i in (3,4): toca('.ind button',i,500);f();g.evaluate("document.getElementById('bz').scrollTop=700");g.wait_for_timeout(200);f();at()
   at();ve('de la guía a ruta','mundos 1 2')

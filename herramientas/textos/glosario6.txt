@@ -3,10 +3,8 @@ Palabras vacías|stopwords|Palabras muy comunes que casi no dicen el tema.|de, l
 Lematizar|lemma|Llevar cada palabra a su forma de diccionario.|fui, voy, iremos → ir
 N-grama|bigrama|Grupo de palabras seguidas.|“no llegó” es un bigrama.
 TF-IDF||Peso que sube si una palabra es común en un texto y rara en los demás.|“alergia” pesa más que “producto”.
-Kappa||Mide si dos personas etiquetan igual, más allá de la suerte.|0.8 es muy buen acuerdo.
 BM25||Fórmula clásica para ordenar resultados de búsqueda.|La usan muchos buscadores de tiendas.
 WER|tasa de error por palabra|Porcentaje de palabras mal escritas al pasar voz a texto.|8 % es bueno, si no falla en los folios.
-Anonimizar||Quitar lo que permite saber de quién se habla.|“La única dentista de Tequila” no es anónima.
 # 26
 Merma||Producto que se pierde, se tira o se roba.|3 % de la venta en una tienda.
 Rotación de inventario||Cuántas veces se vende todo el inventario en un periodo.|12 al año: una vez al mes.
@@ -46,5 +44,4 @@ Síndrome del impostor||Sentir que no mereces lo que has logrado, aunque sí.|Le
 Lift||Cuántas veces mejor eres que escoger al azar.|8 de 15 contra 4: lift de 2.
 Uplift||A quién le cambia algo una acción, y no solo quién está en riesgo.|Se queda solo si le llaman.
 Cuarentena||Tabla donde se apartan los datos malos con su razón.|“Total negativo.”
-Grano||Qué representa cada renglón de una tabla.|Un producto de un ticket.
 Runbook||Hoja con los pasos para arreglar una falla.|“Si no cuadra: 1. avisa, 2. compara por tienda…”

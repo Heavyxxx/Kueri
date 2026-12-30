@@ -12,7 +12,7 @@ Mapa de calor|heatmap|Tabla donde el color representa el valor.|Ventas por día 
 Gráfica de pastel|pie chart|Partes de un todo como rebanadas. Funciona con pocas categorías; las barras suelen leerse mejor.|
 Gráfica de área|area chart|Línea con el espacio de abajo relleno, útil para mostrar volumen.|
 Barras apiladas|stacked bar|Barras divididas en partes que suman el total.|
-Mapa coroplético|choropleth|Mapa que colorea cada región según un valor. Conviene usar tasas y no totales.|
+Mapa coroplético|choropleth, coropleta|Mapa que colorea cada región según un valor. Conviene usar tasas y no totales.|Tasa de robos por municipio.
 Mapa de árbol|treemap|Rectángulos dentro de rectángulos, con área según el valor.|
 Diagrama de Sankey|Sankey|Flujos entre etapas, con grosor según la cantidad.|
 Diagrama de embudo|funnel chart|Cuántos quedan en cada paso de un proceso.|
@@ -79,7 +79,7 @@ Permutación y combinación|permutation, combination|En la permutación importa 
 Entropía|entropy|Mide cuánta incertidumbre hay en una distribución.|Una moneda justa tiene más que una cargada.
 Divergencia KL|Kullback-Leibler|Mide cuánto se aleja una distribución de otra.|
 Cadena de Markov|Markov chain|Proceso donde el siguiente estado solo depende del actual.|
-Método Monte Carlo|Monte Carlo|Repetir simulaciones al azar para aproximar un resultado difícil de calcular.|
+Método Monte Carlo|Monte Carlo, montecarlo|Repetir simulaciones al azar para aproximar un resultado difícil de calcular.|Tirar dos dados diez mil veces.
 Grafo|graph|Conjunto de nodos unidos por conexiones.|Una red de metro.
 # 8
 Machine learning|aprendizaje automático, ML|Programas que aprenden patrones de los datos en lugar de seguir reglas escritas a mano.|
@@ -157,7 +157,6 @@ Deriva de concepto|concept drift|Cambia la relación entre las variables y la re
 # 9
 Indicador clave|KPI|Medida ligada a un objetivo importante de la organización.|
 Métrica|metric|Cualquier cosa que se mide de forma constante.|
-Métrica vanidosa|vanity metric|Número que luce bien pero no ayuda a decidir.|Descargas totales sin saber quién usa la app.
 Métrica norte|north star metric|La medida que mejor resume el valor que reciben los clientes.|
 OKR||Forma de fijar metas: un objetivo y resultados clave que se pueden medir.|
 Línea base|baseline de negocio|Valor de partida contra el que se mide un cambio.|
@@ -167,7 +166,7 @@ Análisis RFM|RFM|Clasifica clientes por lo reciente, frecuente y alto de sus co
 Tasa de conversión|conversion rate|Porcentaje de personas que hace lo que buscas.|30 compras de 1,000 visitas: 3 %.
 Tasa de abandono|churn rate|Porcentaje de clientes que se van en un periodo.|
 Retención|retention|Porcentaje de clientes que siguen después de cierto tiempo.|
-Embudo de conversión|conversion funnel|Pasos desde que alguien te conoce hasta que compra, y cuántos se quedan en cada uno.|
+Embudo de conversión|conversion funnel, embudo, funnel|Pasos desde que alguien te conoce hasta que compra, y cuántos se quedan en cada uno.|entran, ven, pagan
 Valor de vida del cliente|LTV, CLV|Ganancia que se espera de un cliente mientras lo sea.|
 Costo de adquisición|CAC|Cuánto cuesta conseguir un cliente nuevo.|
 Ticket promedio|average order value|Venta total entre número de compras.|
@@ -177,7 +176,7 @@ Punto de equilibrio|break-even|Ventas necesarias para no ganar ni perder.|
 Ingresos recurrentes mensuales|MRR|Lo que entra cada mes por suscripciones.|
 NPS|Net Promoter Score|Porcentaje de personas que te recomendarían menos el de quienes hablarían mal.|
 Crecimiento interanual|YoY|Comparación contra el mismo periodo del año anterior, para no confundirse con la temporada.|
-Principio de Pareto|80/20|Pocas causas suelen producir la mayoría de los efectos.|Pocos productos hacen casi toda la venta.
+Principio de Pareto|80/20, pareto, regla 80/20|Pocas causas suelen producir la mayoría de los efectos.|Pocos productos hacen casi toda la venta.
 Elasticidad|elasticity|Cuánto cambia la demanda cuando cambia el precio.|
 Análisis de canasta|market basket analysis|Descubrir qué productos se compran juntos.|
 Interesado|stakeholder|Persona a la que le importa o le afecta el resultado del análisis.|
@@ -213,15 +212,15 @@ Tabla de hechos|fact table|Guarda los eventos medibles.|Cada venta con su import
 Tabla de dimensiones|dimension table|Guarda el contexto: quién, qué, cuándo y dónde.|
 Esquema de estrella|star schema|Una tabla de hechos al centro y dimensiones alrededor.|
 Esquema de copo de nieve|snowflake schema|Estrella con las dimensiones divididas en más tablas.|
-Dimensión de cambio lento|SCD|Forma de guardar la historia cuando cambia un atributo.|El cliente se mudó de ciudad.
-Granularidad|grain|Qué representa exactamente cada fila.|Una venta, un producto de la venta o un día.
+Dimensión de cambio lento|SCD, dimensión lenta, slowly changing dimension|Forma de guardar la historia cuando cambia un atributo.|El cliente se mudó de ciudad.
+Granularidad|grain, grano|Qué representa exactamente cada fila.|Una venta, un producto de la venta o un día.
 Orquestador|orchestrator|Programa que ejecuta tareas en orden, reintenta y avisa si algo falla.|Apache Airflow y Dagster.
 DAG|grafo dirigido acíclico|Mapa de tareas y dependencias que nunca regresa al inicio.|
 Idempotencia|idempotency|Ejecutar algo dos veces deja el mismo resultado que una.|Volver a correr la carga no duplica ventas.
 Carga incremental|incremental load|Traer solo lo nuevo o lo que cambió.|
 Captura de cambios|CDC|Detectar y copiar cada alta, cambio o baja de una base de origen.|
 Backfill|carga histórica|Procesar fechas pasadas que faltaban o salieron mal.|
-Marca de agua|watermark|Punto hasta el que ya se procesaron los datos.|
+Marca de agua|watermark, punto de control|Punto hasta el que ya se procesaron los datos.|El último id fue 104.
 dbt||Herramienta para transformar datos con SQL, con pruebas y documentación.|
 Apache Spark|Spark|Motor que reparte cálculos grandes entre varias computadoras.|
 Apache Kafka|Kafka|Plataforma que transporta eventos en tiempo real entre sistemas.|
@@ -234,7 +233,7 @@ Particionar|partitioning|Dividir una tabla grande en partes, casi siempre por fe
 Fragmentación|sharding|Repartir los datos de una base entre varios servidores.|
 Replicación|replication|Tener copias de los datos en varios lugares.|
 Calidad como código|data tests|Pruebas automáticas que revisan los datos en cada carga.|Que no haya claves repetidas.
-Linaje de datos|data lineage|De dónde viene cada dato y por qué pasos pasó.|
+Linaje de datos|data lineage, linaje, lineage|De dónde viene cada dato y por qué pasos pasó.|
 Catálogo de datos|data catalog|Inventario de las tablas de la empresa, con descripción y responsable.|
 Contrato de datos|data contract|Acuerdo sobre qué columnas, tipos y calidad entrega quien produce los datos.|
 Evolución de esquema|schema evolution|Cambiar las columnas sin romper lo que ya las usa.|
@@ -273,6 +272,5 @@ Costos de salida|egress|Cobro por sacar datos de la nube.|
 FinOps||Prácticas para cuidar el gasto en la nube.|
 Alerta de presupuesto|budget alert|Aviso cuando el gasto llega a un límite.|Conviene ponerla el primer día.
 Respaldo|backup|Copia de seguridad que se puede restaurar.|
-RPO y RTO||Cuántos datos puedes perder y cuánto tiempo puedes estar sin servicio.|
 Microservicios|microservices|Dividir una aplicación en servicios pequeños e independientes.|
 Nube híbrida y multinube|hybrid, multicloud|Híbrida: mezcla servidores propios y nube. Multinube: usa varias nubes.|

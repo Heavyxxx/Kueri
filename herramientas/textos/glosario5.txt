@@ -47,18 +47,14 @@ Programación lineal|linear programming|Encontrar la mejor decisión cuando todo
 Recocido simulado|simulated annealing|Buscar moviéndose de a poco y aceptando a veces algo peor para no atorarse.|Acomodar horarios difíciles.
 # 23
 Canario|canary release|Lanzar algo nuevo a muy poca gente para ver si falla.|5 % de las visitas.
-Cuantizar|quantization|Guardar los números de un modelo con menos detalle para que pese menos y corra más rápido.|De 32 bits a 8.
 Despliegue en sombra|shadow deployment|El modelo nuevo contesta en secreto y nadie actúa con sus respuestas.|Comparar antes de lanzar.
-Destilar|distillation|Entrenar un modelo chico para que imite a uno grande.|Casi la misma calidad, mucho más barato.
 Hoja del modelo|model card|Una página que dice para qué sirve un modelo, para qué no y con quién se probó.|La etiqueta de un medicamento.
 Percentil 95|p95|El valor que 95 de cada 100 casos no pasan.|“95 de cada 100 esperan menos de esto”.
 Postmortem|reporte sin culpas|Escrito que explica qué falló, por qué y qué se va a cambiar.|Tres tareas con dueño y fecha.
 PSI|population stability index|Número que dice cuánto cambió el reparto de una columna.|Más de 0.25: cambió mucho.
 Registro de modelos|model registry|Lugar donde viven las versiones de un modelo y se sabe cuál está atendiendo.|campeón, retador, retirado.
-Tienda de variables|feature store|Un solo lugar donde se definen y guardan las columnas que usan los modelos.|“Compras de 30 días”, igual para todos.
 # 24
 Área de influencia|buffer|Todo lo que queda a cierta distancia de algo.|500 metros de una estación.
-Coropleta|choropleth|Mapa donde cada zona se pinta según su valor.|Tasa de robos por municipio.
 Falacia ecológica|ecological fallacy|Creer que lo que pasa entre zonas también pasa entre personas.|“Las colonias ricas votan más” no dice quién vota.
 Geocerca|geofence|Zona invisible que avisa cuando alguien entra o sale.|El camión llegó al almacén.
 Geocodificar|geocoding|Convertir una dirección en latitud y longitud.|Av. Juárez 15, Puebla.

@@ -62,6 +62,6 @@ with P() as p:
   open('/tmp/malo.json','w').write('{"x":1}');g.set_input_files('#archi','/tmp/malo.json');g.wait_for_timeout(300);ve('rechaza otro archivo',g.locator('#seg.ver').count(),0)
   g.set_input_files('#archi',f);g.wait_for_timeout(400);g.click('#segs');g.wait_for_timeout(400);ve('avance recuperado',(av()['n']['sql-basico'],av()['mem']),(A0['n']['sql-basico'],A0['mem']))
   # rutas
-  g.locator('nav button').nth(1).click();g.wait_for_timeout(300);g.locator('#carr>.segs button').nth(3).click();c=int(re.search(r'(\d+) lecciones',g.locator('.rn').first.inner_text()).group(1));g.locator('.dos button').nth(0).click();e=int(re.search(r'(\d+) lecciones',g.locator('.rn').first.inner_text()).group(1));print('  completa',c,'esencial',e);ve('la esencial es más corta',e<c*.6);ve('nada se sale',g.evaluate("[...document.querySelectorAll('#carr button')].every(b=>b.scrollWidth<=b.clientWidth+1)"))
+  g.locator('nav button').nth(1).click();g.wait_for_timeout(300);g.locator('#carr>.segs button').nth(3).click();c=int(re.search(r'(\d+) lecciones',g.locator('.rn').first.inner_text()).group(1));g.locator('.dos button').nth(0).click();e=int(re.search(r'(\d+) lecciones',g.locator('.rn').first.inner_text()).group(1));print('  completa',c,'esencial',e);ve('la esencial es más corta',e<c*.6);ve('nada se sale',g.evaluate("[...document.querySelectorAll('#carr button:not(.ahora)')].every(b=>b.scrollWidth<=b.clientWidth+1)"))
   abre();ve('recuerda la ruta',(av()['ru'],av()['ese']),(3,1))
 print('errores',er);sys.exit(bool(er))

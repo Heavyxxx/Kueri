@@ -8,7 +8,6 @@ Anotaciones de tipo|type hints, mypy|Notas que dicen de qué tipo es cada dato. 
 Administrador de contexto|context manager|Lo que usas con with: abre algo y siempre lo cierra.|with open(...)
 pytest||La herramienta más usada para correr pruebas en Python.|
 # 17
-Embudo|funnel|Cuánta gente llega a cada paso y dónde se cae.|entran, ven, pagan
 # 18
 OAuth||Forma de dar acceso a tus datos sin dar tu contraseña: un pase con permisos y fecha de caducidad.|“Entrar con Google”
 Imputación múltiple|multiple imputation|Llenar los huecos varias veces con valores distintos, para que se note la duda.|
@@ -35,8 +34,7 @@ Canibalización|cannibalization|Cuando un producto nuevo le quita ventas a otro 
 # 23
 Versionado semántico|semver|Tres números: el primero avisa que algo se rompe, el segundo que hay algo nuevo y el tercero que se arregló algo.|2.3.1
 Bitácora de ejecución|log, logging|Renglones con hora, nivel y cuentas que deja un programa al correr.|INFO, WARNING, ERROR
-Almacén de variables|feature store|Un solo lugar con la definición de cada columna que usan los modelos.|
-Linaje|lineage|De dónde salió un dato o un modelo, y por dónde pasó.|
+Almacén de variables|feature store, tienda de variables|Un solo lugar con la definición de cada columna que usan los modelos.|“Compras de 30 días”, igual para todos.
 # 25
 Codificación|encoding|Reglas para guardar letras como números. La más usada es UTF-8.|MuÃ±oz era Muñoz
 Clasificación multietiqueta|multi-label|Cuando un texto puede llevar varias etiquetas a la vez.|

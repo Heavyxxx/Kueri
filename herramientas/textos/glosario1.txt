@@ -52,7 +52,7 @@ ACID||Garantías de una transacción: atomicidad, consistencia, aislamiento y du
 COMMIT y ROLLBACK||COMMIT confirma los cambios de una transacción; ROLLBACK los deshace.|
 Normalización de tablas|normalization|Diseñar las tablas para que cada dato se guarde en un solo lugar.|La ciudad del cliente vive en clientes y no se repite en cada venta.
 Desnormalizar|denormalize|Repetir datos a propósito para leer más rápido.|Común en almacenes de datos.
-Diagrama entidad-relación|ERD|Dibujo de las tablas de una base y cómo se conectan.|
+Diagrama entidad-relación|ERD, diagrama entidad relación|Dibujo de las tablas de una base y cómo se conectan.|Una línea une clientes con pedidos.
 Cardinalidad|cardinality|Cuántas filas de una tabla se relacionan con cuántas de otra. También, cuántos valores distintos tiene una columna.|Un cliente tiene muchas ventas: uno a muchos.
 Restricción|constraint|Regla que la base hace cumplir.|`NOT NULL`, `UNIQUE`, `CHECK (precio > 0)`
 Procedimiento almacenado|stored procedure|Código guardado dentro de la base que se ejecuta cuando lo llamas.|
